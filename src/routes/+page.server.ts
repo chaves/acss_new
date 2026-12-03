@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { posts, seminars } from '#lib/server/content.js';
 import { upcomingAcssSessions } from '#lib/server/acss-sessions.js';
 import { todayInParis } from '#lib/server/content-query.js';
+import { linkedinPosts } from '#lib/server/linkedin.js';
 
 export const prerender = true;
 
@@ -9,6 +10,9 @@ export const load = (async ({ setHeaders }) => {
 	setHeaders({
 		'cache-control': 'public, max-age=0, must-revalidate'
 	});
+
+	// Outside the try block: an invalid entry in linkedin-posts.json must stop the build.
+	const linkedin = linkedinPosts(3);
 
 	try {
 		// Run all API requests and markdown loading concurrently
@@ -67,7 +71,8 @@ export const load = (async ({ setHeaders }) => {
 		return {
 			seminars: filteredSeminars,
 			posts: recentPosts,
-			nextSeminar
+			nextSeminar,
+			linkedin
 		};
 	} catch (error) {
 		// Log the error for debugging
@@ -76,7 +81,8 @@ export const load = (async ({ setHeaders }) => {
 		return {
 			seminars: [],
 			posts: [],
-			nextSeminar: null
+			nextSeminar: null,
+			linkedin
 		};
 	}
 }) satisfies PageServerLoad;

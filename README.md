@@ -47,6 +47,26 @@ Le logo officiel de la Région Île-de-France (`static/images/logos_autres/regio
 
 `static/files/cluster/charte-acss-4h100-2h100-<8 premiers caractères du sha256>.pdf` est généré par `~/_ACSS/MARCELLE/Chartre/sources/build_charter.py` (vérification : `verify_charter.py`). Après une nouvelle version, renommer le fichier avec son nouveau sha256, mettre à jour `src/routes/cluster/+page.svelte` et copier le même PDF dans `resources/charte-acss-modele.pdf` de l’extranet (modèle des tests d’extraction). La version de novembre 2026 informe le demandeur de la publication du projet et de ses réalisations (bloc 06).
 
+## Billets LinkedIn
+
+La page d’accueil affiche, sous « Sur LinkedIn », les trois billets les plus récents listés dans `src/lib/data/linkedin-posts.json`. La section disparaît quand la liste est vide. Pour ajouter un billet :
+
+1. Sur LinkedIn, menu « … » du billet → **Copier le lien vers le post**.
+2. Ajouter une entrée dans le fichier :
+
+```json
+[
+	{
+		"url": "https://www.linkedin.com/posts/acss-psl_…-activity-7400000000000000000-AbCd",
+		"text": "Texte du billet, copié depuis LinkedIn.\n\nLes sauts de ligne sont conservés."
+	}
+]
+```
+
+3. Committer sur `main` : Vercel reconstruit le site.
+
+La date est lue dans l’identifiant du billet ; l’ordre du fichier n’a pas d’importance et les paramètres de suivi (`?utm_source=…`) sont retirés. Le texte s’affiche en texte brut, coupé à six lignes, avec un lien « Lire sur LinkedIn ». Une image facultative peut être ajoutée : déposer le fichier dans `static/images/linkedin/` puis renseigner `"image": "/images/linkedin/<fichier>.jpg"` et `"imageAlt"` (description obligatoire). Rien n’est chargé depuis LinkedIn chez le visiteur : ni script, ni cookie. Une entrée invalide (adresse qui n’est pas celle d’un billet, texte vide, doublon, image sans description) interrompt la compilation avec un message qui désigne l’entrée.
+
 ## Redirection temporaire vers un sondage
 
 `/r/<code>` redirige vers le sondage Outlook configuré côté serveur. Définir dans Vercel

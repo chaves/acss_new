@@ -2,6 +2,7 @@
 	import Link from '#lib/components/Link.svelte';
 	import SeminarItem from '#lib/components/layout/SeminarItem.svelte';
 	import PostItem from '#lib/components/layout/PostItem.svelte';
+	import LinkedinPosts from '#lib/components/layout/LinkedinPosts.svelte';
 	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
 	import { generateOrganizationSchema, generateWebSiteSchema } from '#lib/seo/schema-utils.js';
@@ -340,6 +341,11 @@
 			</div>
 		</div>
 	</div>
+{/if}
+
+<!-- Latest ACSS posts on LinkedIn, listed in src/lib/data/linkedin-posts.json -->
+{#if data.linkedin.length > 0}
+	<LinkedinPosts posts={data.linkedin} />
 {/if}
 
 <style>
