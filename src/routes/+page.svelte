@@ -71,7 +71,7 @@
 				: isDigitalReg
 					? 'Prochain atelier Digital Regulation'
 					: 'Prochain atelier TrEnCE'}
-	<div class="announcement-card">
+	<div class="announcement-card band">
 		<div class="announcement-text">
 			<p class="announcement-badge">{isEn ? badgeEn : badgeFr}</p>
 			<h2 class="announcement-title" title={title}>
@@ -127,7 +127,7 @@
 			</div>
 		</div>
 		<div class="announcement-buttons">
-			<Link href={detailUrl} class="announcement-link">
+			<Link href={detailUrl} class="cta">
 				{isEn ? 'View details' : 'Voir les détails'}
 				<svg class="detail-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path
@@ -139,7 +139,7 @@
 				</svg>
 			</Link>
 			{#if registration}
-				<a href={registration} class="announcement-link" target="_blank" rel="noopener noreferrer">
+				<a href={registration} class="cta cta-outline" target="_blank" rel="noopener noreferrer">
 					{isEn ? 'Register' : "S’inscrire"}
 				</a>
 			{/if}
@@ -202,34 +202,24 @@
 		<!-- Presentation Menu Links -->
 		<nav class="presentation-links" aria-label="Presentation">
 			<Link href="/mission" class="presentation-link">
-				<svg class="link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-				</svg>
 				<span>{isEn ? 'Mission' : 'Mission'}</span>
+				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 			<Link href="/plateforme" class="presentation-link">
-				<svg class="link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-				</svg>
 				<span>{isEn ? 'Platform' : 'Plateforme'}</span>
+				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 			<Link href="/membres" class="presentation-link">
-				<svg class="link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-				</svg>
 				<span>{isEn ? 'Members' : 'Membres'}</span>
+				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 			<Link href="/equipe" class="presentation-link">
-				<svg class="link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-				</svg>
 				<span>{isEn ? 'Team' : 'Équipe'}</span>
+				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 			<Link href="/partenariats" class="presentation-link">
-				<svg class="link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-				</svg>
 				<span>{isEn ? 'Partnerships' : 'Partenariats'}</span>
+				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 		</nav>
 
@@ -267,7 +257,7 @@
 	</div>
 
 	<!-- Blog Card -->
-	<div class="blog-card">
+	<div class="blog-card band">
 		<div class="blog-card-header">
 			<h2 class="section-title">
 				<span class="title-text">Blog</span>
@@ -308,7 +298,7 @@
 
 		{#if data.posts.length > 0}
 			<div class="view-all-wrapper">
-				<Link href="/blog" class="view-all-link">
+				<Link href="/blog" class="cta">
 					{isEn ? 'View all posts' : 'Voir tous les articles'}
 					<svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path
@@ -327,7 +317,7 @@
 <!-- Seminars Section - Full Width (hidden if no upcoming seminars) -->
 {#if data.seminars.length > 0}
 	<div class="seminars-wrapper">
-		<div class="seminars-card">
+		<div class="seminars-card band band-white">
 			<h2 class="section-title">
 				<span class="title-text">
 					{isEn ? 'Next sessions' : 'Sessions suivantes'}
@@ -352,13 +342,11 @@
 	/* ==================== Announcement Card ==================== */
 	.announcement-card {
 		display: grid;
-		gap: 0.75rem 1.5rem;
-		margin-bottom: 1.5rem;
-		padding: 1rem 1.25rem;
-		border: 1px solid rgba(74, 108, 170, 0.15);
-		border-left: 3px solid var(--acss-red, #b6467c);
-		border-radius: 0.625rem;
-		background: var(--bg-secondary, #f8fafc);
+		gap: 1rem 2.5rem;
+		/* Sits directly under the header, like a dateline */
+		margin: calc(-1 * clamp(1.5rem, 3.5vw, 3rem)) 0 clamp(2rem, 4vw, 3rem);
+		padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+		border-bottom: 1px solid rgba(20, 36, 74, 0.08);
 	}
 
 	.announcement-text {
@@ -367,11 +355,13 @@
 	}
 
 	.announcement-badge {
-		margin: 0 0 0.375rem;
-		color: var(--acss-red, #b6467c);
+		margin: 0 0 0.5rem;
+		color: var(--acss-red-dark, #9a3d65);
 		font-size: 0.75rem;
-		font-weight: 600;
+		font-weight: 700;
+		letter-spacing: 0.12em;
 		line-height: 1.5;
+		text-transform: uppercase;
 	}
 
 	.announcement-title {
@@ -381,10 +371,11 @@
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 		margin: 0;
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
-		font-size: 1.125rem;
-		font-weight: 700;
-		line-height: 1.35;
+		font-family: var(--font-heading);
+		font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+		font-weight: 600;
+		line-height: 1.3;
+		text-wrap: balance;
 	}
 
 	.announcement-title :global(.announcement-title-link) {
@@ -538,41 +529,41 @@
 	}
 
 	.mission-title {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
-		font-size: clamp(1.875rem, 3.4vw, 2.85rem);
-		font-weight: 700;
-		color: var(--color-heading, #1e293b);
-		max-width: 18ch;
-		line-height: 1.1;
-		letter-spacing: -0.025em;
+		font-family: var(--font-heading);
+		font-size: clamp(2rem, 3.6vw, 3.1rem);
+		font-weight: 600;
+		color: var(--color-heading, #14244a);
+		line-height: 1.08;
+		letter-spacing: -0.015em;
 		margin-bottom: 1.25rem;
 		text-wrap: balance;
 	}
 
 	.mission-subtitle {
 		display: block;
-		font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-		font-weight: 600;
-		color: var(--acss-blue-dark, #1D4796);
-		letter-spacing: 0;
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		color: var(--acss-red-dark, #9a3d65);
+		letter-spacing: 0.12em;
 		line-height: 1.45;
-		margin-top: 0.75rem;
+		text-transform: uppercase;
+		margin-top: 1rem;
 	}
 
 	.accent-line-sm {
-		height: 3px;
-		width: 60px;
-		background: linear-gradient(90deg, var(--acss-blue, #4a6caa) 0%, var(--acss-red, #b6467c) 100%);
-		border-radius: 2px;
+		height: 2px;
+		width: 48px;
+		background: var(--acss-red, #b6467c);
 		margin-bottom: 1.5rem;
 	}
 
 	.mission-description {
-		font-family: 'Quicksand', sans-serif;
-		font-size: 1.125rem;
-		font-weight: 600;
-		color: var(--color-heading, #1e293b);
-		line-height: 1.5;
+		font-family: var(--font-heading);
+		font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+		font-weight: 400;
+		color: var(--color-heading, #14244a);
+		line-height: 1.45;
 		margin-bottom: 1.5rem;
 	}
 
@@ -597,34 +588,43 @@
 	}
 
 	.list-marker {
-		width: 8px;
-		height: 8px;
-		background: linear-gradient(135deg, var(--acss-blue, #4a6caa) 0%, var(--acss-red, #b6467c) 100%);
-		border-radius: 50%;
+		width: 14px;
+		height: 1px;
+		background: var(--acss-red, #b6467c);
 		flex-shrink: 0;
-		margin-top: 0.5rem;
+		margin-top: 0.8rem;
 	}
 
 	/* ==================== Presentation Links ==================== */
 	.presentation-links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 1.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid rgba(74, 108, 170, 0.1);
+		gap: 0.25rem 1.75rem;
+		margin-top: 1.75rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid rgba(20, 36, 74, 0.12);
 	}
 
 	:global(.presentation-link) {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.375rem;
 		min-height: 2.75rem;
-		padding-right: 0.75rem;
-		color: var(--acss-blue-dark, #1d4796);
-		font-size: 0.875rem;
-		font-weight: 500;
+		color: var(--color-heading, #14244a);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 		text-decoration: none;
+	}
+
+	.presentation-arrow {
+		color: var(--acss-red, #b6467c);
+		transition: transform var(--transition-fast, 150ms ease);
+	}
+
+	:global(.presentation-link:hover) .presentation-arrow {
+		transform: translateX(3px);
 	}
 
 	:global(.presentation-link:hover) {
@@ -636,22 +636,10 @@
 		display: none !important;
 	}
 
-	:global(.presentation-link .link-icon) {
-		width: 1rem;
-		height: 1rem;
-		color: var(--acss-blue, #4a6caa);
-	}
-
-	:global(.presentation-link:hover .link-icon) {
-		color: var(--acss-red, #b6467c);
-	}
 
 	/* ==================== Blog Card ==================== */
 	.blog-card {
-		background: var(--bg-secondary, #f8fafc);
-		border-radius: var(--radius-lg);
-		padding: clamp(1.25rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.12);
+		padding: clamp(2.5rem, 5vw, 4rem) 0;
 	}
 
 	.blog-card-header {
@@ -668,13 +656,8 @@
 	}
 
 	.blog-card-header .title-text {
-		font-size: clamp(1.75rem, 3vw, 2.5rem);
-		line-height: 1;
-		color: var(--acss-blue-dark, #1d4796);
-	}
-
-	.blog-card-header .title-accent {
-		background: linear-gradient(90deg, var(--acss-blue, #4a6caa), transparent 100%);
+		font-size: clamp(1.875rem, 3vw, 2.5rem);
+		line-height: 1.1;
 	}
 
 	.linkedin-card {
@@ -703,7 +686,7 @@
 	}
 
 	.linkedin-card strong {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
+		font-family: var(--font-heading);
 		font-size: 0.95rem;
 	}
 
@@ -728,17 +711,17 @@
 	}
 
 	.title-text {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
-		font-size: clamp(1.35rem, 2vw, 1.75rem);
-		font-weight: 700;
-		color: var(--acss-blue-dark, #1D4796);
+		font-family: var(--font-heading);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		font-weight: 600;
+		color: var(--color-heading, #14244a);
 	}
 
+	/* A thin rule after the heading, as in print */
 	.title-accent {
 		flex: 1;
-		height: 2px;
-		background: linear-gradient(90deg, var(--acss-blue, #4a6caa) 0%, transparent 100%);
-		border-radius: 1px;
+		height: 1px;
+		background: rgba(20, 36, 74, 0.16);
 	}
 
 	.production-wall {
@@ -803,9 +786,7 @@
 	}
 
 	.view-all-wrapper {
-		margin-top: clamp(1.5rem, 3vw, 2.25rem);
-		padding-top: 1.25rem;
-		border-top: 1px solid rgba(74, 108, 170, 0.12);
+		margin-top: clamp(1.75rem, 3vw, 2.5rem);
 	}
 
 	.view-all-wrapper :global(.view-all-link) {
@@ -906,10 +887,7 @@
 
 	/* ==================== Seminars Card ==================== */
 	.seminars-card {
-		background: var(--bg-secondary, #f8fafc);
-		border-radius: var(--radius-lg, 1.25rem);
-		padding: clamp(1.25rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.08);
+		padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1rem, 2vw, 1.5rem);
 	}
 
 	.seminars-list {

@@ -93,7 +93,7 @@
 		margin: 0 0 1rem;
 		font-family: var(--font-heading);
 		font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-heading);
 	}
 	.intro {
@@ -144,7 +144,7 @@
 	}
 	.number {
 		font-family: var(--font-heading);
-		font-weight: 700;
+		font-weight: 600;
 		font-size: 1.5rem;
 		line-height: 1.1;
 		color: var(--acss-red-dark);

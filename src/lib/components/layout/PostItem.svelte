@@ -142,7 +142,7 @@
 	}
 
 	.post-title {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
+		font-family: var(--font-heading);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.4;

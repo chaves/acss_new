@@ -7,7 +7,7 @@
 	let isEn = $derived(isEnglish());
 </script>
 
-<section class="linkedin-section" aria-labelledby="linkedin-title">
+<section class="linkedin-section band" aria-labelledby="linkedin-title">
 	<div class="linkedin-header">
 		<h2 class="linkedin-title" id="linkedin-title">
 			<LinkedinSolid class="linkedin-title-icon" aria-hidden="true" />
@@ -42,11 +42,7 @@
 
 <style>
 	.linkedin-section {
-		margin: 0 0 1.5rem;
-		padding: clamp(1.25rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.12);
-		border-radius: var(--radius-lg, 1.25rem);
-		background: var(--bg-secondary, #f8fafc);
+		padding: clamp(2.5rem, 5vw, 4rem) 0;
 	}
 
 	.linkedin-header {
@@ -63,10 +59,10 @@
 		align-items: center;
 		gap: 0.625rem;
 		margin: 0;
-		color: var(--acss-blue-dark, #1d4796);
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
-		font-size: clamp(1.35rem, 2vw, 1.75rem);
-		font-weight: 700;
+		color: var(--color-heading, #14244a);
+		font-family: var(--font-heading);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		font-weight: 600;
 	}
 
 	.linkedin-title :global(.linkedin-title-icon) {

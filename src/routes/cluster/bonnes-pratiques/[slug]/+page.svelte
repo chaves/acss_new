@@ -192,7 +192,7 @@
 		position: relative;
 		font-family: var(--font-heading);
 		color: var(--color-heading);
-		font-weight: 700;
+		font-weight: 600;
 		scroll-margin-top: 7rem;
 	}
 	.doc-body :global(h2) {

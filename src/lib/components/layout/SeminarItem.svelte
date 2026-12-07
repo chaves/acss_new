@@ -160,7 +160,7 @@
 	}
 
 	.seminar-presenter {
-		font-family: 'Quicksand', sans-serif;
+		font-family: var(--font-heading);
 		font-size: 1.125rem;
 		font-weight: 600;
 		color: var(--color-heading, #1e293b);

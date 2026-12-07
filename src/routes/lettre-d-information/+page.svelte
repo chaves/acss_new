@@ -287,7 +287,7 @@
 		margin-bottom: 0.75rem;
 		font-family: var(--font-heading);
 		font-size: clamp(1.5rem, 3vw, 2rem);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-heading);
 	}
 

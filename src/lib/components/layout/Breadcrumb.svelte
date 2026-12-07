@@ -120,14 +120,14 @@
 
 	/* Title */
 	.breadcrumb-title {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
+		font-family: var(--font-heading);
 		font-size: clamp(1.85rem, 3.2vw, 2.65rem);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-heading, #1e293b);
 		max-width: 38ch;
 		margin: 0;
 		line-height: 1.17;
-		letter-spacing: -0.025em;
+		letter-spacing: -0.01em;
 		text-wrap: balance;
 	}
 

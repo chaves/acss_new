@@ -197,7 +197,7 @@
 	h3 {
 		font-family: var(--font-heading);
 		color: var(--color-heading);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	h2 {
 		margin: 0 0 0.85rem;
@@ -281,9 +281,11 @@
 		color: #fff;
 	}
 	.resources h2 {
-		font-size: 0.85rem;
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 700;
 		color: #fff;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		margin-bottom: 1.25rem;
 	}
@@ -299,8 +301,8 @@
 	.server strong {
 		font-family: var(--font-heading);
 		font-size: 2.5rem;
-		font-weight: 700;
-		letter-spacing: -0.04em;
+		font-weight: 600;
+		letter-spacing: -0.01em;
 		line-height: 1.1;
 	}
 	.server span {
@@ -331,7 +333,7 @@
 	.step-number {
 		display: block;
 		font-family: var(--font-heading);
-		font-weight: 700;
+		font-weight: 600;
 		font-size: 1.7rem;
 		color: var(--acss-red-dark);
 		margin-bottom: 0.7rem;
@@ -452,7 +454,7 @@
 	}
 	.sheet-number {
 		font-family: var(--font-heading);
-		font-weight: 700;
+		font-weight: 600;
 		font-size: 1.35rem;
 		color: var(--acss-red-dark);
 	}
@@ -540,7 +542,7 @@
 		margin: 0 0 0.25rem;
 		font-family: var(--font-heading);
 		font-size: 0.98rem;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.45;
 		color: var(--color-heading);
 	}

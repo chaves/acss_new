@@ -29,7 +29,7 @@ const config: Config = {
 			}
 		},
 		fontFamily: {
-			heading: ['Quicksand', 'sans-serif'],
+			heading: ['Source Serif 4', 'Georgia', 'serif'],
 			body: ['Montserrat', 'sans-serif']
 		},
 		boxShadow: {

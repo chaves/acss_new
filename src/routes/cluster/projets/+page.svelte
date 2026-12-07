@@ -128,12 +128,12 @@
 		margin: 0 0 1rem;
 		font-family: var(--font-heading);
 		font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-heading);
 	}
 	h3 {
 		margin: 0;
-		font-weight: 700;
+		font-weight: 600;
 		font-family: var(--font-heading);
 		font-size: 1.1rem;
 		line-height: 1.4;
@@ -275,7 +275,7 @@
 		margin: 0 0 0.35rem;
 		font-family: var(--font-heading);
 		font-size: 1.05rem;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.45;
 		color: var(--color-heading);
 	}

@@ -2,9 +2,10 @@
 @import '@fontsource/montserrat/500.css';
 @import '@fontsource/montserrat/600.css';
 @import '@fontsource/montserrat/700.css';
-@import '@fontsource/quicksand/400.css';
-@import '@fontsource/quicksand/600.css';
-@import '@fontsource/quicksand/700.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/600.css';
+@import '@fontsource/source-serif-4/700.css';
+@import '@fontsource/source-serif-4/400-italic.css';
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
@@ -27,14 +28,15 @@
 	--acss-red-pale: rgba(182, 70, 124, 0.08);
 
 	/* Semantic colors */
-	--color-heading: #1e293b;
+	--color-heading: #14244a; /* deep ACSS navy: headings read as one family with the logo */
 	--color-body: #475569;
-	--color-muted: #64748b; /* slate-500: >= 4.5:1 on white and #f8fafc (WCAG AA) */
+	--color-muted: #5b6474; /* >= 4.5:1 on white and on the paper background (WCAG AA) */
 
 	/* Backgrounds */
 	--bg-primary: #ffffff;
-	--bg-secondary: #f8fafc;
-	--bg-tertiary: #f1f5f9;
+	--bg-secondary: #f6f5f1; /* warm paper: alternating bands instead of cool grey cards */
+	--bg-tertiary: #eeece6;
+	--bg-ink: #14244a; /* dark band (footer) */
 	--bg-accent: #eef3fb;
 
 	/* Layout and type */
@@ -43,7 +45,7 @@
 	--radius-sm: 0.375rem;
 	--radius-md: 0.625rem;
 	--radius-lg: 0.875rem;
-	--font-heading: 'Quicksand', sans-serif;
+	--font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 	--font-body: 'Montserrat', sans-serif;
 
 	/* Gradients */
@@ -131,14 +133,12 @@
 	}
 
 	.btn-primary {
-		background: var(--gradient-blue);
+		background: var(--acss-blue-dark);
 		color: white;
-		box-shadow: 0 4px 14px rgba(74, 108, 170, 0.3);
 	}
 
 	.btn-primary:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 6px 20px rgba(74, 108, 170, 0.4);
+		background: var(--color-heading);
 	}
 
 	.btn-secondary {
@@ -150,6 +150,18 @@
 	.btn-secondary:hover {
 		background: var(--acss-red);
 		color: white;
+	}
+
+	/* Eyebrow: small spaced capitals above a heading */
+	.eyebrow {
+		margin: 0 0 0.5rem;
+		color: var(--acss-red-dark);
+		font-family: var(--font-body);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		line-height: 1.4;
+		text-transform: uppercase;
 	}
 
 	/* Accent Line */
@@ -177,9 +189,9 @@
 
 	/* Statistics */
 	.stat-number {
-		font-family: 'Quicksand', sans-serif;
+		font-family: var(--font-heading);
 		font-size: 3rem;
-		font-weight: 700;
+		font-weight: 600;
 		background: var(--gradient-brand);
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
@@ -501,7 +513,7 @@ nav li.has-child::after {
 }
 
 .editorial-kicker {
-	font-family: var(--font-heading);
+	font-family: var(--font-body);
 	font-size: 0.8rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -762,3 +774,54 @@ nav li.has-child::after {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+/* Full-width band: the background runs edge to edge while the content stays in the page column.
+   box-shadow + clip-path paint outside the container without causing horizontal scrolling. */
+.band {
+	--band-bg: var(--bg-secondary);
+	background: var(--band-bg);
+	box-shadow: 0 0 0 100vmax var(--band-bg);
+	clip-path: inset(0 -100vmax);
+}
+
+.band-white {
+	--band-bg: var(--bg-primary);
+}
+
+/* Solid call to action: the one main action of a section.
+   Outside the components layer so it wins over the generic .main a colour. */
+.cta,
+.main a.cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.625rem 1.25rem;
+	border-radius: var(--radius-sm);
+	background: var(--acss-blue-dark);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color var(--transition-fast);
+}
+
+.cta:hover,
+.main a.cta:hover {
+	background: var(--color-heading);
+	color: #fff;
+}
+
+.cta.cta-outline,
+.main a.cta.cta-outline {
+	border: 1px solid currentColor;
+	background: transparent;
+	color: var(--acss-blue-dark);
+}
+
+.cta.cta-outline:hover,
+.main a.cta.cta-outline:hover {
+	background: var(--acss-blue-pale);
+	color: var(--color-heading);
+}
+

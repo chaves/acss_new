@@ -131,7 +131,7 @@
 
 	.article-content :global(.prose h2),
 	.article-content :global(.prose h3) {
-		font-family: var(--font-heading, 'Quicksand', sans-serif);
+		font-family: var(--font-heading);
 		color: var(--color-heading, #1e293b);
 	}
 

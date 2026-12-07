@@ -49,7 +49,7 @@
 		margin: 0 0 0.4rem;
 		font-family: var(--font-heading);
 		font-size: clamp(1.2rem, 2vw, 1.45rem);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-heading);
 	}
 	p {
