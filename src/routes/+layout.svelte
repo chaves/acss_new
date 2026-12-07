@@ -5,11 +5,11 @@
 	import { getLocale, setLocale, locales, baseLocale } from '#lib/paraglide/runtime.js';
 	import '../app.css';
 	// Fonts on the critical path: Source Serif 4 600 (headings, home LCP text), 400 (lead
-	// text), Montserrat 400 (body). Preloading them avoids waiting for the CSS to discover
+	// text), Montserrat variable (body). Preloading them avoids waiting for the CSS to discover
 	// them. ?url resolves to the same hashed file the @fontsource CSS references.
 	import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 	import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
-	import montserrat400 from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
+	import montserratVariable from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 
 	import Navigation from '#lib/components/layout/Navigation.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-	{#each [serif600, serif400, montserrat400] as font (font)}
+	{#each [serif600, serif400, montserratVariable] as font (font)}
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
 	{/each}
 	{#each alternates as alternate (alternate.hreflang)}

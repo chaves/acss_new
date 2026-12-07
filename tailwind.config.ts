@@ -30,7 +30,7 @@ const config: Config = {
 		},
 		fontFamily: {
 			heading: ['Source Serif 4', 'Georgia', 'serif'],
-			body: ['Montserrat', 'sans-serif']
+			body: ['Montserrat Variable', 'Montserrat', 'sans-serif']
 		},
 		boxShadow: {
 			sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
