@@ -84,10 +84,22 @@ const config: Config = {
 				'blueGray-700': '#334155',
 				'blueGray-800': '#1e293b',
 				'blueGray-900': '#0f172a',
+				// Numbered blues follow the ACSS scale, so utility classes (text-blue-600, bg-blue-50…)
+				// stay within the palette instead of Tailwind's default bright blue.
 				blue: {
 					light: '#85d7ff',
 					DEFAULT: '#009eeb',
-					dark: '#1573a1'
+					dark: '#1573a1',
+					50: '#f3f5f9',
+					100: '#e6ecf6',
+					200: '#cfdaf0',
+					300: '#a9bee2',
+					400: '#7d9bcf',
+					500: '#4a6caa',
+					600: '#1d4796',
+					700: '#183d82',
+					800: '#14244a',
+					900: '#0f1c3a'
 				},
 				pink: {
 					light: '#ff7ce5',

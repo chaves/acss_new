@@ -797,7 +797,7 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 0.75rem;
+		border-radius: var(--radius-lg);
 	}
 
 	.mission-network figcaption {

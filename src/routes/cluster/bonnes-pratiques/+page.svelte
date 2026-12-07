@@ -126,7 +126,7 @@
 		height: 100%;
 		padding: 1.35rem 1.4rem;
 		border: 1px solid #d5deec;
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: #fff;
 		color: inherit;
 		text-decoration: none;
@@ -174,7 +174,7 @@
 	}
 	.members {
 		padding: 1.5rem;
-		border-radius: 1rem;
+		border-radius: var(--radius-lg);
 		background: var(--bg-secondary);
 		border-top: 3px solid var(--acss-red);
 		font-size: 0.9rem;

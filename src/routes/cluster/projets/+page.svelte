@@ -310,7 +310,7 @@
 	}
 	.empty {
 		padding: 1.25rem 1.4rem;
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: var(--bg-secondary);
 		font-size: 0.9rem;
 	}

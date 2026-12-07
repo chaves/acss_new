@@ -92,7 +92,7 @@
 		overflow: hidden;
 		background: white;
 		border: 1px solid rgba(74, 108, 170, 0.11);
-		border-radius: var(--radius-md, 0.875rem);
+		border-radius: var(--radius-md);
 	}
 
 	.post-item.card-variant:hover,

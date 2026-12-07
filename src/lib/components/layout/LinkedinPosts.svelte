@@ -102,7 +102,7 @@
 		min-width: 0;
 		padding: 1rem 1.125rem;
 		border: 1px solid rgba(74, 108, 170, 0.12);
-		border-radius: 0.625rem;
+		border-radius: var(--radius-lg);
 		background: var(--bg-primary, #fff);
 	}
 

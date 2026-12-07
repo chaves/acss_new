@@ -27,13 +27,13 @@
 		align-items: center;
 		padding: clamp(1.25rem, 3vw, 1.75rem);
 		border: 1px solid #dfe6f2;
-		border-radius: 1rem;
+		border-radius: var(--radius-lg);
 		background: var(--bg-secondary);
 	}
 	.logo {
 		display: block;
 		padding: 0.25rem 0.5rem;
-		border-radius: 0.6rem;
+		border-radius: var(--radius-lg);
 		background: #fff;
 		line-height: 0;
 	}

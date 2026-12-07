@@ -89,6 +89,6 @@
 		@apply mt-2;
 	}
 	img {
-		@apply float-right ml-6 hidden rounded-xl border border-gray-200 bg-white shadow lg:block;
+		@apply float-right ml-6 hidden rounded-lg border border-gray-200 bg-white shadow lg:block;
 	}
 </style>

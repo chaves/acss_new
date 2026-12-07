@@ -67,7 +67,7 @@
 	{:else}
 		<div class="order-0 md:order-0 mb-12 w-full px-3 pr-12 md:w-1/3">
 			<img
-				class="w-80 rounded-xl object-cover shadow-md"
+				class="w-80 rounded-lg object-cover shadow-md"
 				src="/images/photos_equipe/{membre.ImageFileName}"
 				alt="{membre.FirstName} {membre.LastName}"
 				width="320"

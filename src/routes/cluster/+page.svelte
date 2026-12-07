@@ -237,7 +237,7 @@
 		justify-content: center;
 		gap: 0.7rem;
 		padding: 0.95rem 1.2rem;
-		border-radius: 0.65rem;
+		border-radius: var(--radius-lg);
 		background: var(--acss-blue-dark);
 		color: #fff;
 		font-size: 0.95rem;
@@ -276,7 +276,7 @@
 	}
 	.resources {
 		padding: clamp(1.5rem, 3vw, 2rem);
-		border-radius: 1rem;
+		border-radius: var(--radius-lg);
 		background: var(--acss-blue-dark);
 		color: #fff;
 	}
@@ -391,7 +391,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.9rem 1.15rem;
-		border-radius: 0.65rem;
+		border-radius: var(--radius-lg);
 		border: 1.5px solid var(--acss-blue-dark);
 		color: var(--acss-blue-dark);
 		font-size: 0.95rem;
@@ -404,9 +404,9 @@
 	}
 	.practices {
 		padding: clamp(1.75rem, 4vw, 2.75rem);
-		border-radius: 1.25rem;
-		background: linear-gradient(135deg, #f4f7fd 0%, #fbf3f7 100%);
-		border: 1px solid #dfe6f2;
+		border-radius: var(--radius-lg);
+		background: var(--bg-secondary);
+		border: 1px solid rgba(20, 36, 74, 0.08);
 	}
 	.practices-head {
 		max-width: 70ch;
@@ -437,7 +437,7 @@
 		gap: 0.45rem;
 		height: 100%;
 		padding: 1.2rem 1.2rem 1.35rem;
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: #fff;
 		border: 1px solid #d5deec;
 		color: inherit;
@@ -474,7 +474,7 @@
 		gap: 0.5rem;
 		margin-top: 1.5rem;
 		padding: 0.9rem 1.2rem;
-		border-radius: 0.65rem;
+		border-radius: var(--radius-lg);
 		background: var(--acss-blue-dark);
 		color: #fff;
 		font-size: 0.95rem;
@@ -507,7 +507,7 @@
 	.latest li {
 		padding: 1.2rem 1.25rem;
 		border: 1px solid #d5deec;
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: #fff;
 	}
 	.latest-meta {
@@ -553,7 +553,7 @@
 	}
 	.latest-empty {
 		padding: 1.1rem 1.3rem;
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: var(--bg-secondary);
 		font-size: 0.9rem;
 	}

@@ -30,31 +30,29 @@
 	/* Semantic colors */
 	--color-heading: #14244a; /* deep ACSS navy: headings read as one family with the logo */
 	--color-body: #475569;
-	--color-muted: #5b6474; /* >= 4.5:1 on white and on the paper background (WCAG AA) */
+	--color-muted: #5b6474; /* >= 4.5:1 on white and on the band background (WCAG AA) */
 
 	/* Backgrounds */
 	--bg-primary: #ffffff;
-	--bg-secondary: #f6f5f1; /* warm paper: alternating bands instead of cool grey cards */
-	--bg-tertiary: #eeece6;
+	--bg-secondary: #f3f5f9; /* pale ACSS blue-grey: alternating bands */
+	--bg-tertiary: #e9edf4;
 	--bg-ink: #14244a; /* dark band (footer) */
 	--bg-accent: #eef3fb;
 
 	/* Layout and type */
 	--content-max: 1280px;
 	--reading-max: 72ch;
-	--radius-sm: 0.375rem;
-	--radius-md: 0.625rem;
-	--radius-lg: 0.875rem;
+	/* Restrained corners: editorial rather than app-like */
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
 	--font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 	--font-body: 'Montserrat', sans-serif;
 
 	/* Gradients */
 	--gradient-brand: linear-gradient(135deg, var(--acss-blue) 0%, var(--acss-red) 100%);
-	--gradient-brand-soft: linear-gradient(
-		135deg,
-		var(--acss-blue-pale) 0%,
-		var(--acss-red-pale) 100%
-	);
+	/* Flat on purpose: soft surfaces use the band colour rather than a blue-pink wash */
+	--gradient-brand-soft: linear-gradient(var(--bg-secondary), var(--bg-secondary));
 	--gradient-blue: linear-gradient(135deg, var(--acss-blue) 0%, var(--acss-blue-dark) 100%);
 	--gradient-red: linear-gradient(135deg, var(--acss-red) 0%, var(--acss-red-dark) 100%);
 
@@ -86,7 +84,7 @@
 
 	/* Card System */
 	.card {
-		@apply rounded-xl bg-white p-6;
+		@apply rounded-lg bg-white p-6;
 		box-shadow: none;
 		border: 1px solid rgba(74, 108, 170, 0.08);
 		transition: all var(--transition-base);
@@ -97,25 +95,25 @@
 	}
 
 	.card-flat {
-		@apply rounded-xl bg-white p-6;
+		@apply rounded-lg bg-white p-6;
 		border: 1px solid rgba(74, 108, 170, 0.1);
 	}
 
 	.card-gradient {
-		@apply rounded-xl p-6;
+		@apply rounded-lg p-6;
 		background: var(--gradient-brand-soft);
 	}
 
 	/* Featured card with gradient border */
 	.card-featured {
-		@apply relative rounded-xl bg-white p-6;
+		@apply relative rounded-lg bg-white p-6;
 	}
 
 	.card-featured::before {
 		content: '';
 		position: absolute;
 		inset: 0;
-		border-radius: 0.75rem;
+		border-radius: var(--radius-lg);
 		padding: 2px;
 		background: var(--gradient-brand);
 		-webkit-mask:
@@ -412,7 +410,7 @@ nav li.has-child::after {
    ============================================ */
 
 .error {
-	@apply my-3 rounded-xl bg-red-500 p-3 text-white shadow-md shadow-red-500/50 hover:bg-red-600 hover:shadow-none;
+	@apply my-3 rounded-lg bg-red-500 p-3 text-white shadow-md shadow-red-500/50 hover:bg-red-600 hover:shadow-none;
 }
 
 .help {
@@ -420,7 +418,7 @@ nav li.has-child::after {
 }
 
 .submit {
-	@apply rounded-xl bg-blue-500 px-4 py-2 text-white shadow-md shadow-blue-500/50 hover:bg-blue-600 hover:shadow-none;
+	@apply rounded-lg bg-blue-500 px-4 py-2 text-white shadow-md shadow-blue-500/50 hover:bg-blue-600 hover:shadow-none;
 }
 
 /* ============================================
@@ -825,3 +823,11 @@ nav li.has-child::after {
 	color: var(--color-heading);
 }
 
+
+/* Headings inside article bodies (blog posts, seminar abstracts, editorial pages) use the serif */
+.main :is(.prose, .editorial-page, .reading-page, .workshop-copy) :is(h2, h3, h4) {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	color: var(--color-heading);
+	letter-spacing: -0.005em;
+}

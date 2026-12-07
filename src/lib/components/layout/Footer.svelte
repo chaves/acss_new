@@ -210,7 +210,7 @@
 		margin-bottom: 1.5rem;
 		padding: 0.75rem 1.25rem;
 		border: 1px solid rgba(74, 108, 170, 0.14);
-		border-radius: 0.9rem;
+		border-radius: var(--radius-lg);
 		background: #fff;
 	}
 

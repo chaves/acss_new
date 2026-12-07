@@ -218,7 +218,7 @@
 	}
 
 	.main-card {
-		@apply rounded-2xl border-2 border-blue-100 bg-white p-8;
+		@apply rounded-lg border-2 border-blue-100 bg-white p-8;
 	}
 
 	.datetime-header {
@@ -270,7 +270,7 @@
 	}
 
 	.abstract-card {
-		@apply mt-6 rounded-2xl border-2 border-blue-100 bg-white p-8;
+		@apply mt-6 rounded-lg border-2 border-blue-100 bg-white p-8;
 	}
 
 	.abstract-header {
@@ -287,14 +287,13 @@
 
 	.abstract-content {
 		@apply text-gray-600 leading-relaxed text-justify;
-		border-left: 4px solid;
-		border-image: linear-gradient(180deg, #4a6caa, #b6467c) 1;
+		border-left: 2px solid var(--acss-red);
 		padding-left: 1.5rem;
 	}
 
 	/* Presentations Section */
 	.presentations-section {
-		@apply mt-6 rounded-2xl border-2 border-blue-100 bg-white p-8;
+		@apply mt-6 rounded-lg border-2 border-blue-100 bg-white p-8;
 	}
 
 	.presentations-header {
@@ -314,12 +313,12 @@
 	}
 
 	.presentation-card {
-		@apply flex items-center gap-4 rounded-lg border border-gray-200 bg-gradient-to-r from-gray-50 to-white px-5 py-4 no-underline transition-all;
+		@apply flex items-center gap-4 rounded-lg border border-gray-200 bg-white px-5 py-4 no-underline transition-all;
 	}
 
 	.presentation-card:hover {
 		@apply border-blue-300 shadow-md;
-		background: linear-gradient(135deg, rgba(59, 130, 246, 0.04) 0%, rgba(59, 130, 246, 0.02) 100%);
+		background: var(--bg-secondary);
 		transform: translateY(-1px);
 	}
 

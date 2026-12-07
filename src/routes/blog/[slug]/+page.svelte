@@ -114,7 +114,7 @@
 		max-width: 100%;
 		height: auto;
 		max-height: min(32rem, 70vh);
-		border-radius: var(--radius-lg, 1.25rem);
+		border-radius: var(--radius-lg);
 		border: 1px solid rgba(74, 108, 170, 0.1);
 	}
 

@@ -421,7 +421,7 @@
 	}
 
 	.registration-button {
-		@apply inline-block rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-3 font-semibold text-white shadow-md transition hover:from-blue-700 hover:to-blue-800 hover:shadow-lg no-underline;
+		@apply inline-block rounded-md bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-800 no-underline;
 	}
 
 	.registration-button:hover {

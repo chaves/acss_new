@@ -35,7 +35,7 @@
 	<StructuredData data={breadcrumbSchema} />
 {/if}
 
-<section class="breadcrumb-section">
+<section class="breadcrumb-section band">
 	<div class="breadcrumb-content">
 		<div class="breadcrumb-inner">
 			<!-- Breadcrumb navigation appears first to establish context before the page title. -->
@@ -106,10 +106,11 @@
 </section>
 
 <style>
+	/* Page header as a full-width band directly under the site header, like the home page */
 	.breadcrumb-section {
-		margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-		padding-bottom: clamp(1.25rem, 2vw, 1.75rem);
-		border-bottom: 1px solid rgba(74, 108, 170, 0.16);
+		margin-top: calc(-1 * clamp(1.5rem, 3.5vw, 3rem));
+		margin-bottom: clamp(2rem, 4vw, 3rem);
+		padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.75rem);
 		overflow-wrap: anywhere;
 	}
 
@@ -133,10 +134,10 @@
 
 	/* Optional elements */
 	.breadcrumb-fonction {
-		font-size: 1rem;
-		color: var(--acss-blue-dark, #1D4796);
+		font-size: 1.0625rem;
+		color: var(--color-body, #475569);
 		margin-top: 0.85rem;
-		font-weight: 500;
+		font-weight: 400;
 		max-width: 72ch;
 	}
 

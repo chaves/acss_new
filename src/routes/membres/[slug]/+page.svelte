@@ -73,7 +73,7 @@
 			style="visibility: visible; animation-delay: 0.5s; animation-name: fadeIn;"
 		>
 			<img
-				class="w-80 rounded-xl object-cover shadow-md"
+				class="w-80 rounded-lg object-cover shadow-md"
 				src="/images/photos_members/{data.membre.photo}"
 				alt="{data.membre.first_name} {data.membre.last_name}"
 				width="320"

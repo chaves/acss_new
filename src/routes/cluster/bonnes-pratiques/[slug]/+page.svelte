@@ -414,7 +414,7 @@
 		gap: 0.25rem;
 		padding: 1rem 1.2rem;
 		border: 1px solid #d5deec;
-		border-radius: 0.8rem;
+		border-radius: var(--radius-lg);
 		text-decoration: none;
 		color: inherit;
 	}
@@ -455,7 +455,7 @@
 			max-height: none;
 			padding: 1rem 1.1rem;
 			border: 1px solid #d5deec;
-			border-radius: 0.7rem;
+			border-radius: var(--radius-lg);
 		}
 	}
 	@media (max-width: 600px) {

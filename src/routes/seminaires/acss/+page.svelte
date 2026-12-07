@@ -294,7 +294,7 @@
 	}
 
 	.status-badge.upcoming {
-		background: linear-gradient(135deg, rgba(182, 70, 124, 0.15) 0%, rgba(182, 70, 124, 0.1) 100%);
+		background: var(--acss-red-pale);
 		color: #b6467c;
 		border: 1px solid rgba(182, 70, 124, 0.3);
 	}
