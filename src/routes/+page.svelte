@@ -563,6 +563,12 @@
 		margin-bottom: 1.5rem;
 	}
 
+	/* The two disciplines in italics rather than in two colours */
+	.mission-description :is(.site_blue, .site_red) {
+		color: inherit;
+		font-style: italic;
+	}
+
 	.mission-list {
 		list-style: none;
 		padding: 0;

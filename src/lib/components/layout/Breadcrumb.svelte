@@ -156,7 +156,7 @@
 	}
 
 	.date-value {
-		color: var(--acss-blue, #4a6caa);
+		color: var(--color-muted, #5b6474);
 		font-weight: 500;
 	}
 

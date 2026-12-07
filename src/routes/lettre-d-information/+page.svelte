@@ -95,12 +95,10 @@
 
 <SEO title="Institut ACSS-PSL : {pageTitle}" description={m.seo_newsletter_description()} />
 
-<Breadcrumb title={pageTitle} title_path={pageTitle} />
+<Breadcrumb title={pageTitle} title_path={pageTitle} fonction={m.newsletter_description()} />
 
 <div class="newsletter-shell">
 	<div class="newsletter-card">
-		<h2 class="newsletter-title">{pageTitle}</h2>
-		<p class="newsletter-description">{m.newsletter_description()}</p>
 
 		{#if formState === 'success'}
 			<div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
@@ -283,19 +281,6 @@
 		background: white;
 	}
 
-	.newsletter-title {
-		margin-bottom: 0.75rem;
-		font-family: var(--font-heading);
-		font-size: clamp(1.5rem, 3vw, 2rem);
-		font-weight: 600;
-		color: var(--color-heading);
-	}
-
-	.newsletter-description {
-		margin-bottom: 2rem;
-		line-height: 1.7;
-		color: var(--color-body);
-	}
 
 	.form-input {
 		width: 100%;

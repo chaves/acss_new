@@ -27,6 +27,10 @@
 	}: Props = $props();
 	let formattedDate = $derived(formatDate(post.publishedAt));
 	let imageLoading = $derived<ImageLoading>(priority ? 'eager' : 'lazy');
+	// Upright images (covers, posters, logos) are shown whole instead of being cropped to the band
+	let uprightImage = $derived(
+		Boolean(post.Image?.width && post.Image?.height && post.Image.width / post.Image.height < 1.2)
+	);
 	let imageFetchPriority = $derived<'high' | 'low' | 'auto'>(index === 0 ? 'high' : 'auto');
 	// Rendered widths measured per variant: compact 4rem; card ~360-385px; featured up to ~490px
 	const imageSizes = {
@@ -42,7 +46,7 @@
 	class="post-item"
 >
 	{#if post.Image && showImage}
-		<div class="post-image-wrapper">
+		<div class="post-image-wrapper" class:contain={uprightImage}>
 			<OptimizedImage
 				image={post.Image}
 				alt={post.Title}
@@ -192,8 +196,17 @@
 	}
 
 	.meta-date {
-		color: var(--acss-blue, #4a6caa);
+		color: var(--color-muted, #5b6474);
 		font-weight: 500;
+	}
+
+	.post-image-wrapper.contain {
+		padding: 0.75rem;
+		background: var(--bg-secondary, #f3f5f9);
+	}
+
+	.post-image-wrapper.contain :global(.post-image) {
+		object-fit: contain;
 	}
 
 	@media (min-width: 800px) {

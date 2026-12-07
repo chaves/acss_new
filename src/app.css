@@ -546,6 +546,12 @@ nav li.has-child::after {
 	color: var(--acss-red);
 }
 
+/* In running text the coloured keywords become plain emphasis: bold in the heading colour.
+   Colour is kept for accents, not for words. */
+.editorial-page :is(.site_blue, .site_red) {
+	color: var(--color-heading);
+}
+
 .bg-site-blue {
 	background-color: var(--acss-blue);
 }
@@ -598,118 +604,6 @@ nav li.has-child::after {
 	background-size: 24px 24px;
 	opacity: 0.03;
 	pointer-events: none;
-}
-
-/* ============================================
-   SEMINAR DETAIL PATTERN
-   ============================================ */
-
-.main .seminar-detail {
-	max-width: 880px;
-}
-
-.main .seminar-detail .status-banner {
-	width: fit-content;
-	border-radius: 999px;
-	border: 1px solid rgba(74, 108, 170, 0.14);
-	background: var(--bg-secondary);
-	color: var(--color-body);
-}
-
-.main .seminar-detail .status-banner.upcoming {
-	background: var(--bg-accent);
-	color: var(--acss-blue-dark);
-}
-
-.main .seminar-detail .status-banner.past {
-	background: var(--bg-tertiary);
-	color: var(--color-body);
-}
-
-.main .seminar-detail .main-card,
-.main .seminar-detail .abstract-card,
-.main .seminar-detail .presentations-section {
-	border: 1px solid rgba(74, 108, 170, 0.12);
-	border-radius: var(--radius-lg);
-	background: var(--bg-primary);
-	box-shadow: none;
-}
-
-.main .seminar-detail .main-card {
-	padding: clamp(1.5rem, 4vw, 3rem);
-}
-
-.main .seminar-detail .datetime-header {
-	border-color: rgba(74, 108, 170, 0.12);
-}
-
-.main .seminar-detail .date-large,
-.main .seminar-detail .presenter-name {
-	font-family: var(--font-heading);
-	color: var(--color-heading);
-}
-
-.main .seminar-detail .date-large {
-	font-size: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.main .seminar-detail .presenter-homepage,
-.main .seminar-detail .back-link a {
-	color: var(--acss-blue-dark);
-}
-
-.main .seminar-detail .seminar-title {
-	font-family: var(--font-heading);
-	font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-	font-style: normal;
-	color: var(--color-heading);
-}
-
-.main .seminar-detail .abstract-header svg,
-.main .seminar-detail .presentations-header svg {
-	color: var(--acss-blue);
-}
-
-.main .seminar-detail .abstract-content {
-	border-image: none;
-	border-left: 3px solid var(--acss-red);
-	color: var(--color-body);
-	line-height: 1.75;
-}
-
-/* Abstracts are rendered from Markdown/HTML: keep paragraph rhythm and readable links. */
-.abstract-content > * + *,
-.abstract-text > * + * {
-	margin-top: 0.75em;
-}
-
-.abstract-content a,
-.abstract-text a {
-	color: var(--acss-blue-dark);
-	text-decoration: underline;
-}
-
-.main .seminar-detail .presentation-card {
-	border-color: rgba(74, 108, 170, 0.12);
-	background: var(--bg-secondary);
-	background-image: none;
-	box-shadow: none;
-}
-
-.main .seminar-detail .presentation-card:hover {
-	border-color: rgba(74, 108, 170, 0.32);
-	background: var(--bg-primary);
-	background-image: none;
-	box-shadow: none;
-}
-
-.main .seminar-detail .presentation-download {
-	background: var(--bg-accent);
-	color: var(--acss-blue-dark);
-}
-
-.main .seminar-detail .back-link {
-	border-color: rgba(74, 108, 170, 0.12);
 }
 
 /* ============================================

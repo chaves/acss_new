@@ -10,7 +10,7 @@
 		buildEventName
 	} from '#lib/seo/schema-utils.js';
 	import type { PageData } from './$types';
-	import { formatDate } from '#lib/helpers/locale.js';
+	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
 
 	const { data }: { data: PageData } = $props();
 	const session = $derived(data.session);
@@ -56,6 +56,17 @@
 		])
 	);
 
+	let isEn = $derived(isEnglish());
+	const isPast = $derived(session.frontmatter.status === 'past');
+	const longDate = $derived(
+		formatDate(session.frontmatter.date, {
+			weekday: 'long',
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric'
+		})
+	);
+	const fileUrl = (file: string | { url: string }) => (typeof file === 'string' ? file : file.url);
 </script>
 
 <SEO
@@ -75,365 +86,206 @@
 	link_text="ACSS Research Seminar"
 />
 
-<article class="session-detail">
-	<!-- Header -->
-	<header class="session-header">
-		<div class="session-meta">
-			<div class="meta-item">
-				<span class="meta-label">Date:</span>
-				<span class="meta-value">{formatDate(session.frontmatter.date)}</span>
-			</div>
-
-			{#if session.frontmatter.time}
-				<div class="meta-item">
-					<span class="meta-label">Time:</span>
-					<span class="meta-value">{session.frontmatter.time}</span>
-				</div>
-			{/if}
-
-			{#if session.frontmatter.location}
-				<div class="meta-item">
-					<span class="meta-label">Location:</span>
-					<span class="meta-value">{session.frontmatter.location}</span>
-				</div>
-			{/if}
-
-			{#if session.frontmatter.status}
-				<div class="meta-item">
-					<span
-						class="status-badge"
-						class:upcoming={session.frontmatter.status === 'upcoming'}
-						class:past={session.frontmatter.status === 'past'}
-					>
-						{session.frontmatter.status === 'upcoming' ? 'Upcoming' : 'Past Session'}
-					</span>
-				</div>
-			{/if}
-		</div>
-
-		{#if session.frontmatter.image}
-			<div class="session-image">
-				<img src={session.frontmatter.image} alt={session.frontmatter.title} />
-			</div>
+<!-- Laid out like the workshop sessions (SeminarSession.svelte): dateline, body, slides. -->
+<article class="session">
+	<header class="session-head">
+		{#if session.frontmatter.status}
+			<p class="eyebrow">
+				{isPast ? (isEn ? 'Past session' : 'Séance passée') : isEn ? 'Upcoming session' : 'Prochaine séance'}
+			</p>
 		{/if}
-
+		<p class="session-dateline">
+			<time datetime={session.frontmatter.date}>{longDate}</time>
+			{#if session.frontmatter.time}<span>{session.frontmatter.time}</span>{/if}
+			{#if session.frontmatter.location}<span>{session.frontmatter.location}</span>{/if}
+		</p>
 		{#if session.frontmatter.organizers}
-			<div class="organizers">
-				<p class="organizers-label">Organized by:</p>
-				<ul class="organizers-list">
-					{#each session.frontmatter.organizers as organizer}
-						<li>
-							<a href={organizer.url} target="_blank" rel="noopener noreferrer">
-								{organizer.name}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/if}
-
-		{#if session.frontmatter.contact_present || session.frontmatter.contact_attend}
-			<div class="contacts">
-				{#if session.frontmatter.contact_present}
-					<p>
-						<em
-							>To propose a presentation, please contact: <a
-								href="mailto:{session.frontmatter.contact_present}"
-								>{session.frontmatter.contact_present}</a
-							></em
-						>
-					</p>
-				{/if}
-				{#if session.frontmatter.contact_attend}
-					<p>
-						<em
-							>To attend, please contact: <a href="mailto:{session.frontmatter.contact_attend}"
-								>{session.frontmatter.contact_attend}</a
-							></em
-						>
-					</p>
-				{/if}
-			</div>
+			<p class="session-organizers">
+				{isEn ? 'Organised by' : 'Organisé par'}
+				{#each session.frontmatter.organizers as organizer, i (organizer.name)}{i > 0 ? ', ' : ' '}<a
+						href={organizer.url}
+						target="_blank"
+						rel="noopener noreferrer">{organizer.name}</a
+					>{/each}
+			</p>
 		{/if}
 	</header>
 
-	<!-- Content -->
-	<div class="session-content prose">
+	{#if session.frontmatter.image}
+		<img class="session-image" src={session.frontmatter.image} alt="" />
+	{/if}
+
+	<div class="session-section session-content prose">
 		{@html localizeSiteLinks(session.html)}
 	</div>
 
-	{#if session.frontmatter.presentations && session.frontmatter.presentations.length > 0}
-		<section class="presentations-section">
-			<h2 class="presentations-title">
-				<svg xmlns="http://www.w3.org/2000/svg" class="presentations-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-				</svg>
-				Presentation Slides
-			</h2>
-			<div class="presentations-list">
-				{#each session.frontmatter.presentations as presentation}
-					<a
-						href={typeof presentation.file === 'string' ? presentation.file : presentation.file.url}
-						class="presentation-card"
-						download
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<div class="presentation-file-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-							</svg>
-						</div>
-						<div class="presentation-info">
-							<span class="presentation-name">{presentation.title}</span>
-							<span class="presentation-speaker">{presentation.speaker}</span>
-						</div>
-						<div class="presentation-download">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-							</svg>
-							<span>PDF</span>
-						</div>
-					</a>
+	{#if session.frontmatter.presentations?.length}
+		<section class="session-section" aria-labelledby="slides-title">
+			<h2 id="slides-title">{isEn ? 'Slides' : 'Supports de présentation'}</h2>
+			<ul class="slides">
+				{#each session.frontmatter.presentations as presentation (fileUrl(presentation.file))}
+					<li>
+						<a href={fileUrl(presentation.file)} download target="_blank" rel="noopener noreferrer">
+							<span class="slide-title">{presentation.title}</span>
+							<span class="slide-speaker">{presentation.speaker}</span>
+							<span class="slide-format">PDF ↓</span>
+						</a>
+					</li>
 				{/each}
-			</div>
+			</ul>
 		</section>
 	{/if}
 
-	{#if session.frontmatter.registration}
-		<div class="registration">
-			<a href={session.frontmatter.registration} class="registration-button" target="_blank">
-				Register to attend this session
-			</a>
-		</div>
+	{#if session.frontmatter.contact_present || session.frontmatter.contact_attend || session.frontmatter.registration}
+		<section class="session-section session-contacts">
+			{#if session.frontmatter.registration}
+				<p>
+					<a href={session.frontmatter.registration} class="cta" target="_blank" rel="noopener noreferrer">
+						{isEn ? 'Register for this session' : 'S’inscrire à cette séance'}
+					</a>
+				</p>
+			{/if}
+			{#if session.frontmatter.contact_present}
+				<p>
+					{isEn ? 'To propose a presentation:' : 'Pour proposer une présentation :'}
+					<a href="mailto:{session.frontmatter.contact_present}">{session.frontmatter.contact_present}</a>
+				</p>
+			{/if}
+			{#if session.frontmatter.contact_attend}
+				<p>
+					{isEn ? 'To attend:' : 'Pour assister :'}
+					<a href="mailto:{session.frontmatter.contact_attend}">{session.frontmatter.contact_attend}</a>
+				</p>
+			{/if}
+		</section>
 	{/if}
 
-	<!-- Back link -->
-	<div class="back-link">
-		<a href={localizeUrl('/seminaires/acss')}>← Back to all ACSS sessions</a>
-	</div>
+	<p class="session-back">
+		<a href={localizeUrl('/seminaires/acss')}>← {isEn ? 'All ACSS sessions' : 'Toutes les séances ACSS'}</a>
+	</p>
 </article>
 
-<style lang="postcss">
-	.session-detail {
-		@apply mx-auto max-w-4xl;
+<style>
+	.session {
+		max-width: 46rem;
 	}
 
-	.session-header {
-		margin-bottom: 2rem;
-		padding: clamp(1rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.16);
-		border-radius: var(--radius-lg);
-		background: white;
+	.session-head {
+		padding-bottom: 1.5rem;
 	}
 
-	.session-meta {
-		@apply mb-4 flex flex-wrap gap-4;
+	.session-dateline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0;
+		margin: 0;
+		color: var(--color-body);
+		font-size: 0.9375rem;
 	}
 
-	.meta-item {
-		@apply flex items-center gap-2;
+	.session-dateline > * + *::before {
+		content: '·';
+		margin-inline: 0.625rem;
+		color: var(--acss-red);
 	}
 
-	.meta-label {
-		@apply font-semibold text-blueGray-600;
+	.session-dateline time::first-letter {
+		text-transform: uppercase;
 	}
 
-	.meta-value {
-		@apply text-blueGray-700;
-	}
-
-	.status-badge {
-		@apply rounded-full px-3 py-1 text-sm font-semibold;
-	}
-
-	.status-badge.upcoming {
-		@apply bg-green-100 text-green-700;
-	}
-
-	.status-badge.past {
-		@apply bg-gray-100 text-gray-600;
+	.session-organizers {
+		margin: 0.75rem 0 0;
+		color: var(--color-muted);
+		font-size: 0.875rem;
 	}
 
 	.session-image {
-		@apply my-6;
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 26rem;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
 	}
 
-	.session-image img {
-		@apply h-auto w-full rounded-lg;
+	.session-section {
+		padding-block: 1.75rem;
+		border-bottom: 1px solid rgba(20, 36, 74, 0.12);
 	}
 
-	.organizers {
-		@apply my-4 border-l-2 border-blue-400 pl-3;
-	}
-
-	.organizers-label {
-		@apply font-semibold text-blueGray-600;
-	}
-
-	.organizers-list {
-		@apply ml-0 list-none;
-	}
-
-	.organizers-list li {
-		@apply inline;
-	}
-
-	.organizers-list li:not(:last-child)::after {
-		content: ', ';
-	}
-
-	.organizers-list a {
-		@apply text-blue-600;
-	}
-
-	.contacts {
-		@apply mt-4 text-sm;
-	}
-
-	.contacts p {
-		@apply my-1;
-	}
-
-	.contacts a {
-		@apply text-blue-600;
+	.session-section h2 {
+		margin: 0 0 1rem;
+		color: var(--color-heading);
+		font-family: var(--font-heading);
+		font-size: 1.375rem;
+		font-weight: 600;
 	}
 
 	.session-content {
-		margin-top: 2rem;
-		padding: clamp(1rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.16);
-		border-radius: var(--radius-lg);
-		background: white;
+		max-width: none;
 	}
 
-	/* Style the rendered markdown content */
-	.session-content :global(h2) {
-		@apply mb-4 mt-8 border-b border-gray-200 pb-2 text-xl font-semibold;
+	.slides {
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.session-content :global(h3) {
-		@apply mb-3 mt-6 text-lg font-semibold;
+	.slides li + li {
+		border-top: 1px solid rgba(20, 36, 74, 0.08);
 	}
 
-	.session-content :global(h4) {
-		@apply mb-2 mt-4 text-base font-semibold;
-	}
-
-	.session-content :global(p) {
-		@apply my-3 leading-relaxed;
-	}
-
-	.session-content :global(a) {
-		@apply text-blue-600;
-	}
-
-	.session-content :global(ul) {
-		@apply ml-5 list-disc;
-	}
-
-	.session-content :global(strong) {
-		@apply font-semibold;
-	}
-
-	.session-content :global(em) {
-		@apply italic;
-	}
-
-	.session-content :global(hr) {
-		@apply my-8 border-t border-gray-200;
-	}
-
-	/* Presentations Section */
-	.presentations-section {
-		margin-top: 2rem;
-		padding: clamp(1rem, 3vw, 2rem);
-		border: 1px solid rgba(74, 108, 170, 0.16);
-		border-radius: var(--radius-lg);
-		background: white;
-	}
-
-	.presentations-title {
-		@apply mb-5 flex items-center gap-2 text-lg font-semibold text-blueGray-700;
-	}
-
-	.presentations-icon {
-		@apply h-5 w-5 text-blue-600;
-	}
-
-	.presentations-list {
-		@apply space-y-3;
-	}
-
-	.presentation-card {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		padding: 1rem 1.25rem;
-		border: 1px solid rgba(74, 108, 170, 0.16);
-		border-radius: var(--radius-md);
-		background: var(--bg-secondary);
+	.slides a {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.125rem 1rem;
+		padding: 0.75rem 0;
 		text-decoration: none;
 	}
 
-	.presentation-card:hover {
-		border-color: var(--acss-blue);
+	.slide-title {
+		color: var(--color-heading);
+		font-weight: 600;
 	}
 
-	.presentation-file-icon {
-		@apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-50;
+	.slide-speaker {
+		grid-column: 1;
+		color: var(--color-muted);
+		font-size: 0.8125rem;
 	}
 
-	.presentation-file-icon svg {
-		@apply h-5 w-5 text-red-500;
+	.slide-format {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
+		color: var(--acss-blue-dark);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
 	}
 
-	.presentation-info {
-		@apply flex flex-1 flex-col gap-0.5;
+	.slides a:hover .slide-title {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
-	.presentation-name {
-		@apply text-sm font-semibold text-blueGray-700;
+	.session-contacts p {
+		margin: 0;
+		color: var(--color-body);
+		font-size: 0.9375rem;
 	}
 
-	.presentation-speaker {
-		@apply text-xs text-blueGray-500;
+	.session-contacts p + p {
+		margin-top: 0.5rem;
 	}
 
-	.presentation-download {
-		@apply flex flex-shrink-0 flex-col items-center gap-0.5 rounded-lg bg-blue-50 px-3 py-2 text-blue-600 transition-colors;
+	.session-contacts .cta {
+		margin-bottom: 0.75rem;
 	}
 
-	.presentation-card:hover .presentation-download {
-		@apply bg-blue-100 text-blue-700;
-	}
-
-	.presentation-download svg {
-		@apply h-5 w-5;
-	}
-
-	.presentation-download span {
-		@apply text-[10px] font-bold uppercase tracking-wider;
-	}
-
-	.registration {
-		@apply my-8 text-center;
-	}
-
-	.registration-button {
-		@apply inline-block rounded-md bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-800 no-underline;
-	}
-
-	.registration-button:hover {
-		text-decoration: none !important;
-		color: white !important;
-	}
-
-	.back-link {
-		@apply mt-8 border-t pt-4;
-	}
-
-	.back-link a {
-		@apply text-blue-600;
+	.session-back {
+		margin: 1.75rem 0 0;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
 </style>
