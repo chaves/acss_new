@@ -282,15 +282,11 @@
 		</div>
 
 		{#if data.posts.length > 0}
-			<div class="production-wall">
-				<div class="home-featured-publication">
-					<PostItem post={data.posts[0]} index={0} variant="featured" priority={true} />
-				</div>
-				<div class="home-publication-grid">
-					{#each data.posts.slice(1) as post, index}
-						<PostItem {post} index={index + 1} priority={index < 2} showImage={false} />
-					{/each}
-				</div>
+			<!-- The six latest posts as picture cards, three per row on wide screens -->
+			<div class="home-publication-grid">
+				{#each data.posts.slice(0, 6) as post, index (post.Slug)}
+					<PostItem {post} {index} variant="card" />
+				{/each}
 			</div>
 		{:else}
 			<p class="no-content">{isEn ? 'No posts found' : 'Aucun article trouvé'}</p>
@@ -724,65 +720,20 @@
 		background: rgba(20, 36, 74, 0.16);
 	}
 
-	.production-wall {
-		display: grid;
-		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-		align-items: stretch;
-		gap: clamp(1rem, 2.5vw, 2rem);
-	}
-
-	.home-featured-publication {
-		height: 100%;
-	}
-
-	.production-wall .home-featured-publication :global(.post-item.featured-variant) {
-		height: 100%;
-		box-shadow: none;
-	}
-
 	.home-publication-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1rem, 2vw, 1.5rem);
 	}
 
-	.home-publication-grid :global(.post-item) {
-		min-height: 6.5rem;
-		padding: 0.85rem;
-		border: 1px solid rgba(74, 108, 170, 0.11);
-		border-radius: 0.8rem;
-		background: white;
+	.home-publication-grid :global(.post-item.card-variant) {
+		border-color: rgba(20, 36, 74, 0.08);
+		border-radius: var(--radius-sm, 0.375rem);
+		box-shadow: 0 1px 2px rgba(20, 36, 74, 0.04);
 	}
 
-	.home-publication-grid :global(.post-item:hover) {
-		background: var(--bg-accent, #eef3fb);
-		border-color: rgba(74, 108, 170, 0.24);
-	}
-
-	.home-publication-grid :global(.post-title a) {
-		color: var(--color-heading, #1e293b);
-	}
-
-	.home-publication-grid :global(.post-title) {
-		font-size: 0.9rem;
-		line-height: 1.3;
-		margin-bottom: 0.4rem;
-	}
-
-	.home-publication-grid :global(.post-meta) {
-		font-size: 0.75rem;
-	}
-
-	.home-publication-grid :global(.meta-label) {
-		color: var(--color-muted, #94a3b8);
-	}
-
-	.home-publication-grid :global(.meta-date) {
-		color: var(--acss-blue, #4a6caa);
-	}
-
-	.home-publication-grid :global(.post-image-wrapper) {
-		display: none;
+	.home-publication-grid :global(.post-item.card-variant:hover) {
+		border-color: rgba(20, 36, 74, 0.2);
 	}
 
 	.view-all-wrapper {
@@ -801,9 +752,9 @@
 		padding: 2rem;
 	}
 
-	@media (max-width: 1100px) {
-		.production-wall {
-			grid-template-columns: 1fr;
+	@media (max-width: 1023px) {
+		.home-publication-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
@@ -826,9 +777,6 @@
 			grid-template-columns: 1fr;
 		}
 
-		.home-publication-grid :global(.post-item) {
-			min-height: 0;
-		}
 	}
 
 	/* ==================== Mission Visuals ==================== */

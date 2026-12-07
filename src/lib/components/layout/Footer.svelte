@@ -11,6 +11,56 @@
 		fr: { text: 'Cluster de calcul financé par la Région Île-de-France', detail: 'Programme SESAME 2023', link: 'Découvrir le cluster', label: 'Région Île-de-France (nouvel onglet)' },
 		en: { text: 'Computing cluster funded by the Île-de-France Region', detail: 'SESAME 2023 programme', link: 'Discover the cluster', label: 'Île-de-France Region (new tab)' }
 	}[getLocale()];
+
+	// Dark footer columns, in the order of the main menu.
+	const columns = {
+		fr: {
+			tagline: 'Institut de l’Université PSL',
+			follow: 'Suivre sur LinkedIn',
+			activities: 'Activités',
+			institute: 'L’institut',
+			links: [
+				[
+					['Séminaires', '/seminaires'],
+					['Blog', '/blog'],
+					['Cluster de calcul', '/cluster'],
+					['Projets et réalisations', '/cluster/projets'],
+					['Formation', '/formation'],
+					['Bases de données', '/donnees']
+				],
+				[
+					['Mission', '/mission'],
+					['Plateforme', '/plateforme'],
+					['Chercheurs membres', '/membres'],
+					['Équipe', '/equipe'],
+					['Partenariats', '/partenariats']
+				]
+			]
+		},
+		en: {
+			tagline: 'An institute of PSL University',
+			follow: 'Follow on LinkedIn',
+			activities: 'Activities',
+			institute: 'The institute',
+			links: [
+				[
+					['Seminars', '/seminaires'],
+					['Blog', '/blog'],
+					['Computing cluster', '/cluster'],
+					['Projects and outputs', '/cluster/projets'],
+					['Training', '/formation'],
+					['Databases', '/donnees']
+				],
+				[
+					['Mission', '/mission'],
+					['Platform', '/plateforme'],
+					['Member researchers', '/membres'],
+					['Team', '/equipe'],
+					['Partnerships', '/partenariats']
+				]
+			]
+		}
+	}[getLocale()];
 </script>
 
 <footer class="footer">
@@ -77,6 +127,41 @@
 				<a class="region-link" href={localizeUrl('/cluster')}>{region.link} <span aria-hidden="true">→</span></a>
 			</section>
 
+		</div>
+	</div>
+
+	<!-- Dark band: identity and site map -->
+	<div class="footer-dark">
+		<div class="footer-container">
+			<div class="footer-columns">
+				<div class="footer-identity">
+					<a href={localizeUrl('/')} class="footer-logo" aria-label="ACSS-PSL">
+						<img src="/images/logos/acss_logo.svg" alt="" width="200" height="40" loading="lazy" decoding="async" />
+					</a>
+					<p class="footer-name">Applied Computational Social Sciences</p>
+					<p class="footer-tagline">{columns.tagline}</p>
+					<a
+						href="https://www.linkedin.com/company/acss-psl"
+						class="footer-follow"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<LinkedinSolid class="footer-social-icon" aria-hidden="true" />
+						<span>{columns.follow}</span>
+					</a>
+				</div>
+				{#each [columns.activities, columns.institute] as heading, index (heading)}
+					<nav class="footer-nav" aria-label={heading}>
+						<h2 class="footer-heading">{heading}</h2>
+						<ul>
+							{#each columns.links[index] as [label, path] (path)}
+								<li><a href={localizeUrl(path)}>{label}</a></li>
+							{/each}
+						</ul>
+					</nav>
+				{/each}
+			</div>
+
 			<!-- Bottom Bar -->
 			<div class="footer-bottom">
 				<p class="copyright">
@@ -86,15 +171,6 @@
 				</p>
 				<div class="footer-links">
 					<a href={EXTRANET_URL} class="footer-link">Extranet</a>
-					<a
-						href="https://www.linkedin.com/company/acss-psl"
-						class="footer-link social-link"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<LinkedinSolid class="footer-social-icon" />
-						<span>LinkedIn</span>
-					</a>
 					<a href={localizeUrl('/lettre-d-information')} class="footer-link">
 						{m.subscribe_letter()}
 					</a>
@@ -108,14 +184,16 @@
 </footer>
 
 <style>
+	/* Light band first: partner logos and the Région Île-de-France mention need a white
+	   background (regional charter). The site map sits in the dark band below. */
 	.footer {
 		margin-top: clamp(2rem, 4vw, 3rem);
-		background: var(--bg-secondary, #f8fafc);
-		border-top: 1px solid rgba(74, 108, 170, 0.14);
+		background: var(--bg-primary, #fff);
+		border-top: 1px solid rgba(20, 36, 74, 0.1);
 	}
 
 	.footer-content {
-		padding: 1.75rem 0 1rem;
+		padding: 2rem 0 0.5rem;
 	}
 
 	.footer-container {
@@ -228,18 +306,120 @@
 		opacity: 1;
 	}
 
+	/* ==================== Dark band ==================== */
+	.footer-dark {
+		padding: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem;
+		background: var(--bg-ink, #14244a);
+		color: rgba(255, 255, 255, 0.78);
+		border-top: 3px solid var(--acss-red, #b6467c);
+	}
+
+	.footer-columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+		padding-bottom: 2rem;
+	}
+
+	.footer-logo {
+		display: inline-block;
+		line-height: 0;
+	}
+
+	/* The colour logo rendered in white on the dark band */
+	.footer-logo img {
+		width: 10rem;
+		height: auto;
+		filter: brightness(0) invert(1);
+	}
+
+	.footer-name {
+		margin: 1rem 0 0.125rem;
+		color: #fff;
+		font-family: var(--font-heading);
+		font-size: 1.125rem;
+		line-height: 1.35;
+	}
+
+	.footer-tagline {
+		margin: 0 0 1.25rem;
+		font-size: 0.8125rem;
+	}
+
+	.footer-follow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.5rem;
+		padding: 0.375rem 0.875rem;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: var(--radius-sm, 0.375rem);
+		color: #fff;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color 150ms ease;
+	}
+
+	.footer-follow:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.footer-follow :global(.footer-social-icon) {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.footer-heading {
+		margin: 0 0 0.875rem;
+		padding-bottom: 0.625rem;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+		color: #fff;
+		font-family: var(--font-body);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.footer-nav ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer-nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		color: rgba(255, 255, 255, 0.82);
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+
+	.footer-nav a:hover {
+		color: #fff;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.footer-dark a:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+
 	.footer-bottom {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem 2rem;
-		padding-top: 1rem;
-		border-top: 1px solid rgba(74, 108, 170, 0.12);
+		padding-top: 1.25rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.18);
 	}
 
 	.copyright {
-		color: var(--color-muted, #64748b);
+		color: rgba(255, 255, 255, 0.7);
 		font-size: 0.75rem;
 		line-height: 1.8;
 	}
@@ -256,24 +436,24 @@
 		align-items: center;
 		gap: 0.4rem;
 		min-height: 2rem;
-		color: var(--color-muted, #64748b);
+		color: rgba(255, 255, 255, 0.78);
 		font-size: 0.75rem;
 		font-weight: 500;
 		text-decoration: none;
 	}
 
 	.footer-link:hover {
-		color: var(--acss-blue-dark, #1d4796);
+		color: #fff;
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
 
-	.footer-link :global(.footer-social-icon) {
-		width: 0.875rem;
-		height: 0.875rem;
-	}
-
 	@media (min-width: 768px) {
+		.footer-columns {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+			gap: clamp(2rem, 5vw, 4rem);
+		}
+
 		.partners-section {
 			flex-direction: row;
 			align-items: center;

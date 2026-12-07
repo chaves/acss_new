@@ -18,7 +18,7 @@ export const load = (async ({ setHeaders }) => {
 		// Run all API requests and markdown loading concurrently
 		const [upcomingSeminars, recentPosts, acssSessions] = await Promise.all([
 			seminars.getUpcoming(5),
-			posts.getRecent(7),
+			posts.getRecent(6),
 			upcomingAcssSessions()
 		]);
 
