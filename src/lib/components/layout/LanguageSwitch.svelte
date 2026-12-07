@@ -5,9 +5,11 @@
 
 	interface Props {
 		reduced?: boolean;
+		/** Light text, for the dark top bar */
+		dark?: boolean;
 	}
 
-	let { reduced = false }: Props = $props();
+	let { reduced = false, dark = false }: Props = $props();
 
 	// Make current language reactive
 	let currentLang = $derived(getLocale());
@@ -45,7 +47,7 @@
 	};
 </script>
 
-<div class="languageSwitcher" class:reduced>
+<div class="languageSwitcher" class:reduced class:dark>
 	<!-- Language buttons -->
 	<div class="language-buttons">
 		{#each locales as langTag}
@@ -153,6 +155,20 @@
 	.reduced .lang-button.inactive:hover {
 		color: var(--acss-blue-dark, #1d4796);
 		background: #f8fafc;
+	}
+
+	.dark .lang-button.inactive {
+		color: rgba(255, 255, 255, 0.62);
+	}
+
+	.dark .lang-button.active,
+	.dark .lang-button.inactive:hover {
+		color: white;
+		background: transparent;
+	}
+
+	.dark .lang-button.active {
+		border-bottom-color: var(--acss-red, #b6467c);
 	}
 
 	@media (max-width: 1279px) {

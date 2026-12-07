@@ -131,6 +131,22 @@
 	</a>
 {/snippet}
 
+<!-- Top bar: secondary links on a dark band, scrolls away; the header below stays sticky -->
+<div class="topbar">
+	<div class="topbar-inner">
+		<p class="topbar-tagline">
+			Applied Computational Social Sciences <span aria-hidden="true">·</span>
+			{lang === 'en' ? 'PSL University institute' : 'Institut de l’Université PSL'}
+		</p>
+		<div class="topbar-links">
+			{@render accessLinks()}
+			<div class="topbar-lang">
+				<LanguageSwitch reduced dark />
+			</div>
+		</div>
+	</div>
+</div>
+
 <header class="header">
 	<nav class="nav-container" aria-label={lang === 'en' ? 'Main navigation' : 'Navigation principale'}>
 		<!-- Logo -->
@@ -149,12 +165,6 @@
 
 		<!-- Desktop Navigation -->
 		<div class="desktop-nav">
-			<div class="desktop-utilities">
-				{@render accessLinks()}
-				<div class="desktop-lang-switch">
-					<LanguageSwitch reduced />
-				</div>
-			</div>
 			<ul class="nav-list">
 				{#each menu as item}
 					{#if item.children}
@@ -364,7 +374,60 @@
 		top: 0;
 		z-index: 50;
 		background: white;
-		border-bottom: 1px solid rgba(74, 108, 170, 0.12);
+		border-bottom: 1px solid rgba(20, 36, 74, 0.1);
+		box-shadow: 0 1px 0 rgba(20, 36, 74, 0.03), 0 8px 24px -20px rgba(20, 36, 74, 0.35);
+	}
+
+	/* ==================== Top bar (desktop) ==================== */
+	.topbar {
+		display: none;
+		background: var(--bg-ink, #14244a);
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.topbar-inner {
+		max-width: var(--content-max, 1280px);
+		margin: 0 auto;
+		padding: 0 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		min-height: 2.5rem;
+	}
+
+	.topbar-tagline {
+		margin: 0;
+		font-size: 0.75rem;
+		letter-spacing: 0.02em;
+	}
+
+	.topbar-tagline span {
+		margin-inline: 0.375rem;
+		color: var(--acss-red, #b6467c);
+	}
+
+	.topbar-links {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.topbar .utility-link {
+		color: rgba(255, 255, 255, 0.82);
+	}
+
+	.topbar .utility-link:hover {
+		color: white;
+	}
+
+	.topbar .utility-link:focus-visible {
+		outline-color: white;
+	}
+
+	.topbar-lang {
+		padding-left: 1.25rem;
+		border-left: 1px solid rgba(255, 255, 255, 0.2);
 	}
 
 	.nav-container {
@@ -418,12 +481,12 @@
 	.nav-link {
 		display: flex;
 		align-items: center;
-		padding: 0.5rem 0.75rem;
+		padding: 0.625rem 0.75rem;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--acss-blue-dark, #1d4796);
+		color: var(--color-heading, #14244a);
 		text-decoration: none;
-		border-radius: 0.5rem;
+		border-radius: 0;
 		transition: all 0.2s ease-in-out;
 		border: none;
 		background: none;
@@ -433,8 +496,8 @@
 	}
 
 	.nav-link:hover {
-		background: #f1f5f9;
-		color: #0f3474;
+		color: var(--acss-blue-dark, #1d4796);
+		box-shadow: inset 0 -2px rgba(29, 71, 150, 0.25);
 	}
 
 	.nav-link.active {
@@ -474,8 +537,8 @@
 		left: 0;
 		margin-top: 0.5rem;
 		background: white;
-		border-radius: var(--radius-lg);
-		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+		border-radius: var(--radius-md);
+		box-shadow: 0 12px 32px -12px rgba(20, 36, 74, 0.25);
 		padding: 0.5rem;
 		min-width: 16rem;
 		opacity: 0;
@@ -502,15 +565,15 @@
 	}
 
 	.dropdown-item:hover {
-		background: #f1f5f9;
-		color: #1d4796;
-		transform: translateX(4px);
+		background: var(--bg-secondary, #f3f5f9);
+		color: var(--acss-blue-dark, #1d4796);
 	}
 
 	.dropdown-item.active {
-		background: #eff6ff;
-		color: #1d4796;
+		background: var(--bg-secondary, #f3f5f9);
+		color: var(--color-heading, #14244a);
 		font-weight: 600;
+		box-shadow: inset 2px 0 var(--acss-red, #b6467c);
 	}
 
 	/* ==================== Nested Dropdown (Desktop) ==================== */
@@ -550,8 +613,8 @@
 		top: 0;
 		margin-right: 0.5rem;
 		background: white;
-		border-radius: var(--radius-lg);
-		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+		border-radius: var(--radius-md);
+		box-shadow: 0 12px 32px -12px rgba(20, 36, 74, 0.25);
 		padding: 0.5rem;
 		min-width: 14rem;
 		opacity: 0;
@@ -573,23 +636,18 @@
 	}
 
 	.nested-dropdown-item:hover {
-		background: #f1f5f9;
-		color: #1d4796;
-		transform: translateX(4px);
+		background: var(--bg-secondary, #f3f5f9);
+		color: var(--acss-blue-dark, #1d4796);
 	}
 
 	.nested-dropdown-item.active {
-		background: #eff6ff;
-		color: #1d4796;
+		background: var(--bg-secondary, #f3f5f9);
+		color: var(--color-heading, #14244a);
 		font-weight: 600;
+		box-shadow: inset 2px 0 var(--acss-red, #b6467c);
 	}
 
 	/* ==================== Utility Navigation ==================== */
-	.desktop-utilities {
-		display: flex;
-		align-items: center;
-		gap: 1.25rem;
-	}
 
 	.utility-link {
 		display: inline-flex;
@@ -622,10 +680,6 @@
 		flex-shrink: 0;
 	}
 
-	.desktop-lang-switch {
-		padding-left: 1rem;
-		border-left: 1px solid #e2e8f0;
-	}
 
 	/* ==================== Mobile Menu Button ==================== */
 	.mobile-menu-button {
@@ -943,15 +997,17 @@
 	@media (min-width: 1280px) {
 		.nav-container {
 			gap: 2rem;
-			padding-block: 0.625rem;
+			padding-block: 0.875rem;
+		}
+
+		.topbar {
+			display: block;
 		}
 
 		.desktop-nav {
 			display: flex;
 			flex: 1;
-			flex-direction: column;
-			align-items: flex-end;
-			gap: 0.25rem;
+			justify-content: flex-end;
 			min-width: 0;
 		}
 
