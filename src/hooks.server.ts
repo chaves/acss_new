@@ -19,9 +19,9 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 		return resolve(event);
 	}
 
-	// The member pages were removed (December 2026): their addresses, still indexed and linked from
+	// The member and platform pages were removed (December 2026): their addresses, still indexed and linked from
 	// elsewhere, move permanently to the presentation of the institute.
-	const removed = pathname.match(/^(?:\/(en|fr))?\/membres(?:\/.*)?$/);
+	const removed = pathname.match(/^(?:\/(en|fr))?\/(?:membres|plateforme)(?:\/.*)?$/);
 	if (removed) {
 		return new Response(null, {
 			status: 301,

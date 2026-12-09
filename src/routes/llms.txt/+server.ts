@@ -15,11 +15,6 @@ const sections = [
 				note: 'Research programme and scientific positioning'
 			},
 			{
-				url: '/fr/plateforme',
-				title: 'Platform',
-				note: 'Data infrastructure and methodological services'
-			},
-			{
 				url: '/fr/cluster',
 				title: 'Computing cluster',
 				note: 'H100 GPU resources, research project access, downloadable charter and contact'

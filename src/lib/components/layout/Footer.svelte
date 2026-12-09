@@ -30,7 +30,6 @@
 				],
 				[
 					['Mission', '/mission'],
-					['Plateforme', '/plateforme'],
 					['Équipe', '/equipe'],
 					['Partenariats', '/partenariats']
 				]
@@ -52,7 +51,6 @@
 				],
 				[
 					['Mission', '/mission'],
-					['Platform', '/plateforme'],
 					['Team', '/equipe'],
 					['Partnerships', '/partenariats']
 				]

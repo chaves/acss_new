@@ -205,8 +205,8 @@
 				<span>{isEn ? 'Mission' : 'Mission'}</span>
 				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
-			<Link href="/plateforme" class="presentation-link">
-				<span>{isEn ? 'Platform' : 'Plateforme'}</span>
+			<Link href="/cluster/projets" class="presentation-link">
+				<span>{isEn ? 'Projects' : 'Projets'}</span>
 				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
 			<Link href="/equipe" class="presentation-link">

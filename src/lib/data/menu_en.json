@@ -11,10 +11,6 @@
         "path": "/mission"
       },
       {
-        "title": "Platform",
-        "path": "/plateforme"
-      },
-      {
         "title": "Data Scientists Team",
         "path": "/equipe"
       },
