@@ -3,8 +3,8 @@
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 
-	// Address for personal data requests. To confirm before publication.
-	const CONTACT = 'cluster@acss-psl.eu';
+	// Address for personal data requests and newsletter unsubscriptions (the site's contact address).
+	const CONTACT = 'bruno.chavesferreira@dauphine.psl.eu';
 	const UPDATED = { fr: '9 décembre 2026', en: '9 December 2026' };
 	const fr = getLocale() === 'fr';
 </script>
@@ -57,8 +57,9 @@
 			</li>
 		</ul>
 		<p>
-			Base légale : votre consentement, que vous pouvez retirer à tout moment. Ces données sont conservées
-			jusqu’à votre désinscription, puis supprimées. Elles ne sont ni vendues ni cédées, et ne sont
+			Base légale : votre consentement, que vous pouvez retirer à tout moment : pour vous désinscrire, écrivez
+			à <a href="mailto:{CONTACT}">{CONTACT}</a>. Ces données sont conservées jusqu’à votre désinscription, puis
+			supprimées. Elles ne sont ni vendues ni cédées, et ne sont
 			accessibles qu’à l’équipe de l’Institut.
 		</p>
 
@@ -130,8 +131,8 @@
 			<li>a hashed, non-reversible fingerprint of your IP address, used only to limit repeated sign-ups (abuse protection).</li>
 		</ul>
 		<p>
-			Legal basis: your consent, which you can withdraw at any time. This data is kept until you unsubscribe,
-			then deleted. It is never sold or transferred, and only the Institute’s team can access it.
+			Legal basis: your consent, which you can withdraw at any time: to unsubscribe, write to
+			<a href="mailto:{CONTACT}">{CONTACT}</a>. This data is kept until you unsubscribe, then deleted. It is never sold or transferred, and only the Institute’s team can access it.
 		</p>
 
 		<h2>The extranet</h2>
