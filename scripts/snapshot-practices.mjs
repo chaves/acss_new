@@ -2,6 +2,7 @@
 // The extranet renders and sanitises them, and only exposes pages marked `public: true`.
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { withRetry, fetchText } from './retry.mjs';
 
 const source =
 	process.env.ACSS_PRACTICES_FILE ||
@@ -41,10 +42,7 @@ function validate(value) {
 try {
 	const raw = process.env.ACSS_PRACTICES_FILE
 		? await readFile(source, 'utf8')
-		: await fetch(source, { signal: AbortSignal.timeout(20000) }).then((response) => {
-				if (!response.ok) throw new Error('HTTP ' + response.status);
-				return response.text();
-			});
+		: await withRetry('Good practices snapshot', () => fetchText(source));
 	const collection = validate(JSON.parse(raw));
 	const directory = resolve('.generated');
 	await mkdir(directory, { recursive: true });
@@ -54,7 +52,10 @@ try {
 	await rename(temporary, path);
 	console.log(
 		'Good practices snapshot:',
-		JSON.stringify({ revision: collection.revision.sha.slice(0, 7), pages: collection.pages.length })
+		JSON.stringify({
+			revision: collection.revision.sha.slice(0, 7),
+			pages: collection.pages.length
+		})
 	);
 } catch (err) {
 	console.error('Good practices snapshot failed:', err?.message || err?.name || 'UnknownError');

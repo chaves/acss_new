@@ -2,6 +2,7 @@
 // The extranet exposes public fields only (titles, names, institutions) and sanitised output text.
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { withRetry, fetchText } from './retry.mjs';
 
 const source =
 	process.env.ACSS_PROJECTS_FILE ||
@@ -19,7 +20,8 @@ const webUrl = (value) => {
 };
 
 function validate(value) {
-	if (!value || !Array.isArray(value.projects) || !Array.isArray(value.outputs)) throw new Error('shape');
+	if (!value || !Array.isArray(value.projects) || !Array.isArray(value.outputs))
+		throw new Error('shape');
 	const projects = value.projects
 		.filter((project) => id.test(project?.id) && text(project.title))
 		.map((project) => ({
@@ -28,24 +30,38 @@ function validate(value) {
 			applicant: text(project.applicant, 200),
 			institution: text(project.institution, 250),
 			lab: text(project.lab, 250),
-			lead: project.lead && text(project.lead.name, 200) ? { name: text(project.lead.name, 200), affiliation: text(project.lead.affiliation, 300) } : null,
+			lead:
+				project.lead && text(project.lead.name, 200)
+					? { name: text(project.lead.name, 200), affiliation: text(project.lead.affiliation, 300) }
+					: null,
 			ongoing: project.ongoing === true
 		}));
 	const known = new Set(projects.map((project) => project.id));
 	const outputs = value.outputs
 		// An output belongs to a listed project, or has no project and is shown under its author's name.
-		.filter((output) => id.test(output?.id) && (known.has(output.project) || (output.project == null && text(output.author, 200))) && /^\d{4}-\d{2}-\d{2}$/.test(output.date) && typeof output.html === 'string')
-		.map((output) => ({ id: output.id, project: output.project ?? null, author: text(output.author, 200), type: text(output.type, 40) || 'other', date: output.date, url: webUrl(output.url), html: output.html }));
+		.filter(
+			(output) =>
+				id.test(output?.id) &&
+				(known.has(output.project) || (output.project == null && text(output.author, 200))) &&
+				/^\d{4}-\d{2}-\d{2}$/.test(output.date) &&
+				typeof output.html === 'string'
+		)
+		.map((output) => ({
+			id: output.id,
+			project: output.project ?? null,
+			author: text(output.author, 200),
+			type: text(output.type, 40) || 'other',
+			date: output.date,
+			url: webUrl(output.url),
+			html: output.html
+		}));
 	return { projects, outputs };
 }
 
 try {
 	const raw = process.env.ACSS_PROJECTS_FILE
 		? await readFile(source, 'utf8')
-		: await fetch(source, { signal: AbortSignal.timeout(20000) }).then((response) => {
-				if (!response.ok) throw new Error('HTTP ' + response.status);
-				return response.text();
-			});
+		: await withRetry('Cluster projects snapshot', () => fetchText(source));
 	const collection = validate(JSON.parse(raw));
 	const directory = resolve('.generated');
 	await mkdir(directory, { recursive: true });
@@ -53,7 +69,10 @@ try {
 		temporary = path + '.tmp';
 	await writeFile(temporary, JSON.stringify(collection) + '\n');
 	await rename(temporary, path);
-	console.log('Cluster projects snapshot:', JSON.stringify({ projects: collection.projects.length, outputs: collection.outputs.length }));
+	console.log(
+		'Cluster projects snapshot:',
+		JSON.stringify({ projects: collection.projects.length, outputs: collection.outputs.length })
+	);
 } catch (err) {
 	console.error('Cluster projects snapshot failed:', err?.message || err?.name || 'UnknownError');
 	process.exitCode = 1;
