@@ -19,7 +19,6 @@ const staticPages: SitemapPage[] = [
 	{ url: '/cluster', changefreq: 'monthly', priority: 0.8 },
 	{ url: '/cluster/bonnes-pratiques', changefreq: 'monthly', priority: 0.7 },
 	{ url: '/cluster/projets', changefreq: 'weekly', priority: 0.7 },
-	{ url: '/membres', changefreq: 'monthly', priority: 0.8 },
 	{ url: '/equipe', changefreq: 'monthly', priority: 0.8 },
 	{ url: '/seminaires', changefreq: 'weekly', priority: 0.9 },
 	{ url: '/seminaires/acss', changefreq: 'weekly', priority: 0.9 },
@@ -128,7 +127,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 		priority: 0.6
 	}));
 
-	// Individual member pages (/membres/[slug]) are intentionally not linked anymore, so they are left out
 	return [...postPages, ...seminarPages, ...teamPages, ...sessionPages, ...practicePages];
 }
 

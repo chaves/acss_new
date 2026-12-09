@@ -68,7 +68,7 @@
 <p>r and Rstudio (with tidyverse) has to be installed before.</p>
 <h2>Team:</h2>
 <p>
-	<Link href="/membres/christophe-benavent">Christophe Benavent</Link>,
+	<strong>Christophe Benavent</strong>,
 	<Link href="/equipe/bruno-chaves-ferreira">Bruno Chaves Ferreira</Link>,
 	<strong>José Carlos Romero Moreno</strong>
 	and <strong>Olivier Caron</strong> from the Acss Institute.

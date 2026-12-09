@@ -15,10 +15,6 @@
         "path": "/plateforme"
       },
       {
-        "title": "Chercheurs membres de l'institut",
-        "path": "/membres"
-      },
-      {
         "title": "Equipe d'ingénieurs en sciences de données",
         "path": "/equipe"
       },

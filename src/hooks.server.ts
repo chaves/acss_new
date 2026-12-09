@@ -19,6 +19,16 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 		return resolve(event);
 	}
 
+	// The member pages were removed (December 2026): their addresses, still indexed and linked from
+	// elsewhere, move permanently to the presentation of the institute.
+	const removed = pathname.match(/^(?:\/(en|fr))?\/membres(?:\/.*)?$/);
+	if (removed) {
+		return new Response(null, {
+			status: 301,
+			headers: { location: `/${removed[1] || baseLocale}/mission` }
+		});
+	}
+
 	// Redirect root path to default language
 	if (pathname === '/') {
 		return new Response(null, {

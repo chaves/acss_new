@@ -9,7 +9,7 @@ const BASE_URL = 'https://acss-dig.psl.eu';
 /**
  * Absolute URL for a page, carrying the active locale prefix.
  *
- * Both `/membres/x` and `/fr/membres/x` resolve, but the canonical form is the
+ * Both `/equipe/x` and `/fr/equipe/x` resolve, but the canonical form is the
  * prefixed one, so schema URLs must match it — otherwise the same entity is
  * described under two different identifiers.
  */

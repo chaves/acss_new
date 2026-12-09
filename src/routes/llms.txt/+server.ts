@@ -36,11 +36,6 @@ const sections = [
 			},
 			{ url: '/fr/equipe', title: 'Team', note: 'Permanent staff and their roles' },
 			{
-				url: '/fr/membres',
-				title: 'Members',
-				note: 'Affiliated researchers, their institutions and research areas'
-			},
-			{
 				url: '/fr/partenariats',
 				title: 'Partnerships',
 				note: 'Institutional and academic partners'

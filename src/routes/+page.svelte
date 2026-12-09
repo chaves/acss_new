@@ -209,10 +209,6 @@
 				<span>{isEn ? 'Platform' : 'Plateforme'}</span>
 				<span class="presentation-arrow" aria-hidden="true">→</span>
 			</Link>
-			<Link href="/membres" class="presentation-link">
-				<span>{isEn ? 'Members' : 'Membres'}</span>
-				<span class="presentation-arrow" aria-hidden="true">→</span>
-			</Link>
 			<Link href="/equipe" class="presentation-link">
 				<span>{isEn ? 'Team' : 'Équipe'}</span>
 				<span class="presentation-arrow" aria-hidden="true">→</span>

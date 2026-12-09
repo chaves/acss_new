@@ -31,7 +31,6 @@
 				[
 					['Mission', '/mission'],
 					['Plateforme', '/plateforme'],
-					['Chercheurs membres', '/membres'],
 					['Équipe', '/equipe'],
 					['Partenariats', '/partenariats']
 				]
@@ -54,7 +53,6 @@
 				[
 					['Mission', '/mission'],
 					['Platform', '/plateforme'],
-					['Member researchers', '/membres'],
 					['Team', '/equipe'],
 					['Partnerships', '/partenariats']
 				]
