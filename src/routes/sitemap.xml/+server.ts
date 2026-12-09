@@ -6,30 +6,44 @@ const BASE_URL = 'https://acss-dig.psl.eu';
 
 type SitemapPage = { url: string; changefreq: string; priority: number; lastmod?: string };
 
-// Static pages with their priorities and change frequencies
-const staticPages: SitemapPage[] = [
-	{ url: '/', changefreq: 'weekly', priority: 1.0 },
-	{ url: '/mission', changefreq: 'monthly', priority: 0.8 },
-	{ url: '/plateforme', changefreq: 'monthly', priority: 0.8 },
-	{ url: '/partenariats', changefreq: 'monthly', priority: 0.7 },
-	{ url: '/formation', changefreq: 'monthly', priority: 0.7 },
-	{ url: '/formation/hackathon_2022', changefreq: 'yearly', priority: 0.5 },
-	{ url: '/formation/psl_week_2022', changefreq: 'yearly', priority: 0.5 },
-	{ url: '/blog', changefreq: 'daily', priority: 0.9 },
-	{ url: '/cluster', changefreq: 'monthly', priority: 0.8 },
-	{ url: '/cluster/bonnes-pratiques', changefreq: 'monthly', priority: 0.7 },
-	{ url: '/cluster/projets', changefreq: 'weekly', priority: 0.7 },
-	{ url: '/equipe', changefreq: 'monthly', priority: 0.8 },
-	{ url: '/seminaires', changefreq: 'weekly', priority: 0.9 },
-	{ url: '/seminaires/acss', changefreq: 'weekly', priority: 0.9 },
-	{ url: '/seminaires/nlp', changefreq: 'weekly', priority: 0.8 },
-	{ url: '/seminaires/public-governance', changefreq: 'weekly', priority: 0.8 },
-	{ url: '/seminaires/digital-regulation', changefreq: 'weekly', priority: 0.8 },
-	{ url: '/seminaires/trence', changefreq: 'weekly', priority: 0.8 },
-	{ url: '/donnees', changefreq: 'yearly', priority: 0.6 },
-	{ url: '/donnees/credit_series', changefreq: 'yearly', priority: 0.6 },
-	{ url: '/lettre-d-information', changefreq: 'yearly', priority: 0.5 }
-];
+// Fixed pages are found from the route files, so a new page is listed without editing this file and a
+// deleted one disappears. Routes with a parameter ([slug]) come from the content below instead.
+const routeFiles = import.meta.glob('/src/routes/**/+page.svelte');
+const EXCLUDED = new Set<string>([
+	// Add here a fixed page that must not be indexed.
+]);
+// Priority and change frequency of the pages that differ from the default (0.6, monthly).
+const settings: Record<string, Omit<SitemapPage, 'url'>> = {
+	'/': { changefreq: 'weekly', priority: 1.0 },
+	'/blog': { changefreq: 'daily', priority: 0.9 },
+	'/seminaires': { changefreq: 'weekly', priority: 0.9 },
+	'/seminaires/acss': { changefreq: 'weekly', priority: 0.9 },
+	'/seminaires/nlp': { changefreq: 'weekly', priority: 0.8 },
+	'/seminaires/public-governance': { changefreq: 'weekly', priority: 0.8 },
+	'/seminaires/digital-regulation': { changefreq: 'weekly', priority: 0.8 },
+	'/seminaires/trence': { changefreq: 'weekly', priority: 0.8 },
+	'/mission': { changefreq: 'monthly', priority: 0.8 },
+	'/plateforme': { changefreq: 'monthly', priority: 0.8 },
+	'/cluster': { changefreq: 'monthly', priority: 0.8 },
+	'/equipe': { changefreq: 'monthly', priority: 0.8 },
+	'/cluster/projets': { changefreq: 'weekly', priority: 0.7 },
+	'/cluster/bonnes-pratiques': { changefreq: 'monthly', priority: 0.7 },
+	'/partenariats': { changefreq: 'monthly', priority: 0.7 },
+	'/formation': { changefreq: 'monthly', priority: 0.7 },
+	'/formation/hackathon_2022': { changefreq: 'yearly', priority: 0.5 },
+	'/formation/psl_week_2022': { changefreq: 'yearly', priority: 0.5 },
+	'/donnees': { changefreq: 'yearly', priority: 0.6 },
+	'/donnees/credit_series': { changefreq: 'yearly', priority: 0.6 },
+	'/lettre-d-information': { changefreq: 'yearly', priority: 0.5 }
+};
+const staticPages: SitemapPage[] = Object.keys(routeFiles)
+	.map((file) => file.slice('/src/routes'.length, -'/+page.svelte'.length) || '/')
+	// Group names like (app) are not part of the URL; parameter routes are listed from the content.
+	.map((route) => route.replace(/\/\([^)]+\)/g, '') || '/')
+	.filter((route) => !route.includes('[') && !EXCLUDED.has(route))
+	.sort()
+	.map((url) => ({ url, ...(settings[url] ?? { changefreq: 'monthly', priority: 0.6 }) }));
+
 
 // ACSS sessions are local markdown files. import.meta.glob resolves the list at build time,
 // so it also works in the serverless function where src/ is not on disk (unlike fs reads).
