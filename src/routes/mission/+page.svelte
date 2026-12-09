@@ -27,13 +27,6 @@
 		pour mieux comprendre les transformations en cours et les maîtriser.
 	</p>
 
-	<h2 class="editorial-callout">
-		L’Institut réunit directement plus de 25 porteurs de projets scientifiques qui eux-mêmes
-		mobilisent une communauté d’environ 60 chercheurs seniors et 30 chercheurs juniors, cet effectif
-		ayant vocation à monter en puissance. Ils sont porteurs notamment de cinq chaires d’enseignement
-		et de recherche ainsi que d’une dizaine de projets financés par la Commission Européenne ou
-		l’ANR.
-	</h2>
 
 	<p class="mt-6">
 		<span class="site_red font-bold">Cette capacité de recherche en sciences sociales</span> -
@@ -92,13 +85,6 @@
 		and steer the transformations under way.
 	</p>
 
-	<h2 class="editorial-callout">
-		The Institute directly brings together around 30 scientific project leaders, who in turn
-		mobilise a community of approximately 60 senior and 30 junior scientific researchers—a workforce
-		that is slated to grow. They notably hold five teaching and research chairs and are in charge of
-		more than ten projects financed by the European Commission or the French National Research
-		Agency.
-	</h2>
 	<p class="mt-6">
 		<span class="site_red font-bold">This research capacity in the social sciences</span>
 		(economics, management, sociology, political science, and behavioural sciences) hinges on a team
