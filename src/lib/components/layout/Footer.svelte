@@ -30,6 +30,7 @@
 				],
 				[
 					['Mission', '/mission'],
+					['Projets', '/projets'],
 					['Équipe', '/equipe'],
 					['Partenariats', '/partenariats']
 				]
@@ -51,6 +52,7 @@
 				],
 				[
 					['Mission', '/mission'],
+					['Projects', '/projets'],
 					['Team', '/equipe'],
 					['Partnerships', '/partenariats']
 				]

@@ -1,0 +1,50 @@
+{
+	"fr": {
+		"title": "Projets de recherche",
+		"short": "Projets",
+		"description": "Les projets de recherche portés et accompagnés par l’Institut ACSS-PSL : sciences sociales computationnelles, données massives et intelligence artificielle, avec leurs équipes, leurs partenaires et leurs publications.",
+		"lead": "Des projets de recherche en sciences sociales computationnelles menés avec les ingénieurs, le cluster de calcul et les données de l’Institut, par des chercheurs de PSL et leurs partenaires.",
+		"ongoingTitle": "Projets en cours et à venir",
+		"completedTitle": "Projets terminés",
+		"status": {
+			"UPCOMING": "À venir",
+			"ONGOING": "En cours",
+			"COMPLETED": "Terminé"
+		},
+		"since": "depuis",
+		"from": "à partir de",
+		"leadLabel": "Porteur",
+		"coLeadsLabel": "Co-porteurs et partenaires",
+		"collaboratorsLabel": "Équipe",
+		"linksLabel": "Liens",
+		"publicationsLabel": "Publications",
+		"empty": "Les fiches des projets sont en cours de rédaction par leurs porteurs. Elles seront publiées ici au fil de l’eau.",
+		"clusterTitle": "Projets menés sur le cluster",
+		"clusterText": "Les projets qui utilisent le cluster de calcul de l’Institut, et leurs réalisations, sont présentés à part.",
+		"clusterLink": "Voir les projets du cluster"
+	},
+	"en": {
+		"title": "Research projects",
+		"short": "Projects",
+		"description": "Research projects led and supported by the ACSS-PSL Institute: computational social science, big data and artificial intelligence, with their teams, partners and publications.",
+		"lead": "Computational social science research projects carried out with the Institute’s engineers, computing cluster and data, by PSL researchers and their partners.",
+		"ongoingTitle": "Ongoing and upcoming projects",
+		"completedTitle": "Completed projects",
+		"status": {
+			"UPCOMING": "Upcoming",
+			"ONGOING": "Ongoing",
+			"COMPLETED": "Completed"
+		},
+		"since": "since",
+		"from": "from",
+		"leadLabel": "Lead",
+		"coLeadsLabel": "Co-leads and partners",
+		"collaboratorsLabel": "Team",
+		"linksLabel": "Links",
+		"publicationsLabel": "Publications",
+		"empty": "Project records are being written by their leads and will be published here as they are completed.",
+		"clusterTitle": "Projects on the cluster",
+		"clusterText": "Projects that use the Institute’s computing cluster, and their outputs, are presented separately.",
+		"clusterLink": "See the cluster projects"
+	}
+}

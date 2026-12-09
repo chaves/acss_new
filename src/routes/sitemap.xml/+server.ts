@@ -22,6 +22,7 @@ const settings: Record<string, Omit<SitemapPage, 'url'>> = {
 	'/seminaires/public-governance': { changefreq: 'weekly', priority: 0.8 },
 	'/seminaires/digital-regulation': { changefreq: 'weekly', priority: 0.8 },
 	'/seminaires/trence': { changefreq: 'weekly', priority: 0.8 },
+	'/projets': { changefreq: 'weekly', priority: 0.8 },
 	'/mission': { changefreq: 'monthly', priority: 0.8 },
 	'/cluster': { changefreq: 'monthly', priority: 0.8 },
 	'/equipe': { changefreq: 'monthly', priority: 0.8 },

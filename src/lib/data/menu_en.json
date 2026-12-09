@@ -11,6 +11,10 @@
         "path": "/mission"
       },
       {
+        "title": "Research projects",
+        "path": "/projets"
+      },
+      {
         "title": "Data Scientists Team",
         "path": "/equipe"
       },

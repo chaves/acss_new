@@ -11,6 +11,10 @@
         "path": "/mission"
       },
       {
+        "title": "Projets de recherche",
+        "path": "/projets"
+      },
+      {
         "title": "Equipe d'ingénieurs en sciences de données",
         "path": "/equipe"
       },

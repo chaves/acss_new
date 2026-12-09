@@ -15,6 +15,11 @@ const sections = [
 				note: 'Research programme and scientific positioning'
 			},
 			{
+				url: '/fr/projets',
+				title: 'Research projects',
+				note: 'Projects led and supported by the Institute, with teams, affiliations and publications'
+			},
+			{
 				url: '/fr/cluster',
 				title: 'Computing cluster',
 				note: 'H100 GPU resources, research project access, downloadable charter and contact'

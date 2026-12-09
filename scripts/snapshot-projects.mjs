@@ -55,7 +55,39 @@ function validate(value) {
 			url: webUrl(output.url),
 			html: output.html
 		}));
-	return { projects, outputs };
+	// Research projects published by members of ACSS (absent from older extranet versions).
+	const person = (item) => ({ name: text(item?.name, 200), affiliation: text(item?.affiliation, 300) });
+	const people = (list) => (Array.isArray(list) ? list.map(person).filter((item) => item.name) : []);
+	const links = (list) =>
+		Array.isArray(list)
+			? list
+					.map((item) => ({ label: text(item?.label, 300), url: webUrl(item?.url) }))
+					.filter((item) => item.label || item.url)
+			: [];
+	const year = (value) => (Number.isInteger(value) && value >= 1990 && value <= 2100 ? value : null);
+	const research = (Array.isArray(value.research) ? value.research : [])
+		.filter(
+			(item) =>
+				/^r[0-9a-f]{10}$/.test(item?.id) &&
+				text(item.name, 120) &&
+				year(item.startYear) &&
+				['UPCOMING', 'ONGOING', 'COMPLETED'].includes(item.status)
+		)
+		.map((item) => ({
+			id: item.id,
+			name: text(item.name, 120),
+			title: text(item.title, 500),
+			summary: text(item.summary, 4000),
+			lead: person(item.lead),
+			coLeads: people(item.coLeads),
+			collaborators: people(item.collaborators),
+			links: links(item.links),
+			publications: links(item.publications),
+			startYear: year(item.startYear),
+			endYear: year(item.endYear),
+			status: item.status
+		}));
+	return { projects, outputs, research };
 }
 
 try {
@@ -71,7 +103,11 @@ try {
 	await rename(temporary, path);
 	console.log(
 		'Cluster projects snapshot:',
-		JSON.stringify({ projects: collection.projects.length, outputs: collection.outputs.length })
+		JSON.stringify({
+			projects: collection.projects.length,
+			outputs: collection.outputs.length,
+			research: collection.research.length
+		})
 	);
 } catch (err) {
 	console.error('Cluster projects snapshot failed:', err?.message || err?.name || 'UnknownError');
