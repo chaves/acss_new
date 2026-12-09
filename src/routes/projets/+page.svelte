@@ -47,7 +47,7 @@
 			url: `${pageUrl(path)}#${project.id}`,
 			...(project.summary ? { description: project.summary } : {}),
 			foundingDate: String(project.startYear),
-			member: [project.lead, ...project.coLeads, ...project.collaborators].filter((person) => person.name).map(memberOf)
+			member: [...project.leads, ...project.collaborators].filter((person) => person.name).map(memberOf)
 		}))
 	}}
 />
@@ -66,12 +66,11 @@
 			</p>
 			<h3>{project.name}</h3>
 			{#if project.title}<p class="subtitle">{project.title}</p>{/if}
-			{#if project.lead.name}<p class="lead-line"><span>{copy.leadLabel}</span> {named(project.lead)}</p>{/if}
+			{#if project.leads.length}<p class="lead-line"><span>{project.leads.length > 1 ? copy.leadsLabel : copy.leadLabel}</span> {project.leads.map(named).join(' · ')}</p>{/if}
 			{#each paragraphs(project.summary) as paragraph, i (i)}<p class="summary">{paragraph}</p>{/each}
-			{#if project.coLeads.length || project.collaborators.length}
+			{#if project.collaborators.length}
 				<dl class="people">
-					{#if project.coLeads.length}<div><dt>{copy.coLeadsLabel}</dt><dd>{project.coLeads.map(named).join(' · ')}</dd></div>{/if}
-					{#if project.collaborators.length}<div><dt>{copy.collaboratorsLabel}</dt><dd>{project.collaborators.map(named).join(' · ')}</dd></div>{/if}
+					<div><dt>{copy.collaboratorsLabel}</dt><dd>{project.collaborators.map(named).join(' · ')}</dd></div>
 				</dl>
 			{/if}
 			{#if project.publications.length || project.links.length}

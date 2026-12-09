@@ -9,7 +9,7 @@ export type ClusterProject = {
 	lead: { name: string; affiliation: string } | null;
 	ongoing: boolean;
 };
-export type ClusterOutput = { id: string; project: string | null; author: string; type: string; date: string; url: string; html: string };
+export type ClusterOutput = { id: string; project: string | null; type: string; date: string; url: string; html: string };
 // Research projects published by members of ACSS from the extranet, independent of the cluster.
 export type Person = { name: string; affiliation: string };
 export type ResearchProject = {
@@ -17,8 +17,7 @@ export type ResearchProject = {
 	name: string;
 	title: string;
 	summary: string;
-	lead: Person;
-	coLeads: Person[];
+	leads: Person[];
 	collaborators: Person[];
 	links: { label: string; url: string }[];
 	publications: { label: string; url: string }[];

@@ -91,7 +91,7 @@
 						<p class="meta"><span class="type">{types[output.type] || types.other}</span><time datetime={output.date}>{month(output.date)}</time></p>
 						<div class="body">{@html output.html}</div>
 						{#if output.url}<p class="link"><a href={output.url} target="_blank" rel="noopener noreferrer">{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a></p>{/if}
-						{#if project}<p class="project-ref">{copy.project}{getLocale() === 'fr' ? ' :' : ':'} {#if project.ongoing}<a href={`#${project.id}`}>{project.title}</a>{:else}<span>{project.title}</span>{/if}{' · ' + [project.applicant, project.institution].filter(Boolean).join(', ')}</p>{:else if output.author}<p class="project-ref">{output.author}</p>{/if}
+						{#if project}<p class="project-ref">{copy.project}{getLocale() === 'fr' ? ' :' : ':'} {#if project.ongoing}<a href={`#${project.id}`}>{project.title}</a>{:else}<span>{project.title}</span>{/if}</p>{/if}
 					</li>
 				{/each}
 			</ol>

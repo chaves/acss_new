@@ -38,18 +38,17 @@ function validate(value) {
 		}));
 	const known = new Set(projects.map((project) => project.id));
 	const outputs = value.outputs
-		// An output belongs to a listed project, or has no project and is shown under its author's name.
+		// An output belongs to a listed project, or has no project. The person who declared it is never shown.
 		.filter(
 			(output) =>
 				id.test(output?.id) &&
-				(known.has(output.project) || (output.project == null && text(output.author, 200))) &&
+				(known.has(output.project) || output.project == null) &&
 				/^\d{4}-\d{2}-\d{2}$/.test(output.date) &&
 				typeof output.html === 'string'
 		)
 		.map((output) => ({
 			id: output.id,
 			project: output.project ?? null,
-			author: text(output.author, 200),
 			type: text(output.type, 40) || 'other',
 			date: output.date,
 			url: webUrl(output.url),
@@ -78,8 +77,8 @@ function validate(value) {
 			name: text(item.name, 120),
 			title: text(item.title, 500),
 			summary: text(item.summary, 4000),
-			lead: person(item.lead),
-			coLeads: people(item.coLeads),
+			// Older extranet versions sent one lead and co-leads.
+			leads: Array.isArray(item.leads) ? people(item.leads) : people([item.lead, ...(Array.isArray(item.coLeads) ? item.coLeads : [])]),
 			collaborators: people(item.collaborators),
 			links: links(item.links),
 			publications: links(item.publications),
