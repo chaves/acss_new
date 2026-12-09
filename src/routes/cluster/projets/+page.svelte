@@ -45,7 +45,7 @@
 		}))
 	}}
 />
-<Breadcrumb title={copy.title} title_path={copy.short} trail={[{ link: 'cluster', link_text: 'Cluster' }]} fonction={copy.subtitle} />
+<Breadcrumb title={copy.title} title_path={copy.short} trail={[{ link: 'cluster', link_text: 'Cluster' }]} />
 
 <div class="projects-page">
 	<section class="intro">

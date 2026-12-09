@@ -2,7 +2,6 @@
 	"fr": {
 		"title": "Projets et réalisations",
 		"short": "Projets et réalisations",
-		"subtitle": "Ce que la recherche produit avec les serveurs GPU d’ACSS",
 		"description": "Les projets de recherche en cours sur les serveurs GPU d’ACSS et leurs réalisations : articles, documents de travail, présentations, jeux de données, code.",
 		"lead": "Les serveurs GPU d’ACSS sont attribués à des projets de recherche validés, pour une durée définie. Voici les projets en cours et ce qu’ils ont produit grâce au cluster.",
 		"ongoingTitle": "Projets en cours",
@@ -57,7 +56,6 @@
 	"en": {
 		"title": "Projects and outputs",
 		"short": "Projects and outputs",
-		"subtitle": "What research produces with the ACSS GPU servers",
 		"description": "Research projects currently running on the ACSS GPU servers and their outputs: articles, working papers, talks, datasets, code.",
 		"lead": "The ACSS GPU servers are allocated to approved research projects for a defined period. Here are the current projects and what they have produced with the cluster.",
 		"ongoingTitle": "Current projects",
