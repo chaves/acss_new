@@ -172,6 +172,9 @@
 					<a href={localizeUrl('/lettre-d-information')} class="footer-link">
 						{m.subscribe_letter()}
 					</a>
+					<a href={localizeUrl('/confidentialite')} class="footer-link">
+						{getLocale() === 'fr' ? 'Confidentialité' : 'Privacy'}
+					</a>
 					<a href="mailto:bruno.chavesferreira@dauphine.psl.eu" class="footer-link contact">
 						Contact
 					</a>
