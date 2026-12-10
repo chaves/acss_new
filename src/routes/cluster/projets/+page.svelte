@@ -72,6 +72,17 @@
 		{:else}<p class="empty">{copy.ongoingEmpty}</p>{/if}
 	</section>
 
+	{#if past.length}
+		<section aria-labelledby="past-title">
+			<h2 id="past-title">{copy.pastTitle}</h2>
+			<ul class="past">
+				{#each past as project (project.id)}
+					<li id={project.id}><strong>{project.title}</strong> <span>{[project.applicant, project.institution, counts.get(project.id) ? plural(counts.get(project.id)!) : ''].filter(Boolean).join(' · ')}</span></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
 	<section aria-labelledby="outputs-title">
 		<h2 id="outputs-title">{copy.outputsTitle}</h2>
 		<p class="section-intro">{copy.outputsIntro}</p>
@@ -91,23 +102,13 @@
 						<p class="meta"><span class="type">{types[output.type] || types.other}</span><time datetime={output.date}>{month(output.date)}</time></p>
 						<div class="body">{@html output.html}</div>
 						{#if output.url}<p class="link"><a href={output.url} target="_blank" rel="noopener noreferrer">{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a></p>{/if}
-						{#if project}<p class="project-ref">{copy.project}{getLocale() === 'fr' ? ' :' : ':'} {#if project.ongoing}<a href={`#${project.id}`}>{project.title}</a>{:else}<span>{project.title}</span>{/if}</p>{/if}
+						{#if project}<p class="project-ref">{copy.project}{getLocale() === 'fr' ? ' :' : ':'} <a href={`#${project.id}`}>{project.title}</a></p>{/if}
 					</li>
 				{/each}
 			</ol>
 		{:else}<p class="empty">{copy.outputsEmpty}</p>{/if}
 	</section>
 
-	{#if past.length}
-		<section aria-labelledby="past-title">
-			<h2 id="past-title">{copy.pastTitle}</h2>
-			<ul class="past">
-				{#each past as project (project.id)}
-					<li id={project.id}><strong>{project.title}</strong> <span>{[project.applicant, project.institution, counts.get(project.id) ? plural(counts.get(project.id)!) : ''].filter(Boolean).join(' · ')}</span></li>
-				{/each}
-			</ul>
-		</section>
-	{/if}
 
 	<p class="contribute">{copy.contribute} <a href="https://extranet.acss-psl.eu">{copy.contributeLink} ↗</a></p>
 
