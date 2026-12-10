@@ -103,7 +103,7 @@
 			<h2 id="past-title">{copy.pastTitle}</h2>
 			<ul class="past">
 				{#each past as project (project.id)}
-					<li id={project.id}><strong>{project.title}</strong> <span>{[project.applicant, project.institution, plural(counts.get(project.id) || 0)].filter(Boolean).join(' · ')}</span></li>
+					<li id={project.id}><strong>{project.title}</strong> <span>{[project.applicant, project.institution, counts.get(project.id) ? plural(counts.get(project.id)!) : ''].filter(Boolean).join(' · ')}</span></li>
 				{/each}
 			</ul>
 		</section>
