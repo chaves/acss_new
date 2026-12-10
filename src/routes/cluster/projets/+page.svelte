@@ -27,6 +27,15 @@
 	const plural = (n: number) => `${n} ${copy.outputsCount[n > 1 ? 1 : 0]}`;
 </script>
 
+{#snippet projectCard(project: (typeof data.projects)[number])}
+<li id={project.id} class="project">
+	<h3>{project.title}</h3>
+	<p class="who">{[project.applicant, project.institution, project.lab].filter(Boolean).join(' · ')}</p>
+	{#if project.lead}<p class="lead-line"><span>{copy.lead_label}</span> {project.lead.affiliation ? `${project.lead.name} (${project.lead.affiliation})` : project.lead.name}</p>{/if}
+	{#if counts.get(project.id)}<a class="count" href={`#outputs-title`} onclick={() => (filter = '')}>{plural(counts.get(project.id) || 0)}</a>{/if}
+</li>
+{/snippet}
+
 <SEO title={`${copy.title} | Institut ACSS-PSL`} description={copy.description} />
 <StructuredData
 	data={{
@@ -50,24 +59,13 @@
 <div class="projects-page">
 	<section class="intro">
 		<p class="lead">{copy.lead}</p>
-		<aside class="construction" aria-label={copy.constructionTitle}>
-			<strong>{copy.constructionTitle}</strong>
-			<p>{copy.constructionText}</p>
-		</aside>
 	</section>
 
 	<section aria-labelledby="ongoing-title">
 		<h2 id="ongoing-title">{copy.ongoingTitle}</h2>
 		{#if ongoing.length}
 			<ul class="project-grid">
-				{#each ongoing as project (project.id)}
-					<li id={project.id} class="project">
-						<h3>{project.title}</h3>
-						<p class="who">{[project.applicant, project.institution, project.lab].filter(Boolean).join(' · ')}</p>
-						{#if project.lead}<p class="lead-line"><span>{copy.lead_label}</span> {project.lead.affiliation ? `${project.lead.name} (${project.lead.affiliation})` : project.lead.name}</p>{/if}
-						{#if counts.get(project.id)}<a class="count" href={`#outputs-title`} onclick={() => (filter = '')}>{plural(counts.get(project.id) || 0)}</a>{/if}
-					</li>
-				{/each}
+				{#each ongoing as project (project.id)}{@render projectCard(project)}{/each}
 			</ul>
 		{:else}<p class="empty">{copy.ongoingEmpty}</p>{/if}
 	</section>
@@ -75,10 +73,8 @@
 	{#if past.length}
 		<section aria-labelledby="past-title">
 			<h2 id="past-title">{copy.pastTitle}</h2>
-			<ul class="past">
-				{#each past as project (project.id)}
-					<li id={project.id}><strong>{project.title}</strong> <span>{[project.applicant, project.institution, counts.get(project.id) ? plural(counts.get(project.id)!) : ''].filter(Boolean).join(' · ')}</span></li>
-				{/each}
+			<ul class="project-grid">
+				{#each past as project (project.id)}{@render projectCard(project)}{/each}
 			</ul>
 		</section>
 	{/if}
@@ -146,23 +142,6 @@
 		line-height: 1.65;
 		font-weight: 500;
 		color: var(--color-heading);
-	}
-	.construction {
-		max-width: 72ch;
-		margin-top: 1.4rem;
-		padding: 1rem 1.2rem;
-		border-left: 3px solid var(--acss-red);
-		background: var(--bg-secondary);
-		border-radius: 0 0.7rem 0.7rem 0;
-		font-size: 0.9rem;
-	}
-	.construction strong {
-		display: block;
-		margin-bottom: 0.25rem;
-		color: var(--color-heading);
-		font-size: 0.78rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 	.section-intro {
 		max-width: 72ch;
@@ -296,17 +275,6 @@
 	.project-ref {
 		margin-top: 0.4rem;
 		font-size: 0.8rem;
-		color: var(--color-muted);
-	}
-	.past {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: 0.6rem;
-		font-size: 0.9rem;
-	}
-	.past span {
 		color: var(--color-muted);
 	}
 	.empty {
