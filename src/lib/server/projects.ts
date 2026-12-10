@@ -9,7 +9,14 @@ export type ClusterProject = {
 	lead: { name: string; affiliation: string } | null;
 	ongoing: boolean;
 };
-export type ClusterOutput = { id: string; project: string | null; type: string; date: string; url: string; html: string };
+export type ClusterOutput = {
+	id: string;
+	project: string | null;
+	type: string;
+	date: string;
+	url: string;
+	html: string;
+};
 // Research projects published by members of ACSS from the extranet, independent of the cluster.
 export type Person = { name: string; affiliation: string };
 export type ResearchProject = {
@@ -25,16 +32,24 @@ export type ResearchProject = {
 	endYear: number | null;
 	status: 'UPCOMING' | 'ONGOING' | 'COMPLETED';
 };
-type Collection = { projects: ClusterProject[]; outputs: ClusterOutput[]; research?: ResearchProject[] };
+type Collection = {
+	projects: ClusterProject[];
+	outputs: ClusterOutput[];
+	research?: ResearchProject[];
+};
 
 export const PROJECTS_PATH = '/cluster/projets';
 export const RESEARCH_PATH = '/projets';
 
-const snapshots = import.meta.glob('/.generated/cluster-projects.json', { eager: true, import: 'default' });
+const snapshots = import.meta.glob('/.generated/cluster-projects.json', {
+	eager: true,
+	import: 'default'
+});
 
 export function clusterProjects(): Collection {
 	const snapshot = Object.values(snapshots)[0] as Collection | undefined;
-	if (!snapshot) throw new Error('Cluster projects snapshot is missing. Run pnpm content:snapshot.');
+	if (!snapshot)
+		throw new Error('Cluster projects snapshot is missing. Run pnpm content:snapshot.');
 	return snapshot;
 }
 

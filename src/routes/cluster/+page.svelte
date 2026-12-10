@@ -24,35 +24,37 @@
 </script>
 
 <SEO title={`${copy.title} | Institut ACSS-PSL`} description={copy.description} />
-<StructuredData data={{
-	'@type': 'WebPage',
-	name: copy.title,
-	description: copy.description,
-	url: pageUrl('/cluster'),
-	inLanguage: getLocale(),
-	isPartOf: { '@type': 'WebSite', name: 'Institut ACSS-PSL', url: BASE_URL },
-	hasPart: [
-		{
-			'@type': 'DigitalDocument',
-			name: 'ACSS 4H100 and 2H100 Research Project Access Charter',
-			url: BASE_URL + charter,
-			encodingFormat: 'application/pdf',
-			inLanguage: 'en'
-		},
-		{
-			'@type': 'CollectionPage',
-			name: projectsCopy.title,
-			url: pageUrl('/cluster/projets'),
-			inLanguage: getLocale()
-		},
-		{
-			'@type': 'CollectionPage',
-			name: copy.practicesTitle,
-			url: pageUrl('/cluster/bonnes-pratiques'),
-			inLanguage: 'en'
-		}
-	]
-}} />
+<StructuredData
+	data={{
+		'@type': 'WebPage',
+		name: copy.title,
+		description: copy.description,
+		url: pageUrl('/cluster'),
+		inLanguage: getLocale(),
+		isPartOf: { '@type': 'WebSite', name: 'Institut ACSS-PSL', url: BASE_URL },
+		hasPart: [
+			{
+				'@type': 'DigitalDocument',
+				name: 'ACSS 4H100 and 2H100 Research Project Access Charter',
+				url: BASE_URL + charter,
+				encodingFormat: 'application/pdf',
+				inLanguage: 'en'
+			},
+			{
+				'@type': 'CollectionPage',
+				name: projectsCopy.title,
+				url: pageUrl('/cluster/projets'),
+				inLanguage: getLocale()
+			},
+			{
+				'@type': 'CollectionPage',
+				name: copy.practicesTitle,
+				url: pageUrl('/cluster/bonnes-pratiques'),
+				inLanguage: 'en'
+			}
+		]
+	}}
+/>
 <Breadcrumb title={copy.title} title_path="Cluster" fonction={copy.subtitle} />
 
 <div class="cluster-page">
@@ -62,13 +64,27 @@
 			<p>{copy.overview}</p>
 			<div class="actions">
 				<a class="download" href={charter} download="ACSS_4H100_2H100_Project_Access_Charter.pdf">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-						<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round" />
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.7"
+						aria-hidden="true"
+					>
+						<path
+							d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
 					</svg>
 					{copy.download}
 				</a>
-				<a class="practices-action" href={localizeUrl('/cluster/bonnes-pratiques')}>{copy.practicesShort} <span aria-hidden="true">→</span></a>
-				<a class="contact-action" href="#contact">{copy.contactAction} <span aria-hidden="true">↗</span></a>
+				<a class="practices-action" href={localizeUrl('/cluster/bonnes-pratiques')}
+					>{copy.practicesShort} <span aria-hidden="true">→</span></a
+				>
+				<a class="contact-action" href="#contact"
+					>{copy.contactAction} <span aria-hidden="true">↗</span></a
+				>
 			</div>
 			<p class="format">{copy.format}</p>
 		</div>
@@ -94,14 +110,17 @@
 			{#each data.practices as sheet, index (sheet.slug)}
 				<li>
 					<a href={localizeUrl(`/cluster/bonnes-pratiques/${sheet.slug}`)}>
-						<span class="sheet-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+						<span class="sheet-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span
+						>
 						<strong lang="en">{sheet.title}</strong>
 						{#if sheet.description}<span lang="en">{sheet.description}</span>{/if}
 					</a>
 				</li>
 			{/each}
 		</ol>
-		<a class="practices-all" href={localizeUrl('/cluster/bonnes-pratiques')}>{copy.practicesLink} <span aria-hidden="true">→</span></a>
+		<a class="practices-all" href={localizeUrl('/cluster/bonnes-pratiques')}
+			>{copy.practicesLink} <span aria-hidden="true">→</span></a
+		>
 	</section>
 
 	<section class="in-action" aria-labelledby="in-action-title">
@@ -114,14 +133,20 @@
 			<ol class="latest">
 				{#each data.latestOutputs as output (output.id)}
 					<li>
-						<p class="latest-meta"><span>{types[output.type] || types.other}</span><time datetime={output.date}>{formatDate(output.date, { year: 'numeric', month: 'long' })}</time></p>
+						<p class="latest-meta">
+							<span>{types[output.type] || types.other}</span><time datetime={output.date}
+								>{formatDate(output.date, { year: 'numeric', month: 'long' })}</time
+							>
+						</p>
 						<div class="latest-body">{@html output.html}</div>
 						{#if output.projectTitle}<p class="latest-project">{output.projectTitle}</p>{/if}
 					</li>
 				{/each}
 			</ol>
 		{:else}<p class="latest-empty">{projectsCopy.teaserEmpty}</p>{/if}
-		<a class="practices-all" href={localizeUrl('/cluster/projets')}>{projectsCopy.teaserLink} <span aria-hidden="true">→</span></a>
+		<a class="practices-all" href={localizeUrl('/cluster/projets')}
+			>{projectsCopy.teaserLink} <span aria-hidden="true">→</span></a
+		>
 	</section>
 
 	<div class="conditions-contact">

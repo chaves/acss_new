@@ -38,9 +38,7 @@
 			name: buildEventName('ACSS Research Seminar', session.frontmatter.title),
 			description: seoDescription,
 			startDate: session.frontmatter.date,
-			location: session.frontmatter.location
-				? { name: session.frontmatter.location }
-				: undefined,
+			location: session.frontmatter.location ? { name: session.frontmatter.location } : undefined,
 			presenter: session.frontmatter.presenter,
 			image: session.frontmatter.image,
 			url: `/seminaires/acss/${session.slug}`
@@ -91,7 +89,13 @@
 	<header class="session-head">
 		{#if session.frontmatter.status}
 			<p class="eyebrow">
-				{isPast ? (isEn ? 'Past session' : 'Séance passée') : isEn ? 'Upcoming session' : 'Prochaine séance'}
+				{isPast
+					? isEn
+						? 'Past session'
+						: 'Séance passée'
+					: isEn
+						? 'Upcoming session'
+						: 'Prochaine séance'}
 			</p>
 		{/if}
 		<p class="session-dateline">
@@ -102,10 +106,10 @@
 		{#if session.frontmatter.organizers}
 			<p class="session-organizers">
 				{isEn ? 'Organised by' : 'Organisé par'}
-				{#each session.frontmatter.organizers as organizer, i (organizer.name)}{i > 0 ? ', ' : ' '}<a
-						href={organizer.url}
-						target="_blank"
-						rel="noopener noreferrer">{organizer.name}</a
+				{#each session.frontmatter.organizers as organizer, i (organizer.name)}{i > 0
+						? ', '
+						: ' '}<a href={organizer.url} target="_blank" rel="noopener noreferrer"
+						>{organizer.name}</a
 					>{/each}
 			</p>
 		{/if}
@@ -140,7 +144,12 @@
 		<section class="session-section session-contacts">
 			{#if session.frontmatter.registration}
 				<p>
-					<a href={session.frontmatter.registration} class="cta" target="_blank" rel="noopener noreferrer">
+					<a
+						href={session.frontmatter.registration}
+						class="cta"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						{isEn ? 'Register for this session' : 'S’inscrire à cette séance'}
 					</a>
 				</p>
@@ -148,20 +157,26 @@
 			{#if session.frontmatter.contact_present}
 				<p>
 					{isEn ? 'To propose a presentation:' : 'Pour proposer une présentation :'}
-					<a href="mailto:{session.frontmatter.contact_present}">{session.frontmatter.contact_present}</a>
+					<a href="mailto:{session.frontmatter.contact_present}"
+						>{session.frontmatter.contact_present}</a
+					>
 				</p>
 			{/if}
 			{#if session.frontmatter.contact_attend}
 				<p>
 					{isEn ? 'To attend:' : 'Pour assister :'}
-					<a href="mailto:{session.frontmatter.contact_attend}">{session.frontmatter.contact_attend}</a>
+					<a href="mailto:{session.frontmatter.contact_attend}"
+						>{session.frontmatter.contact_attend}</a
+					>
 				</p>
 			{/if}
 		</section>
 	{/if}
 
 	<p class="session-back">
-		<a href={localizeUrl('/seminaires/acss')}>← {isEn ? 'All ACSS sessions' : 'Toutes les séances ACSS'}</a>
+		<a href={localizeUrl('/seminaires/acss')}
+			>← {isEn ? 'All ACSS sessions' : 'Toutes les séances ACSS'}</a
+		>
 	</p>
 </article>
 

@@ -123,4 +123,3 @@ export interface MenuItem {
 	href: string;
 	children?: MenuItem[];
 }
-

@@ -1,12 +1,12 @@
 <script lang="ts">
-    import SEO from '#lib/seo/SEO.svelte';
+	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
 	import { generateCollectionPageSchema } from '#lib/seo/schema-utils.js';
-    import type { PageData } from './$types';
-    import * as m from '#lib/paraglide/messages.js';
-    import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
-    import Link from '#lib/components/Link.svelte';
-    let { data }: { data: PageData } = $props();
+	import type { PageData } from './$types';
+	import * as m from '#lib/paraglide/messages.js';
+	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
+	import Link from '#lib/components/Link.svelte';
+	let { data }: { data: PageData } = $props();
 </script>
 
 <SEO title="Institut ACSS-PSL : {m.team()}" description={m.seo_team_description()} />
@@ -99,7 +99,6 @@
 
 	.person-card:hover {
 		border-color: rgba(74, 108, 170, 0.3);
-
 	}
 
 	.person-layout {

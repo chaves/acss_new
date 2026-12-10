@@ -9,7 +9,8 @@ export const load: PageServerLoad = ({ params }) => {
 	const { revision, pages } = practices();
 	const index = pages.findIndex((page) => page.slug === params.slug);
 	if (index < 0) error(404, 'Not found');
-	const link = (page?: (typeof pages)[number]) => (page ? { slug: page.slug, title: page.title } : null);
+	const link = (page?: (typeof pages)[number]) =>
+		page ? { slug: page.slug, title: page.title } : null;
 	return {
 		page: { ...pages[index], html: localizePractices(pages[index].html, getLocale()) },
 		updated: revision.date,

@@ -8,9 +8,26 @@
 	const copy = content[getLocale()];
 </script>
 
-<section class="funding" class:compact aria-labelledby={compact ? undefined : 'funding-title'} aria-label={compact ? copy.fundingMention : undefined}>
-	<a class="logo" href="https://www.iledefrance.fr" target="_blank" rel="noopener" aria-label={copy.regionLink}>
-		<img src="/images/logos_autres/region-ile-de-france.svg" alt="Région Île-de-France" width="220" height="80" loading="lazy" />
+<section
+	class="funding"
+	class:compact
+	aria-labelledby={compact ? undefined : 'funding-title'}
+	aria-label={compact ? copy.fundingMention : undefined}
+>
+	<a
+		class="logo"
+		href="https://www.iledefrance.fr"
+		target="_blank"
+		rel="noopener"
+		aria-label={copy.regionLink}
+	>
+		<img
+			src="/images/logos_autres/region-ile-de-france.svg"
+			alt="Région Île-de-France"
+			width="220"
+			height="80"
+			loading="lazy"
+		/>
 	</a>
 	<div>
 		{#if !compact}<h2 id="funding-title">{copy.fundingTitle}</h2>{/if}

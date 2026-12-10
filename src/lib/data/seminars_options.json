@@ -1,22 +1,22 @@
 [
-    {
-        "value": "pub",
-        "name": "Political Economy + AI seminar",
-        "url": "public-governance"
-    },
-    {
-        "value": "nlp",
-        "name": "AI & NLP (Natural Language Processing) workshop",
-        "url": "nlp"
-    },
-    {
-        "value": "digitalReg",
-        "name": "Digital Regulation",
-        "url": "digital-regulation"
-    },
-    {
-        "value": "TrEnCE",
-        "name": "Transport, Energy and Climate Economics (TrEnCE)",
-        "url": "trence"
-    }
+	{
+		"value": "pub",
+		"name": "Political Economy + AI seminar",
+		"url": "public-governance"
+	},
+	{
+		"value": "nlp",
+		"name": "AI & NLP (Natural Language Processing) workshop",
+		"url": "nlp"
+	},
+	{
+		"value": "digitalReg",
+		"name": "Digital Regulation",
+		"url": "digital-regulation"
+	},
+	{
+		"value": "TrEnCE",
+		"name": "Transport, Energy and Climate Economics (TrEnCE)",
+		"url": "trence"
+	}
 ]

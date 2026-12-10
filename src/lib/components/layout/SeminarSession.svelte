@@ -32,7 +32,13 @@
 <article class="session">
 	<header class="session-head">
 		<p class="eyebrow">
-			{isPast ? (isEn ? 'Past session' : 'Séance passée') : isEn ? 'Upcoming session' : 'Prochaine séance'}
+			{isPast
+				? isEn
+					? 'Past session'
+					: 'Séance passée'
+				: isEn
+					? 'Upcoming session'
+					: 'Prochaine séance'}
 		</p>
 		<p class="session-dateline">
 			<time datetime={seminar.date}>{longDate}</time>

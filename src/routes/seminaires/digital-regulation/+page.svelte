@@ -12,7 +12,10 @@
 	let { data }: PageProps = $props();
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.digital_regulation()}" description={m.seo_seminars_description()} />
+<SEO
+	title="Institut ACSS-PSL : {m.digital_regulation()}"
+	description={m.seo_seminars_description()}
+/>
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: m.digital_regulation(),
@@ -20,11 +23,19 @@
 		url: '/seminaires/digital-regulation',
 		items: [...data.seminars_upcoming, ...data.seminars_past]
 			.filter((seminar) => seminar.slug)
-			.map((seminar) => ({ name: seminar.title, url: `/seminaires/digital-regulation/${seminar.slug}` }))
+			.map((seminar) => ({
+				name: seminar.title,
+				url: `/seminaires/digital-regulation/${seminar.slug}`
+			}))
 	})}
 />
 
-<Breadcrumb title={m.digital_regulation()} title_path="Digital Regulation" link="seminaires" link_text={m.seminars()} />
+<Breadcrumb
+	title={m.digital_regulation()}
+	title_path="Digital Regulation"
+	link="seminaires"
+	link_text={m.seminars()}
+/>
 
 <WorkshopInfo type="digitalReg" variant="card" />
 

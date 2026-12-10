@@ -83,7 +83,6 @@
 	}
 
 	.post-item:hover {
-
 		border-color: rgba(74, 108, 170, 0.28);
 	}
 
@@ -101,7 +100,6 @@
 
 	.post-item.card-variant:hover,
 	.post-item.featured-variant:hover {
-
 		border-color: rgba(74, 108, 170, 0.28);
 	}
 

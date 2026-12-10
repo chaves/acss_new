@@ -1,8 +1,8 @@
 ---
-title: "ACSS Research Seminar - December 9, 2022"
+title: 'ACSS Research Seminar - December 9, 2022'
 date: 2022-12-09
-time: "12:15-13:45"
-status: "past"
+time: '12:15-13:45'
+status: 'past'
 ---
 
 ## The Covid-19 Crisis: an NLP Exploration of the French Twitter Feed (February-May 2020)

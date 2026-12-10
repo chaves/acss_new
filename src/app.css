@@ -715,7 +715,6 @@ nav li.has-child::after {
 	color: var(--color-heading);
 }
 
-
 /* Headings inside article bodies (blog posts, seminar abstracts, editorial pages) use the serif */
 .main :is(.prose, .editorial-page, .reading-page, .workshop-copy) :is(h2, h3, h4) {
 	font-family: var(--font-heading);

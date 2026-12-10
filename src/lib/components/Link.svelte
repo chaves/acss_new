@@ -19,4 +19,3 @@
 <a href={localizedHref} class={className} {...restProps}>
 	{@render children?.()}
 </a>
-

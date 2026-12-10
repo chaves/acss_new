@@ -1,94 +1,94 @@
 [
-  {
-    "title": "Home",
-    "path": "/"
-  },
-  {
-    "title": "Presentation",
-    "children": [
-      {
-        "title": "Mission",
-        "path": "/mission"
-      },
-      {
-        "title": "Research projects",
-        "path": "/projets"
-      },
-      {
-        "title": "Data Scientists Team",
-        "path": "/equipe"
-      },
-      {
-        "title": "Partnerships",
-        "path": "/partenariats"
-      }
-    ]
-  },
-  {
-    "title": "Seminars",
-    "path": "/seminaires",
-    "children": [
-      {
-        "title": "ACSS-PSL Institute Research Seminar",
-        "path": "/seminaires/acss"
-      },
-      {
-        "title": "Political Economy + AI seminar",
-        "path": "/seminaires/public-governance"
-      },
-      {
-        "title": "AI & NLP workshop",
-        "path": "/seminaires/nlp"
-      },
-      {
-        "title": "Digital Regulation",
-        "path": "/seminaires/digital-regulation"
-      },
-      {
-        "title": "Transport, Energy and Climate Economics (TrEnCE)",
-        "path": "/seminaires/trence"
-      }
-    ]
-  },
-  {
-    "title": "Blog",
-    "path": "/blog"
-  },
-  {
-    "title": "Cluster",
-    "path": "/cluster",
-    "children": [
-      {
-        "title": "Overview and access",
-        "path": "/cluster"
-      },
-      {
-        "title": "Projects and outputs",
-        "path": "/cluster/projets"
-      },
-      {
-        "title": "Good practices on the servers",
-        "path": "/cluster/bonnes-pratiques"
-      }
-    ]
-  },
-  {
-    "title": "Other activities",
-    "children": [
-      {
-        "title": "Training",
-        "path": "/formation"
-      },
-      {
-        "title": "Databases",
-        "path": "/donnees",
-        "children": [
-          {
-            "title": "Measuring credit procyclicality",
-            "path": "/donnees/credit_series"
-          }
-        ]
-      }
-    ]
-  }
+	{
+		"title": "Home",
+		"path": "/"
+	},
+	{
+		"title": "Presentation",
+		"children": [
+			{
+				"title": "Mission",
+				"path": "/mission"
+			},
+			{
+				"title": "Research projects",
+				"path": "/projets"
+			},
+			{
+				"title": "Data Scientists Team",
+				"path": "/equipe"
+			},
+			{
+				"title": "Partnerships",
+				"path": "/partenariats"
+			}
+		]
+	},
+	{
+		"title": "Seminars",
+		"path": "/seminaires",
+		"children": [
+			{
+				"title": "ACSS-PSL Institute Research Seminar",
+				"path": "/seminaires/acss"
+			},
+			{
+				"title": "Political Economy + AI seminar",
+				"path": "/seminaires/public-governance"
+			},
+			{
+				"title": "AI & NLP workshop",
+				"path": "/seminaires/nlp"
+			},
+			{
+				"title": "Digital Regulation",
+				"path": "/seminaires/digital-regulation"
+			},
+			{
+				"title": "Transport, Energy and Climate Economics (TrEnCE)",
+				"path": "/seminaires/trence"
+			}
+		]
+	},
+	{
+		"title": "Blog",
+		"path": "/blog"
+	},
+	{
+		"title": "Cluster",
+		"path": "/cluster",
+		"children": [
+			{
+				"title": "Overview and access",
+				"path": "/cluster"
+			},
+			{
+				"title": "Projects and outputs",
+				"path": "/cluster/projets"
+			},
+			{
+				"title": "Good practices on the servers",
+				"path": "/cluster/bonnes-pratiques"
+			}
+		]
+	},
+	{
+		"title": "Other activities",
+		"children": [
+			{
+				"title": "Training",
+				"path": "/formation"
+			},
+			{
+				"title": "Databases",
+				"path": "/donnees",
+				"children": [
+					{
+						"title": "Measuring credit procyclicality",
+						"path": "/donnees/credit_series"
+					}
+				]
+			}
+		]
+	}
 ]

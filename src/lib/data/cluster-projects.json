@@ -14,10 +14,7 @@
 		"filterAll": "Tout",
 		"lead_label": "Responsable scientifique",
 		"project": "Projet",
-		"outputsCount": [
-			"réalisation",
-			"réalisations"
-		],
+		"outputsCount": ["réalisation", "réalisations"],
 		"open": "Consulter",
 		"fundingTitle": "Un équipement financé par la Région Île-de-France",
 		"fundingMention": "Action financée par la Région Île-de-France",
@@ -66,10 +63,7 @@
 		"filterAll": "All",
 		"lead_label": "Principal investigator",
 		"project": "Project",
-		"outputsCount": [
-			"output",
-			"outputs"
-		],
+		"outputsCount": ["output", "outputs"],
 		"open": "Open",
 		"fundingTitle": "Equipment funded by the Île-de-France Region",
 		"fundingMention": "Action funded by the Île-de-France Region",

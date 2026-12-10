@@ -19,4 +19,3 @@
 <svelte:head>
 	{@html `<script type="application/ld+json">${json}<\/script>`}
 </svelte:head>
-

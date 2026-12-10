@@ -12,7 +12,10 @@
 	let { data }: PageProps = $props();
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.public_governance()}" description={m.seo_seminars_description()} />
+<SEO
+	title="Institut ACSS-PSL : {m.public_governance()}"
+	description={m.seo_seminars_description()}
+/>
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: m.public_governance(),
@@ -20,7 +23,10 @@
 		url: '/seminaires/public-governance',
 		items: [...data.seminars_upcoming, ...data.seminars_past]
 			.filter((seminar) => seminar.slug)
-			.map((seminar) => ({ name: seminar.title, url: `/seminaires/public-governance/${seminar.slug}` }))
+			.map((seminar) => ({
+				name: seminar.title,
+				url: `/seminaires/public-governance/${seminar.slug}`
+			}))
 	})}
 />
 

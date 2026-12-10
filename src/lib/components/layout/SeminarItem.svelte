@@ -20,11 +20,15 @@
 
 	// Generate detail page URL for specific seminar types (using slug for SEO)
 	let detailUrl = $derived(
-		type === 'nlp' && seminar.slug ? `/seminaires/nlp/${seminar.slug}` :
-		type === 'pub' && seminar.slug ? `/seminaires/public-governance/${seminar.slug}` :
-		type === 'digitalReg' && seminar.slug ? `/seminaires/digital-regulation/${seminar.slug}` :
-		type === 'TrEnCE' && seminar.slug ? `/seminaires/trence/${seminar.slug}` :
-		null
+		type === 'nlp' && seminar.slug
+			? `/seminaires/nlp/${seminar.slug}`
+			: type === 'pub' && seminar.slug
+				? `/seminaires/public-governance/${seminar.slug}`
+				: type === 'digitalReg' && seminar.slug
+					? `/seminaires/digital-regulation/${seminar.slug}`
+					: type === 'TrEnCE' && seminar.slug
+						? `/seminaires/trence/${seminar.slug}`
+						: null
 	);
 </script>
 
@@ -35,7 +39,12 @@
 			<div class="seminar-datetime">
 				<div class="datetime-badge">
 					<svg class="datetime-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+						/>
 					</svg>
 					<span class="date">{seminar.date ? formatDate(seminar.date) : ''}</span>
 					{#if seminar.time}
@@ -65,7 +74,12 @@
 			<div class="seminar-datetime">
 				<div class="datetime-badge">
 					<svg class="datetime-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+						/>
 					</svg>
 					<span class="date">{seminar.date ? formatDate(seminar.date) : ''}</span>
 					{#if seminar.time}

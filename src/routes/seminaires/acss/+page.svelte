@@ -45,39 +45,38 @@
 
 <div class="description">
 	<div class="description-copy">
-	<p>
-		This seminar provides an opportunity to discuss about the activities of the institute and
-		will be organized in 3 sessions throughout the 2025-2026 academic year. Its purpose is
-		twofold:
-	</p>
-	<ul>
-		<li>
-			To invite external speakers to present original research in terms of data and/or methods
-			that could enrich the Institute's research and/or initiate new research projects
-		</li>
-		<li>To exchange on the Institute's ongoing or upcoming projects and research.</li>
-	</ul>
-	<p>
-		The seminar is organized by <a
-			href="https://dauphine.psl.eu/recherche/cvtheque/profil/darolles-serge">Serge Darolles</a
-		>, <a href="https://dauphine.psl.eu/recherche/cvtheque/profil/le-fol-gaelle">Gaëlle Le Fol</a>
-		&
-		<a href="https://dauphine.psl.eu/recherche/cvtheque/profil/porcher-simon">Simon Porcher</a>.
-	</p>
-	<p>
-		<em
-			>To propose a presentation, please contact: <a href="mailto:simon.porcher@dauphine.psl.eu"
-				>simon.porcher@dauphine.psl.eu</a
-			>.</em
-		>
-	</p>
-	<p>
-		<em
-			>To attend, please contact: <a href="mailto:bruno.chavesferreira@dauphine.psl.eu"
-				>bruno.chavesferreira@dauphine.psl.eu</a
-			></em
-		>
-	</p>
+		<p>
+			This seminar provides an opportunity to discuss about the activities of the institute and will
+			be organized in 3 sessions throughout the 2025-2026 academic year. Its purpose is twofold:
+		</p>
+		<ul>
+			<li>
+				To invite external speakers to present original research in terms of data and/or methods
+				that could enrich the Institute's research and/or initiate new research projects
+			</li>
+			<li>To exchange on the Institute's ongoing or upcoming projects and research.</li>
+		</ul>
+		<p>
+			The seminar is organized by <a
+				href="https://dauphine.psl.eu/recherche/cvtheque/profil/darolles-serge">Serge Darolles</a
+			>, <a href="https://dauphine.psl.eu/recherche/cvtheque/profil/le-fol-gaelle">Gaëlle Le Fol</a>
+			&
+			<a href="https://dauphine.psl.eu/recherche/cvtheque/profil/porcher-simon">Simon Porcher</a>.
+		</p>
+		<p>
+			<em
+				>To propose a presentation, please contact: <a href="mailto:simon.porcher@dauphine.psl.eu"
+					>simon.porcher@dauphine.psl.eu</a
+				>.</em
+			>
+		</p>
+		<p>
+			<em
+				>To attend, please contact: <a href="mailto:bruno.chavesferreira@dauphine.psl.eu"
+					>bruno.chavesferreira@dauphine.psl.eu</a
+				></em
+			>
+		</p>
 	</div>
 </div>
 

@@ -74,7 +74,7 @@
 	<div class="announcement-card band">
 		<div class="announcement-text">
 			<p class="announcement-badge">{isEn ? badgeEn : badgeFr}</p>
-			<h2 class="announcement-title" title={title}>
+			<h2 class="announcement-title" {title}>
 				<Link href={detailUrl} class="announcement-title-link">{title}</Link>
 			</h2>
 			{#if presenter}
@@ -82,7 +82,13 @@
 			{/if}
 			<div class="announcement-details">
 				<div class="detail-item">
-					<svg class="detail-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<svg
+						class="detail-icon"
+						aria-hidden="true"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+					>
 						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
@@ -94,7 +100,13 @@
 				</div>
 				{#if time}
 					<div class="detail-item">
-						<svg class="detail-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg
+							class="detail-icon"
+							aria-hidden="true"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
 							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
@@ -107,7 +119,13 @@
 				{/if}
 				{#if location}
 					<div class="detail-item">
-						<svg class="detail-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg
+							class="detail-icon"
+							aria-hidden="true"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
 							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
@@ -129,7 +147,13 @@
 		<div class="announcement-buttons">
 			<Link href={detailUrl} class="cta">
 				{isEn ? 'View details' : 'Voir les détails'}
-				<svg class="detail-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<svg
+					class="detail-icon"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
 					<path
 						stroke-linecap="round"
 						stroke-linejoin="round"
@@ -140,7 +164,7 @@
 			</Link>
 			{#if registration}
 				<a href={registration} class="cta cta-outline" target="_blank" rel="noopener noreferrer">
-					{isEn ? 'Register' : "S’inscrire"}
+					{isEn ? 'Register' : 'S’inscrire'}
 				</a>
 			{/if}
 		</div>
@@ -186,7 +210,10 @@
 			<ul class="mission-list">
 				<li>
 					<span class="list-marker"></span>
-					<span>Renforcer la pertinence de la recherche académique sur les grandes problématiques sociétales</span>
+					<span
+						>Renforcer la pertinence de la recherche académique sur les grandes problématiques
+						sociétales</span
+					>
 				</li>
 				<li>
 					<span class="list-marker"></span>
@@ -271,8 +298,19 @@
 					<strong>LinkedIn</strong>
 					<small>ACSS-PSL</small>
 				</span>
-				<svg class="linkedin-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10" />
+				<svg
+					class="linkedin-arrow"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+					aria-hidden="true"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M7 17L17 7M7 7h10v10"
+					/>
 				</svg>
 			</a>
 		</div>
@@ -489,7 +527,6 @@
 		color: currentColor;
 	}
 
-
 	/* ==================== Content Grid ==================== */
 	.content-grid {
 		display: grid;
@@ -634,7 +671,6 @@
 		display: none !important;
 	}
 
-
 	/* ==================== Blog Card ==================== */
 	.blog-card {
 		padding: clamp(2.5rem, 5vw, 4rem) 0;
@@ -778,7 +814,6 @@
 		.home-publication-grid {
 			grid-template-columns: 1fr;
 		}
-
 	}
 
 	/* ==================== Mission Visuals ==================== */
@@ -845,5 +880,4 @@
 		flex-direction: column;
 		gap: 0.5rem;
 	}
-
 </style>

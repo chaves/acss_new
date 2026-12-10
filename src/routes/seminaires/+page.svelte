@@ -14,9 +14,8 @@
 	<div class="seminar">
 		<h3><Link href="/seminaires/acss">ACSS-PSL Institute Research Seminar</Link></h3>
 		<p>
-			This seminar provides an opportunity to discuss about the activities of the institute and
-			will be organized in 3 sessions throughout the 2025-2026 academic year. Its purpose is
-			twofold:
+			This seminar provides an opportunity to discuss about the activities of the institute and will
+			be organized in 3 sessions throughout the 2025-2026 academic year. Its purpose is twofold:
 		</p>
 		<ul>
 			<li>
@@ -38,9 +37,11 @@
 		<p>
 			The Political Economy + AI seminar is an online seminar focused on political economy research
 			using AI and computational methods. We welcome work in progress and methods talks on these
-			topics. Formerly the Public Governance working group, the seminar is organized jointly by King's
-			College London and Université Paris-Dauphine – PSL. It has its own website:
-			<a href="https://peai-seminar.org" target="_blank" rel="noopener noreferrer">peai-seminar.org</a>.
+			topics. Formerly the Public Governance working group, the seminar is organized jointly by
+			King's College London and Université Paris-Dauphine – PSL. It has its own website:
+			<a href="https://peai-seminar.org" target="_blank" rel="noopener noreferrer"
+				>peai-seminar.org</a
+			>.
 		</p>
 	</div>
 
@@ -62,9 +63,10 @@
 			<span>- online seminar series</span>
 		</h3>
 		<p>
-			The Digital Regulation workshop is an online seminar series focused on digital activities and their regulation.
-			This working group is developing a joint approach in order to establish a reasoned position on digital regulation
-			in the context of current European (and American) initiatives.
+			The Digital Regulation workshop is an online seminar series focused on digital activities and
+			their regulation. This working group is developing a joint approach in order to establish a
+			reasoned position on digital regulation in the context of current European (and American)
+			initiatives.
 		</p>
 	</div>
 
@@ -74,9 +76,9 @@
 			<span>- online seminar series</span>
 		</h3>
 		<p>
-			The Transport, Energy and Climate Economics workshop is an online seminar series in the fields of transport,
-			energy and environmental economics. The group provides a forum for exchange between researchers in these
-			closely related sub-fields.
+			The Transport, Energy and Climate Economics workshop is an online seminar series in the fields
+			of transport, energy and environmental economics. The group provides a forum for exchange
+			between researchers in these closely related sub-fields.
 		</p>
 	</div>
 </div>

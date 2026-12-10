@@ -60,7 +60,11 @@
 	{#each alternates as alternate (alternate.hreflang)}
 		<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
 	{/each}
-	<link rel="alternate" hreflang="x-default" href={`${BASE_URL}/${baseLocale}${pathWithoutLocale}`} />
+	<link
+		rel="alternate"
+		hreflang="x-default"
+		href={`${BASE_URL}/${baseLocale}${pathWithoutLocale}`}
+	/>
 </svelte:head>
 
 <!-- Header / Navigation -->
@@ -85,7 +89,6 @@
 		padding: clamp(1.5rem, 3.5vw, 3rem) 0 2rem;
 		background: var(--bg-primary);
 	}
-
 
 	.container {
 		position: relative;

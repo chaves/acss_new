@@ -18,22 +18,45 @@
 
 	const byId = $derived(new Map(data.projects.map((project) => [project.id, project])));
 	const projectOf = (id: string | null) => (id ? byId.get(id) : undefined);
-	const counts = $derived(data.outputs.reduce((map, output) => (output.project ? map.set(output.project, (map.get(output.project) || 0) + 1) : map), new Map<string, number>()));
+	const counts = $derived(
+		data.outputs.reduce(
+			(map, output) =>
+				output.project ? map.set(output.project, (map.get(output.project) || 0) + 1) : map,
+			new Map<string, number>()
+		)
+	);
 	const ongoing = $derived(data.projects.filter((project) => project.ongoing));
 	const past = $derived(data.projects.filter((project) => !project.ongoing));
-	const presentTypes = $derived([...new Set(data.outputs.map((output) => output.type))].sort((a, b) => (types[a] || a).localeCompare(types[b] || b)));
-	const shown = $derived(filter ? data.outputs.filter((output) => output.type === filter) : data.outputs);
+	const presentTypes = $derived(
+		[...new Set(data.outputs.map((output) => output.type))].sort((a, b) =>
+			(types[a] || a).localeCompare(types[b] || b)
+		)
+	);
+	const shown = $derived(
+		filter ? data.outputs.filter((output) => output.type === filter) : data.outputs
+	);
 	const month = (date: string) => formatDate(date, { year: 'numeric', month: 'long' });
 	const plural = (n: number) => `${n} ${copy.outputsCount[n > 1 ? 1 : 0]}`;
 </script>
 
 {#snippet projectCard(project: (typeof data.projects)[number])}
-<li id={project.id} class="project">
-	<h3>{project.title}</h3>
-	<p class="who">{[project.applicant, project.institution, project.lab].filter(Boolean).join(' · ')}</p>
-	{#if project.lead}<p class="lead-line"><span>{copy.lead_label}</span> {project.lead.affiliation ? `${project.lead.name} (${project.lead.affiliation})` : project.lead.name}</p>{/if}
-	{#if counts.get(project.id)}<a class="count" href={`#outputs-title`} onclick={() => (filter = '')}>{plural(counts.get(project.id) || 0)}</a>{/if}
-</li>
+	<li id={project.id} class="project">
+		<h3>{project.title}</h3>
+		<p class="who">
+			{[project.applicant, project.institution, project.lab].filter(Boolean).join(' · ')}
+		</p>
+		{#if project.lead}<p class="lead-line">
+				<span>{copy.lead_label}</span>
+				{project.lead.affiliation
+					? `${project.lead.name} (${project.lead.affiliation})`
+					: project.lead.name}
+			</p>{/if}
+		{#if counts.get(project.id)}<a
+				class="count"
+				href={`#outputs-title`}
+				onclick={() => (filter = '')}>{plural(counts.get(project.id) || 0)}</a
+			>{/if}
+	</li>
 {/snippet}
 
 <SEO title={`${copy.title} | Institut ACSS-PSL`} description={copy.description} />
@@ -45,16 +68,26 @@
 		url: pageUrl(path),
 		inLanguage: getLocale(),
 		isPartOf: { '@type': 'WebSite', name: 'Institut ACSS-PSL', url: BASE_URL },
-		funder: { '@type': 'GovernmentOrganization', name: 'Région Île-de-France', url: 'https://www.iledefrance.fr' },
+		funder: {
+			'@type': 'GovernmentOrganization',
+			name: 'Région Île-de-France',
+			url: 'https://www.iledefrance.fr'
+		},
 		hasPart: data.projects.map((project) => ({
 			'@type': 'ResearchProject',
 			name: project.title,
 			url: `${pageUrl(path)}#${project.id}`,
-			...(project.institution ? { sourceOrganization: { '@type': 'Organization', name: project.institution } } : {})
+			...(project.institution
+				? { sourceOrganization: { '@type': 'Organization', name: project.institution } }
+				: {})
 		}))
 	}}
 />
-<Breadcrumb title={copy.title} title_path={copy.short} trail={[{ link: 'cluster', link_text: 'Cluster' }]} />
+<Breadcrumb
+	title={copy.title}
+	title_path={copy.short}
+	trail={[{ link: 'cluster', link_text: 'Cluster' }]}
+/>
 
 <div class="projects-page">
 	<section class="intro">
@@ -85,9 +118,14 @@
 		{#if data.outputs.length}
 			{#if presentTypes.length > 1}
 				<div class="filters" role="group" aria-label={copy.filterLabel}>
-					<button type="button" aria-pressed={!filter} onclick={() => (filter = '')}>{copy.filterAll} <span>{data.outputs.length}</span></button>
+					<button type="button" aria-pressed={!filter} onclick={() => (filter = '')}
+						>{copy.filterAll} <span>{data.outputs.length}</span></button
+					>
 					{#each presentTypes as type (type)}
-						<button type="button" aria-pressed={filter === type} onclick={() => (filter = type)}>{types[type] || type} <span>{data.outputs.filter((output) => output.type === type).length}</span></button>
+						<button type="button" aria-pressed={filter === type} onclick={() => (filter = type)}
+							>{types[type] || type}
+							<span>{data.outputs.filter((output) => output.type === type).length}</span></button
+						>
 					{/each}
 				</div>
 			{/if}
@@ -95,18 +133,30 @@
 				{#each shown as output (output.id)}
 					{@const project = projectOf(output.project)}
 					<li>
-						<p class="meta"><span class="type">{types[output.type] || types.other}</span><time datetime={output.date}>{month(output.date)}</time></p>
+						<p class="meta">
+							<span class="type">{types[output.type] || types.other}</span><time
+								datetime={output.date}>{month(output.date)}</time
+							>
+						</p>
 						<div class="body">{@html output.html}</div>
-						{#if output.url}<p class="link"><a href={output.url} target="_blank" rel="noopener noreferrer">{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a></p>{/if}
-						{#if project}<p class="project-ref">{copy.project}{getLocale() === 'fr' ? ' :' : ':'} <a href={`#${project.id}`}>{project.title}</a></p>{/if}
+						{#if output.url}<p class="link">
+								<a href={output.url} target="_blank" rel="noopener noreferrer"
+									>{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a
+								>
+							</p>{/if}
+						{#if project}<p class="project-ref">
+								{copy.project}{getLocale() === 'fr' ? ' :' : ':'}
+								<a href={`#${project.id}`}>{project.title}</a>
+							</p>{/if}
 					</li>
 				{/each}
 			</ol>
 		{:else}<p class="empty">{copy.outputsEmpty}</p>{/if}
 	</section>
 
-
-	<p class="contribute">{copy.contribute} <a href="https://extranet.acss-psl.eu">{copy.contributeLink} ↗</a></p>
+	<p class="contribute">
+		{copy.contribute} <a href="https://extranet.acss-psl.eu">{copy.contributeLink} ↗</a>
+	</p>
 
 	<RegionFunding />
 </div>

@@ -1,8 +1,8 @@
 ---
-title: "ACSS Research Seminar - November 17, 2023"
+title: 'ACSS Research Seminar - November 17, 2023'
 date: 2023-11-17
-time: "12:15-13:45"
-status: "past"
+time: '12:15-13:45'
+status: 'past'
 ---
 
 ## Exploring Nigerian Auxiliary Generator Use with Variable Length Markov Chains with Covariates

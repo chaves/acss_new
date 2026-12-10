@@ -72,7 +72,9 @@
 	let shadowed = $derived(
 		new Set(
 			siblingGroups(menu).flatMap((group) =>
-				group.filter((path) => group.some((other) => other !== path && other.startsWith(path + '/') && matches(other)))
+				group.filter((path) =>
+					group.some((other) => other !== path && other.startsWith(path + '/') && matches(other))
+				)
 			)
 		)
 	);
@@ -148,7 +150,10 @@
 </div>
 
 <header class="header">
-	<nav class="nav-container" aria-label={lang === 'en' ? 'Main navigation' : 'Navigation principale'}>
+	<nav
+		class="nav-container"
+		aria-label={lang === 'en' ? 'Main navigation' : 'Navigation principale'}
+	>
 		<!-- Logo -->
 		<a href={localizeUrl('/')} class="logo-link">
 			<img
@@ -246,7 +251,7 @@
 		tabindex="0"
 		aria-label={lang === 'en' ? 'Close menu' : 'Fermer le menu'}
 		onclick={closeMobileMenu}
-		onkeydown={(e) => e.key === 'Enter' || e.key === ' ' ? closeMobileMenu() : null}
+		onkeydown={(e) => (e.key === 'Enter' || e.key === ' ' ? closeMobileMenu() : null)}
 	></div>
 	<div
 		class="mobile-menu"
@@ -286,9 +291,7 @@
 							>
 								{item.title}
 								<ChevronDownOutline
-									class={openDropdown === item.title
-										? 'mobile-chevron open'
-										: 'mobile-chevron'}
+									class={openDropdown === item.title ? 'mobile-chevron open' : 'mobile-chevron'}
 								/>
 							</button>
 							{#if openDropdown === item.title}
@@ -375,7 +378,9 @@
 		z-index: 50;
 		background: white;
 		border-bottom: 1px solid rgba(20, 36, 74, 0.1);
-		box-shadow: 0 1px 0 rgba(20, 36, 74, 0.03), 0 8px 24px -20px rgba(20, 36, 74, 0.35);
+		box-shadow:
+			0 1px 0 rgba(20, 36, 74, 0.03),
+			0 8px 24px -20px rgba(20, 36, 74, 0.35);
 	}
 
 	/* ==================== Top bar (desktop) ==================== */
@@ -679,7 +684,6 @@
 		height: 1rem;
 		flex-shrink: 0;
 	}
-
 
 	/* ==================== Mobile Menu Button ==================== */
 	.mobile-menu-button {

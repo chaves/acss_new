@@ -89,7 +89,9 @@ async function main() {
 		console.log('  node scripts/test-webhook.js <webhook-url> [token]\n');
 		console.log('Examples:');
 		console.log('  # Test Vercel Deploy Hook (no token needed)');
-		console.log('  node scripts/test-webhook.js https://api.vercel.com/v1/integrations/deploy/...\n');
+		console.log(
+			'  node scripts/test-webhook.js https://api.vercel.com/v1/integrations/deploy/...\n'
+		);
 		process.exit(1);
 	}
 
@@ -156,4 +158,3 @@ function getStatusText(statusCode) {
 }
 
 main();
-

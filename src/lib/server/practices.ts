@@ -19,8 +19,7 @@ const snapshots = import.meta.glob('/.generated/good-practices.json', {
 
 export function practices(): Collection {
 	const snapshot = Object.values(snapshots)[0] as Collection | undefined;
-	if (!snapshot)
-		throw new Error('Good practices snapshot is missing. Run pnpm content:snapshot.');
+	if (!snapshot) throw new Error('Good practices snapshot is missing. Run pnpm content:snapshot.');
 	return snapshot;
 }
 

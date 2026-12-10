@@ -5,7 +5,10 @@
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.recruitments()}" description={m.seo_recruitments_description()} />
+<SEO
+	title="Institut ACSS-PSL : {m.recruitments()}"
+	description={m.seo_recruitments_description()}
+/>
 
 <Breadcrumb title={m.recruitments()} title_path={m.recruitments()} />
 
@@ -72,8 +75,8 @@
 			</li>
 			<li>Maîtrise des écosystèmes Python et/ou R dédiés à la science des données.</li>
 			<li>
-				Plus spécifiquement en Python, maîtrise de numpy, pandas, pytorch et l’environnement
-				Hugging Face.
+				Plus spécifiquement en Python, maîtrise de numpy, pandas, pytorch et l’environnement Hugging
+				Face.
 			</li>
 			<li>
 				En R, maîtrise du tidyverse, de tidymodels et des bibliothèques associées, ainsi que de
@@ -90,8 +93,8 @@
 				d’améliorer les performances et l’efficacité.
 			</li>
 			<li>
-				Familiarité avec le « fine-tuning » de modèles basés sur des architectures de type
-				« Transformers ».
+				Familiarité avec le « fine-tuning » de modèles basés sur des architectures de type «
+				Transformers ».
 			</li>
 			<li>
 				Connaissance des techniques d’entraînement distribué et de l’exploitation des GPU dans un
@@ -119,8 +122,7 @@
 	{:else}
 		<p class="mt-0">
 			<strong
-				>PSL University is hiring 1 senior data scientist (research engineer) for social
-				sciences</strong
+				>PSL University is hiring 1 senior data scientist (research engineer) for social sciences</strong
 			>
 		</p>
 
@@ -134,16 +136,15 @@
 			data scientist. She/he will be responsible for implementing strategies, tools and methods for
 			producing and analyzing data from various sources (Web, institutional databases, archives,
 			etc.). She/he will also be responsible for ensuring compliance with best practices in matter
-			of code and data management. Finally, she/he will contribute to the development of
-			statistical analysis or machine learning algorithms (particularly in the field of natural
-			language processing).
+			of code and data management. Finally, she/he will contribute to the development of statistical
+			analysis or machine learning algorithms (particularly in the field of natural language
+			processing).
 		</p>
 		<p class="mt-6">
 			Created by the University Paris Sciences and Letters (PSL) and hosted by Paris-Dauphine, the
 			«Applied Computational Social Sciences» Institute aims to strengthen research on major
-			societal issues (political and social cohesion, ecological transition, digital
-			transformation, economic efficiency and competitiveness) by linking data sciences and social
-			sciences.
+			societal issues (political and social cohesion, ecological transition, digital transformation,
+			economic efficiency and competitiveness) by linking data sciences and social sciences.
 		</p>
 		<p class="mt-6">
 			The Institute collects and processes heterogeneous data on a large scale both to enable
@@ -161,8 +162,8 @@
 		<h2>Application</h2>
 		<p class="mt-4">
 			Applications should include a CV, a cover letter, and a transcript of concluded university
-			degrees. Review of applications will begin November 2nd, 2024 and continue until the
-			positions are closed. Starting date: January (or February) 1st, 2025.
+			degrees. Review of applications will begin November 2nd, 2024 and continue until the positions
+			are closed. Starting date: January (or February) 1st, 2025.
 		</p>
 		<p class="mt-4">
 			Contact: Bruno Chaves Ferreira
@@ -194,10 +195,14 @@
 				Experienced in tuning hyperparameters for large language models (LLMs) to improve
 				performance and efficiency.
 			</li>
-			<li>Familiar with fine-tuning models such as BERT, GPT, and Transformer-based architectures.</li>
+			<li>
+				Familiar with fine-tuning models such as BERT, GPT, and Transformer-based architectures.
+			</li>
 			<li>Knowledgeable in distributed training techniques and leveraging GPUs in a cluster.</li>
 			<li>Practice of modern web services (REST architecture, JSON formats, XML, etc.).</li>
-			<li>Development methodologies: unit tests, version control (Git), continuous integration, etc.</li>
+			<li>
+				Development methodologies: unit tests, version control (Git), continuous integration, etc.
+			</li>
 		</ul>
 
 		<h2>Education</h2>
@@ -209,7 +214,9 @@
 		<ul class="ml-6 list-disc">
 			<li>May be suitable for a first position.</li>
 			<li>This is a new position on a fixed-term contract for a period of 1 year, renewable.</li>
-			<li>Remuneration according to profile and experience (in accordance with the CNRS’s guidelines).</li>
+			<li>
+				Remuneration according to profile and experience (in accordance with the CNRS’s guidelines).
+			</li>
 			<li>The position is based at the University of Paris Dauphine.</li>
 		</ul>
 	{/if}

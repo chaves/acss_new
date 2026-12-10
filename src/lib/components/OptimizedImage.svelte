@@ -10,7 +10,12 @@
 	 * - SEO-friendly alt text
 	 */
 
-	import { getImageUrl, buildSrcSet, buildWebPSrcSet, getImageDimensions } from '#lib/services/media.js';
+	import {
+		getImageUrl,
+		buildSrcSet,
+		buildWebPSrcSet,
+		getImageDimensions
+	} from '#lib/services/media.js';
 	import type { StrapiImage } from '#lib/types/index.js';
 	import type { ImageSize, ImageLoading } from '#lib/constants.js';
 
@@ -63,7 +68,7 @@
 	<!-- Standard img element with srcset -->
 	<img
 		src={fullUrl}
-		srcset={srcset}
+		{srcset}
 		{sizes}
 		alt={altText}
 		class={className}
@@ -82,4 +87,3 @@
 		<span style="color: #999;">Image not available</span>
 	</div>
 {/if}
-

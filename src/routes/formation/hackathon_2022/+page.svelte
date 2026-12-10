@@ -46,14 +46,21 @@
 	</svelte:fragment>
 
 	<svelte:fragment slot="side2">
-		<Carousel images={images_personnes} duration={3000} imgClass="object-contain h-full w-fit rounded-sm" />
-
+		<Carousel
+			images={images_personnes}
+			duration={3000}
+			imgClass="object-contain h-full w-fit rounded-sm"
+		/>
 	</svelte:fragment>
 </SideTwo>
 
 <SideTwo>
 	<svelte:fragment slot="side1">
-		<Carousel images={images_presentations} duration={3000} imgClass="object-contain h-full w-fit rounded-sm" />
+		<Carousel
+			images={images_presentations}
+			duration={3000}
+			imgClass="object-contain h-full w-fit rounded-sm"
+		/>
 	</svelte:fragment>
 	<svelte:fragment slot="side2">
 		<p>

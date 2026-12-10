@@ -27,7 +27,13 @@
 		{#each posts as post (post.url)}
 			<li class="linkedin-post">
 				{#if post.image}
-					<img class="linkedin-image" src={post.image.src} alt={post.image.alt} loading="lazy" decoding="async" />
+					<img
+						class="linkedin-image"
+						src={post.image.src}
+						alt={post.image.alt}
+						loading="lazy"
+						decoding="async"
+					/>
 				{/if}
 				<time class="linkedin-date" datetime={post.date}>{formatDate(post.date)}</time>
 				<p class="linkedin-text">{post.text}</p>

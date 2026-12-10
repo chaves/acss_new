@@ -46,4 +46,3 @@ export function stripMarkdown(text: string): string {
 export function generateDescription(content: string, maxLength: number = 160): string {
 	return truncate(stripMarkdown(content), maxLength);
 }
-

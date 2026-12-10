@@ -11,7 +11,9 @@
 
 <ul class="data-links">
 	<li>
-		<Link href="/donnees/credit_series">Measuring credit procyclicality <span aria-hidden="true">→</span></Link>
+		<Link href="/donnees/credit_series"
+			>Measuring credit procyclicality <span aria-hidden="true">→</span></Link
+		>
 	</li>
 </ul>
 

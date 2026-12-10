@@ -14,52 +14,60 @@
 
 <div class="workshop-info" class:card={variant === 'card'} class:section={variant === 'section'}>
 	<div class="workshop-copy">
-	{#if variant === 'section'}
-		<h3>About this workshop</h3>
-	{/if}
-
-	{#each workshop.description as paragraph}
-		<p>{paragraph}</p>
-	{/each}
-
-	{#if 'externalLink' in workshop}
-		<p class="external-link">
-			More information can be found on the website of the <a href={workshop.externalLink.url} target="_blank" rel="noopener noreferrer">{workshop.externalLink.text}</a>.
-		</p>
-	{/if}
-
-	{#if 'schedule' in workshop}
-		<p class="schedule">
-			<strong>Periodicity:</strong> {workshop.schedule}.
-		</p>
-	{/if}
-
-	{#if showRegistration}
-		{#if workshop.registration.type === 'form'}
-			<p class="registration">
-				<strong>
-					To attend, <a href={workshop.registration.url} target="_blank" rel="noopener noreferrer">{workshop.registration.text}</a>.
-				</strong>
-			</p>
-		{:else if workshop.registration.type === 'customWithLinks'}
-			<div class="custom-registration">
-				<p>
-					If you would like to present, attend, or have any question about seminar, please contact
-					{#each workshop.registration.contacts as contact, i}
-						{#if i > 0}
-							{i === workshop.registration.contacts.length - 1 ? ' or ' : ', '}
-						{/if}
-						{contact.name} (<a href="mailto:{contact.email}">{contact.email}</a>)
-					{/each}
-				</p>
-				{#if 'registrationPageUrl' in workshop.registration}
-					<p class="registration-page">
-						Register on <a href={workshop.registration.registrationPageUrl}>this page</a> to receive our emails about upcoming presentations.
-					</p>
-				{/if}
-			</div>
+		{#if variant === 'section'}
+			<h3>About this workshop</h3>
 		{/if}
-	{/if}
+
+		{#each workshop.description as paragraph}
+			<p>{paragraph}</p>
+		{/each}
+
+		{#if 'externalLink' in workshop}
+			<p class="external-link">
+				More information can be found on the website of the <a
+					href={workshop.externalLink.url}
+					target="_blank"
+					rel="noopener noreferrer">{workshop.externalLink.text}</a
+				>.
+			</p>
+		{/if}
+
+		{#if 'schedule' in workshop}
+			<p class="schedule">
+				<strong>Periodicity:</strong>
+				{workshop.schedule}.
+			</p>
+		{/if}
+
+		{#if showRegistration}
+			{#if workshop.registration.type === 'form'}
+				<p class="registration">
+					<strong>
+						To attend, <a href={workshop.registration.url} target="_blank" rel="noopener noreferrer"
+							>{workshop.registration.text}</a
+						>.
+					</strong>
+				</p>
+			{:else if workshop.registration.type === 'customWithLinks'}
+				<div class="custom-registration">
+					<p>
+						If you would like to present, attend, or have any question about seminar, please contact
+						{#each workshop.registration.contacts as contact, i}
+							{#if i > 0}
+								{i === workshop.registration.contacts.length - 1 ? ' or ' : ', '}
+							{/if}
+							{contact.name} (<a href="mailto:{contact.email}">{contact.email}</a>)
+						{/each}
+					</p>
+					{#if 'registrationPageUrl' in workshop.registration}
+						<p class="registration-page">
+							Register on <a href={workshop.registration.registrationPageUrl}>this page</a> to receive
+							our emails about upcoming presentations.
+						</p>
+					{/if}
+				</div>
+			{/if}
+		{/if}
 	</div>
 </div>
 

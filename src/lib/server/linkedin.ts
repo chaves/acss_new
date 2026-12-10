@@ -39,16 +39,25 @@ export function parseLinkedinPost(entry: Entry, index = 0): LinkedinPost {
 	}
 	if (url.protocol !== 'https:' || !/^(?:[a-z]{2,3}\.|www\.)?linkedin\.com$/.test(url.hostname))
 		throw new Error(`${where}: "url" must be a https://www.linkedin.com post address.`);
-	const id = POST_PATTERNS.map((pattern) => pattern.exec(decodeURIComponent(url.pathname))?.[1]).find(Boolean);
-	if (!id) throw new Error(`${where}: "url" is not a LinkedIn post address (copy it with "Copy link to post").`);
+	const id = POST_PATTERNS.map(
+		(pattern) => pattern.exec(decodeURIComponent(url.pathname))?.[1]
+	).find(Boolean);
+	if (!id)
+		throw new Error(
+			`${where}: "url" is not a LinkedIn post address (copy it with "Copy link to post").`
+		);
 
 	const text = typeof entry.text === 'string' ? entry.text.replace(/\r\n?/g, '\n').trim() : '';
 	if (!text) throw new Error(`${where}: "text" is required.`);
-	if (text.length > MAX_TEXT) throw new Error(`${where}: "text" is longer than ${MAX_TEXT} characters.`);
+	if (text.length > MAX_TEXT)
+		throw new Error(`${where}: "text" is longer than ${MAX_TEXT} characters.`);
 
 	let image: LinkedinPost['image'] = null;
 	if (entry.image !== undefined && entry.image !== '') {
-		if (typeof entry.image !== 'string' || !/^\/images\/linkedin\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(entry.image))
+		if (
+			typeof entry.image !== 'string' ||
+			!/^\/images\/linkedin\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(entry.image)
+		)
 			throw new Error(`${where}: "image" must be a file in static/images/linkedin/.`);
 		if (typeof entry.imageAlt !== 'string' || !entry.imageAlt.trim())
 			throw new Error(`${where}: "imageAlt" must describe the image.`);

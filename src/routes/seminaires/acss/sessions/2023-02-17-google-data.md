@@ -1,8 +1,8 @@
 ---
-title: "ACSS Research Seminar - February 17, 2023"
+title: 'ACSS Research Seminar - February 17, 2023'
 date: 2023-02-17
-time: "12:15-13:45"
-status: "past"
+time: '12:15-13:45'
+status: 'past'
 ---
 
 ## When are Google data useful to nowcast GDP: An approach via preselection and shrinkage

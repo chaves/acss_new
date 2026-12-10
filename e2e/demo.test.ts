@@ -22,8 +22,13 @@ test('blog imagery stays compact on desktop', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/en/blog');
 
-	const featuredImage = await page.locator('.featured-publication .post-image-wrapper').boundingBox();
-	const cardImage = await page.locator('.publication-grid .post-image-wrapper').first().boundingBox();
+	const featuredImage = await page
+		.locator('.featured-publication .post-image-wrapper')
+		.boundingBox();
+	const cardImage = await page
+		.locator('.publication-grid .post-image-wrapper')
+		.first()
+		.boundingBox();
 
 	expect(featuredImage?.height).toBeLessThan(350);
 	expect(cardImage?.height).toBeLessThan(220);

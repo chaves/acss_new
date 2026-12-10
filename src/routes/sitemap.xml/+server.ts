@@ -44,7 +44,6 @@ const staticPages: SitemapPage[] = Object.keys(routeFiles)
 	.sort()
 	.map((url) => ({ url, ...(settings[url] ?? { changefreq: 'monthly', priority: 0.6 }) }));
 
-
 // ACSS sessions are local markdown files. import.meta.glob resolves the list at build time,
 // so it also works in the serverless function where src/ is not on disk (unlike fs reads).
 const sessionFiles = import.meta.glob('/src/routes/seminaires/acss/sessions/*.md', {

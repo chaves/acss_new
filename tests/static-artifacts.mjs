@@ -75,22 +75,31 @@ for (const language of ['fr', 'en']) {
 	}
 }
 // Région Île-de-France band in the footer of every page, starting with the home pages.
-for (const [language, text] of [['fr', 'Cluster de calcul financé par la Région Île-de-France'], ['en', 'Computing cluster funded by the Île-de-France Region']]) {
+for (const [language, text] of [
+	['fr', 'Cluster de calcul financé par la Région Île-de-France'],
+	['en', 'Computing cluster funded by the Île-de-France Region']
+]) {
 	const html = await readFile(join(root, language + '.html'), 'utf8');
 	assert.ok(decode(html.replace(/<[^>]*>/g, ' ')).includes(text), language + ' home Région band');
 	assert.match(html, /region-ile-de-france\.svg/, language + ' home Région logo');
 }
 // Cluster projects: every public project is listed, with the Région Île-de-France logo and mention.
-for (const [language, mention] of [['fr', 'Action financée par la Région Île-de-France'], ['en', 'Action funded by the Île-de-France Region']]) {
+for (const [language, mention] of [
+	['fr', 'Action financée par la Région Île-de-France'],
+	['en', 'Action funded by the Île-de-France Region']
+]) {
 	for (const path of ['/cluster/projets', '/cluster']) {
-		const text = decode((await readFile(join(root, language + path + '.html'), 'utf8')).replace(/<[^>]*>/g, ' '));
+		const text = decode(
+			(await readFile(join(root, language + path + '.html'), 'utf8')).replace(/<[^>]*>/g, ' ')
+		);
 		assert.ok(text.includes(mention), language + path + ' Région mention');
 	}
 	const html = await readFile(join(root, language + '/cluster/projets.html'), 'utf8');
 	assert.match(html, /region-ile-de-france\.svg/, language + ' Région logo');
 	assert.match(html, /href="https:\/\/www\.iledefrance\.fr"/, language + ' Région link');
 	const text = decode(html.replace(/<[^>]*>/g, ' '));
-	for (const project of clusterProjects.projects) assert.ok(text.includes(project.title), language + ' project ' + project.id);
+	for (const project of clusterProjects.projects)
+		assert.ok(text.includes(project.title), language + ' project ' + project.id);
 }
 // No page links to a team page that does not exist (former members are shown without a link).
 const teamPages = new Set(
@@ -102,15 +111,23 @@ let teamLinks = 0;
 for (const file of await allFiles(root)) {
 	if (!file.endsWith('.html')) continue;
 	const html = await readFile(file, 'utf8');
-	for (const [, slug] of html.matchAll(/href="(?:https:\/\/acss-dig\.psl\.eu)?(?:\/(?:fr|en))?\/equipe\/([^"/?#]+)/g)) {
-		assert.ok(teamPages.has(decodeURIComponent(slug)), `${file} links to a missing team page: ${slug}`);
+	for (const [, slug] of html.matchAll(
+		/href="(?:https:\/\/acss-dig\.psl\.eu)?(?:\/(?:fr|en))?\/equipe\/([^"/?#]+)/g
+	)) {
+		assert.ok(
+			teamPages.has(decodeURIComponent(slug)),
+			`${file} links to a missing team page: ${slug}`
+		);
 		teamLinks++;
 	}
 }
 assert.ok(teamLinks > 0, 'team links are still rendered for current members');
 const secrets = [];
-for (const key of ['ACSS_CONTENT_DATABASE_URL','ACSS_NEWSLETTER_DATABASE_URL']) {
- if (process.env[key]) { const url=new URL(process.env[key]); secrets.push(decodeURIComponent(url.password),url.href); }
+for (const key of ['ACSS_CONTENT_DATABASE_URL', 'ACSS_NEWSLETTER_DATABASE_URL']) {
+	if (process.env[key]) {
+		const url = new URL(process.env[key]);
+		secrets.push(decodeURIComponent(url.password), url.href);
+	}
 }
 for (const path of (process.env.SECRET_ENV_FILES || '').split('|').filter(Boolean)) {
 	for (const line of (await readFile(path, 'utf8')).split('\n')) {

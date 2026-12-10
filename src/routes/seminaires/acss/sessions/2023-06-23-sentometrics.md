@@ -1,8 +1,8 @@
 ---
-title: "ACSS Research Seminar - June 23, 2023"
+title: 'ACSS Research Seminar - June 23, 2023'
 date: 2023-06-23
-time: "12:15-13:45"
-status: "past"
+time: '12:15-13:45'
+status: 'past'
 ---
 
 ## Sentometrics: An Overview of Methodology and Applications

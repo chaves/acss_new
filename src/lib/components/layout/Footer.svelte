@@ -8,8 +8,18 @@
 	// Région Île-de-France visibility (charte de visibilité des bénéficiaires): logo on white,
 	// at least 85 px wide, linked to iledefrance.fr, with the funding mention, on every page.
 	const region = {
-		fr: { text: 'Cluster de calcul financé par la Région Île-de-France', detail: 'Programme SESAME 2023', link: 'Découvrir le cluster', label: 'Région Île-de-France (nouvel onglet)' },
-		en: { text: 'Computing cluster funded by the Île-de-France Region', detail: 'SESAME 2023 programme', link: 'Discover the cluster', label: 'Île-de-France Region (new tab)' }
+		fr: {
+			text: 'Cluster de calcul financé par la Région Île-de-France',
+			detail: 'Programme SESAME 2023',
+			link: 'Découvrir le cluster',
+			label: 'Région Île-de-France (nouvel onglet)'
+		},
+		en: {
+			text: 'Computing cluster funded by the Île-de-France Region',
+			detail: 'SESAME 2023 programme',
+			link: 'Discover the cluster',
+			label: 'Île-de-France Region (new tab)'
+		}
 	}[getLocale()];
 
 	// Dark footer columns, in the order of the main menu.
@@ -69,62 +79,111 @@
 				<h3 class="partners-title">{m.partners()}</h3>
 
 				<div class="partners-grid">
-					<a href="https://www.cnrs.fr/" class="partner-link" target="_blank" rel="noopener noreferrer">
+					<a
+						href="https://www.cnrs.fr/"
+						class="partner-link"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<img
 							class="partner-logo"
 							src="/images/logos_autres/cnrs.png"
 							alt="CNRS - Centre National de la Recherche Scientifique"
 							loading="lazy"
-							decoding="async" width="89" height="89"
+							decoding="async"
+							width="89"
+							height="89"
 						/>
 					</a>
-					<a href="https://dauphine.psl.eu/" class="partner-link" target="_blank" rel="noopener noreferrer">
+					<a
+						href="https://dauphine.psl.eu/"
+						class="partner-link"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<img
 							class="partner-logo"
 							src="/images/logos_autres/logo_bleu_dauphine.png"
 							alt="Université Paris Dauphine-PSL"
 							loading="lazy"
-							decoding="async" width="1001" height="143"
+							decoding="async"
+							width="1001"
+							height="143"
 						/>
 					</a>
-					<a href="https://insp.gouv.fr/" class="partner-link" target="_blank" rel="noopener noreferrer">
+					<a
+						href="https://insp.gouv.fr/"
+						class="partner-link"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<img
 							class="partner-logo"
 							src="/images/logos_autres/Logo_INSP.png"
 							alt="INSP - Institut National du Service Public"
 							loading="lazy"
-							decoding="async" width="150" height="93"
+							decoding="async"
+							width="150"
+							height="93"
 						/>
 					</a>
-					<a href="https://www.minesparis.psl.eu/" class="partner-link" target="_blank" rel="noopener noreferrer">
+					<a
+						href="https://www.minesparis.psl.eu/"
+						class="partner-link"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<img
 							class="partner-logo"
 							src="/images/logos_autres/mines.png"
 							alt="Mines Paris - PSL"
 							loading="lazy"
-							decoding="async" width="131" height="98"
+							decoding="async"
+							width="131"
+							height="98"
 						/>
 					</a>
-					<a href="https://institutnicod.ens.psl.eu/" class="partner-link" target="_blank" rel="noopener noreferrer">
+					<a
+						href="https://institutnicod.ens.psl.eu/"
+						class="partner-link"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<img
 							class="partner-logo"
 							src="/images/logos_autres/nicod.png"
 							alt="Institut Jean Nicod"
 							loading="lazy"
-							decoding="async" width="150" height="150"
+							decoding="async"
+							width="150"
+							height="150"
 						/>
 					</a>
 				</div>
 			</div>
 
 			<section class="region-band" aria-label={region.text}>
-				<a class="region-logo" href="https://www.iledefrance.fr" target="_blank" rel="noopener" aria-label={region.label}>
-					<img src="/images/logos_autres/region-ile-de-france.svg" alt="Région Île-de-France" width="150" height="55" loading="lazy" decoding="async" />
+				<a
+					class="region-logo"
+					href="https://www.iledefrance.fr"
+					target="_blank"
+					rel="noopener"
+					aria-label={region.label}
+				>
+					<img
+						src="/images/logos_autres/region-ile-de-france.svg"
+						alt="Région Île-de-France"
+						width="150"
+						height="55"
+						loading="lazy"
+						decoding="async"
+					/>
 				</a>
 				<p class="region-text"><strong>{region.text}</strong><span>{region.detail}</span></p>
-				<a class="region-link" href={localizeUrl('/cluster')}>{region.link} <span aria-hidden="true">→</span></a>
+				<a class="region-link" href={localizeUrl('/cluster')}
+					>{region.link} <span aria-hidden="true">→</span></a
+				>
 			</section>
-
 		</div>
 	</div>
 
@@ -134,7 +193,14 @@
 			<div class="footer-columns">
 				<div class="footer-identity">
 					<a href={localizeUrl('/')} class="footer-logo" aria-label="ACSS-PSL">
-						<img src="/images/logos/acss_logo.svg" alt="" width="200" height="40" loading="lazy" decoding="async" />
+						<img
+							src="/images/logos/acss_logo.svg"
+							alt=""
+							width="200"
+							height="40"
+							loading="lazy"
+							decoding="async"
+						/>
 					</a>
 					<p class="footer-name">Applied Computational Social Sciences</p>
 					<p class="footer-tagline">{columns.tagline}</p>

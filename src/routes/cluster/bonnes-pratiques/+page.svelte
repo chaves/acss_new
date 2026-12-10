@@ -34,7 +34,13 @@
 		}))
 	}}
 />
-<Breadcrumb title={copy.title} title_path={copy.short} link="cluster" link_text="Cluster" fonction={copy.subtitle} />
+<Breadcrumb
+	title={copy.title}
+	title_path={copy.short}
+	link="cluster"
+	link_text="Cluster"
+	fonction={copy.subtitle}
+/>
 
 <div class="practices">
 	<section class="intro">
@@ -74,7 +80,10 @@
 		<section class="credits" aria-labelledby="credits-title">
 			<h2 id="credits-title">{copy.creditsTitle}</h2>
 			<p>{copy.credits}</p>
-			<p class="updated">{copy.updated}{getLocale() === 'fr' ? ' :' : ':'} {formatDate(data.updated)}</p>
+			<p class="updated">
+				{copy.updated}{getLocale() === 'fr' ? ' :' : ':'}
+				{formatDate(data.updated)}
+			</p>
 		</section>
 	</div>
 </div>

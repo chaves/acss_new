@@ -18,17 +18,25 @@
 	const completed = $derived(data.research.filter((project) => project.status === 'COMPLETED'));
 
 	function period(project: ResearchProject) {
-		if (project.endYear && project.endYear !== project.startYear) return `${project.startYear} – ${project.endYear}`;
+		if (project.endYear && project.endYear !== project.startYear)
+			return `${project.startYear} – ${project.endYear}`;
 		if (project.endYear) return String(project.startYear);
 		return `${project.status === 'UPCOMING' ? copy.from : copy.since} ${project.startYear}`;
 	}
-	const named = (person: Person) => (person.affiliation ? `${person.name} (${person.affiliation})` : person.name);
-	const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+	const named = (person: Person) =>
+		person.affiliation ? `${person.name} (${person.affiliation})` : person.name;
+	const paragraphs = (text: string) =>
+		text
+			.split(/\n\s*\n/)
+			.map((part) => part.trim())
+			.filter(Boolean);
 	const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 	const memberOf = (person: Person) => ({
 		'@type': 'Person',
 		name: person.name,
-		...(person.affiliation ? { affiliation: { '@type': 'Organization', name: person.affiliation } } : {})
+		...(person.affiliation
+			? { affiliation: { '@type': 'Organization', name: person.affiliation } }
+			: {})
 	});
 </script>
 
@@ -47,7 +55,9 @@
 			url: `${pageUrl(path)}#${project.id}`,
 			...(project.summary ? { description: project.summary } : {}),
 			foundingDate: String(project.startYear),
-			member: [...project.leads, ...project.collaborators].filter((person) => person.name).map(memberOf)
+			member: [...project.leads, ...project.collaborators]
+				.filter((person) => person.name)
+				.map(memberOf)
 		}))
 	}}
 />
@@ -61,16 +71,26 @@
 	{#snippet card(project: ResearchProject)}
 		<li id={project.id} class="project" class:completed={project.status === 'COMPLETED'}>
 			<p class="meta">
-				<span class="status status-{project.status.toLowerCase()}">{copy.status[project.status]}</span>
+				<span class="status status-{project.status.toLowerCase()}"
+					>{copy.status[project.status]}</span
+				>
 				<span>{period(project)}</span>
 			</p>
 			<h3>{project.name}</h3>
 			{#if project.title}<p class="subtitle">{project.title}</p>{/if}
-			{#if project.leads.length}<p class="lead-line"><span>{project.leads.length > 1 ? copy.leadsLabel : copy.leadLabel}</span> {project.leads.map(named).join(' · ')}</p>{/if}
-			{#each paragraphs(project.summary) as paragraph, i (i)}<p class="summary">{paragraph}</p>{/each}
+			{#if project.leads.length}<p class="lead-line">
+					<span>{project.leads.length > 1 ? copy.leadsLabel : copy.leadLabel}</span>
+					{project.leads.map(named).join(' · ')}
+				</p>{/if}
+			{#each paragraphs(project.summary) as paragraph, i (i)}<p class="summary">
+					{paragraph}
+				</p>{/each}
 			{#if project.collaborators.length}
 				<dl class="people">
-					<div><dt>{copy.collaboratorsLabel}</dt><dd>{project.collaborators.map(named).join(' · ')}</dd></div>
+					<div>
+						<dt>{copy.collaboratorsLabel}</dt>
+						<dd>{project.collaborators.map(named).join(' · ')}</dd>
+					</div>
 				</dl>
 			{/if}
 			{#if project.publications.length || project.links.length}
@@ -82,7 +102,9 @@
 								<ul>
 									{#each group.items as item, i (i)}
 										<li>
-											{#if item.url}<a href={item.url} target="_blank" rel="noopener noreferrer">{item.label || shortUrl(item.url)} ↗</a>{:else}{item.label}{/if}
+											{#if item.url}<a href={item.url} target="_blank" rel="noopener noreferrer"
+													>{item.label || shortUrl(item.url)} ↗</a
+												>{:else}{item.label}{/if}
 										</li>
 									{/each}
 								</ul>

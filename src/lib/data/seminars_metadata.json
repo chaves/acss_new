@@ -1,10 +1,10 @@
 [
-    {
-        "value": "pub",
-        "name": "Political Economy + AI seminar"
-    },
-    {
-        "value": "nlp",
-        "name": "AI & NLP (Natural Language Processing) workshop"
-    }
+	{
+		"value": "pub",
+		"name": "Political Economy + AI seminar"
+	},
+	{
+		"value": "nlp",
+		"name": "AI & NLP (Natural Language Processing) workshop"
+	}
 ]

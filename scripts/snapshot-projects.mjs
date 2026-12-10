@@ -55,15 +55,20 @@ function validate(value) {
 			html: output.html
 		}));
 	// Research projects published by members of ACSS (absent from older extranet versions).
-	const person = (item) => ({ name: text(item?.name, 200), affiliation: text(item?.affiliation, 300) });
-	const people = (list) => (Array.isArray(list) ? list.map(person).filter((item) => item.name) : []);
+	const person = (item) => ({
+		name: text(item?.name, 200),
+		affiliation: text(item?.affiliation, 300)
+	});
+	const people = (list) =>
+		Array.isArray(list) ? list.map(person).filter((item) => item.name) : [];
 	const links = (list) =>
 		Array.isArray(list)
 			? list
 					.map((item) => ({ label: text(item?.label, 300), url: webUrl(item?.url) }))
 					.filter((item) => item.label || item.url)
 			: [];
-	const year = (value) => (Number.isInteger(value) && value >= 1990 && value <= 2100 ? value : null);
+	const year = (value) =>
+		Number.isInteger(value) && value >= 1990 && value <= 2100 ? value : null;
 	const research = (Array.isArray(value.research) ? value.research : [])
 		.filter(
 			(item) =>
@@ -78,7 +83,9 @@ function validate(value) {
 			title: text(item.title, 500),
 			summary: text(item.summary, 4000),
 			// Older extranet versions sent one lead and co-leads.
-			leads: Array.isArray(item.leads) ? people(item.leads) : people([item.lead, ...(Array.isArray(item.coLeads) ? item.coLeads : [])]),
+			leads: Array.isArray(item.leads)
+				? people(item.leads)
+				: people([item.lead, ...(Array.isArray(item.coLeads) ? item.coLeads : [])]),
 			collaborators: people(item.collaborators),
 			links: links(item.links),
 			publications: links(item.publications),

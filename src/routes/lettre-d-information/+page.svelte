@@ -15,13 +15,13 @@
 	let email = $state(untrack(() => form?.values?.email || ''));
 
 	let formState: FormState = $state(
-		untrack(() => (form?.success ? 'success' : form?.code ? 'error' : 'idle')),
+		untrack(() => (form?.success ? 'success' : form?.code ? 'error' : 'idle'))
 	);
 	let errors = $state<Record<string, string>>(
-		untrack(() => (form as { errors?: Record<string, string> } | null)?.errors || {}),
+		untrack(() => (form as { errors?: Record<string, string> } | null)?.errors || {})
 	);
 	let errorMessage = $state(
-		untrack(() => (form?.code === 'duplicate' ? m.email_already_registered() : '')),
+		untrack(() => (form?.code === 'duplicate' ? m.email_already_registered() : ''))
 	);
 
 	/**
@@ -68,7 +68,7 @@
 		errorMessage = '';
 		return async ({
 			result,
-			update,
+			update
 		}: {
 			result: any;
 			update: (options: { reset: boolean }) => Promise<void>;
@@ -99,15 +99,10 @@
 
 <div class="newsletter-shell">
 	<div class="newsletter-card">
-
 		{#if formState === 'success'}
 			<div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
 				<div class="flex items-start">
-					<svg
-						class="h-5 w-5 text-green-500 mr-3 mt-0.5"
-						fill="currentColor"
-						viewBox="0 0 20 20"
-					>
+					<svg class="h-5 w-5 text-green-500 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
 						<path
 							fill-rule="evenodd"
 							d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -119,15 +114,18 @@
 			</div>
 		{:else}
 			<form method="POST" use:enhance={beginSubmit} class="space-y-6">
-                <div class="sr-only" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+				<div class="sr-only" aria-hidden="true">
+					<label for="website">Website</label><input
+						id="website"
+						name="website"
+						tabindex="-1"
+						autocomplete="off"
+					/>
+				</div>
 				{#if formState === 'error'}
 					<div class="p-4 bg-red-50 border border-red-200 rounded-lg">
 						<div class="flex items-start">
-							<svg
-								class="h-5 w-5 text-red-500 mr-3 mt-0.5"
-								fill="currentColor"
-								viewBox="0 0 20 20"
-							>
+							<svg class="h-5 w-5 text-red-500 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
 								<path
 									fill-rule="evenodd"
 									d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
@@ -148,8 +146,8 @@
 					<input
 						type="text"
 						id="firstName"
-                        name="firstName"
-                        maxlength="150"
+						name="firstName"
+						maxlength="150"
 						bind:value={firstName}
 						class="form-input"
 						class:border-red-500={errors.firstName}
@@ -170,8 +168,8 @@
 					<input
 						type="text"
 						id="lastName"
-                        name="lastName"
-                        maxlength="150"
+						name="lastName"
+						maxlength="150"
 						bind:value={lastName}
 						class="form-input"
 						class:border-red-500={errors.lastName}
@@ -192,8 +190,8 @@
 					<input
 						type="text"
 						id="institution"
-                        name="institution"
-                        maxlength="300"
+						name="institution"
+						maxlength="300"
 						bind:value={institution}
 						class="form-input"
 						class:border-red-500={errors.institution}
@@ -214,8 +212,8 @@
 					<input
 						type="email"
 						id="email"
-                        name="email"
-                        maxlength="254"
+						name="email"
+						maxlength="254"
 						bind:value={email}
 						class="form-input"
 						class:border-red-500={errors.email}
@@ -229,11 +227,7 @@
 
 				<!-- Submit Button -->
 				<div>
-					<button
-						type="submit"
-						disabled={formState === 'submitting'}
-						class="submit-button"
-					>
+					<button type="submit" disabled={formState === 'submitting'} class="submit-button">
 						{#if formState === 'submitting'}
 							<span class="flex items-center justify-center">
 								<svg
@@ -281,7 +275,6 @@
 		background: white;
 	}
 
-
 	.form-input {
 		width: 100%;
 		padding: 0.75rem 1rem;
@@ -314,4 +307,3 @@
 		opacity: 0.55;
 	}
 </style>
-
