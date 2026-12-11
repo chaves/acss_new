@@ -1,22 +1,6 @@
+// Vendor prefixes only; Vite minifies the CSS with Lightning CSS (build.cssMinify).
 export default {
 	plugins: {
-		autoprefixer: {},
-		...(process.env.NODE_ENV === 'production'
-			? {
-					cssnano: {
-						preset: [
-							'default',
-							{
-								discardComments: {
-									removeAll: true
-								},
-								normalizeWhitespace: true,
-								minifyFontValues: true,
-								minifySelectors: true
-							}
-						]
-					}
-				}
-			: {})
+		autoprefixer: {}
 	}
 };
