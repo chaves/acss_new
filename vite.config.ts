@@ -21,7 +21,7 @@ export default defineConfig({
 			},
 			prerender: {
 				crawl: true,
-				entries: ['*', '/fr/candidate', '/en/candidate'],
+				entries: ['*', '/fr/candidate', '/en/candidate', '/fr/mission', '/en/mission'],
 				// Handle 404s gracefully during prerendering (e.g., deleted team members linked from Strapi content)
 				handleHttpError: ({ status, path, message }) => {
 					const route = path.replace(/^\/(?:fr|en)(?=\/)/, '');

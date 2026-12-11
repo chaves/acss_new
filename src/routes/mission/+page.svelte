@@ -3,13 +3,29 @@
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
+	import StructuredData from '#lib/seo/StructuredData.svelte';
+	import { ORGANIZATION_ID, pageUrl } from '#lib/seo/schema-utils.js';
+	import { institute } from '#lib/data/institute.js';
 </script>
 
 <SEO title="{m.mission()} | Institut ACSS-PSL" description={m.seo_mission_description()} />
 
+<StructuredData
+	data={{
+		'@type': 'AboutPage',
+		name: m.mission(),
+		url: pageUrl('/mission'),
+		inLanguage: getLocale(),
+		about: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Institut ACSS-PSL' }
+	}}
+/>
+
 <Breadcrumb title={m.mission()} title_path={m.mission()} />
 
 <div class="editorial-page">
+	<!-- Who the institute is, stated plainly (shared with llms.txt). -->
+	<p class="institute">{institute[getLocale()]}</p>
+
 	{#if getLocale() == 'fr'}
 		<p>
 			La <span class="site_blue">transformation numérique</span> rend possible la collecte et le
@@ -121,6 +137,12 @@
 </div>
 
 <style>
+	.institute {
+		font-size: 1.125rem;
+		line-height: 1.6;
+		margin-bottom: 1.5rem;
+	}
+
 	.editorial-page > p + p,
 	.editorial-page > ul + p {
 		margin-top: 1.5rem;
