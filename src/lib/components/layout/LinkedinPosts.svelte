@@ -9,17 +9,19 @@
 
 <section class="linkedin-section band" aria-labelledby="linkedin-title">
 	<div class="linkedin-header">
-		<h2 class="linkedin-title" id="linkedin-title">
-			<Icon name="linkedin" class="linkedin-title-icon" />
-			<span>{isEn ? 'On LinkedIn' : 'Sur LinkedIn'}</span>
-		</h2>
+		<!-- Same heading as the Blog section below: serif title, then a thin rule -->
+		<h2 class="linkedin-title" id="linkedin-title">{isEn ? 'On LinkedIn' : 'Sur LinkedIn'}</h2>
+		<span class="linkedin-rule" aria-hidden="true"></span>
 		<a
 			class="linkedin-follow"
 			href="https://www.linkedin.com/company/acss-psl"
 			target="_blank"
 			rel="noopener noreferrer"
 		>
-			{isEn ? 'Follow ACSS-PSL' : 'Suivre ACSS-PSL'}
+			<span class="linkedin-follow-badge">
+				<Icon name="linkedin" class="linkedin-follow-icon" />
+			</span>
+			<span>{isEn ? 'Follow ACSS-PSL' : 'Suivre ACSS-PSL'}</span>
 		</a>
 	</div>
 
@@ -59,43 +61,86 @@
 
 	.linkedin-header {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1.5rem;
-		margin-bottom: 1.25rem;
+		gap: 1rem;
+		margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
 	}
 
 	.linkedin-title {
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
 		margin: 0;
 		color: var(--color-heading, #14244a);
 		font-family: var(--font-heading);
-		font-size: clamp(1.5rem, 2.4vw, 2rem);
+		font-size: clamp(1.875rem, 3vw, 2.5rem);
 		font-weight: 600;
+		line-height: 1.1;
 	}
 
-	.linkedin-title :global(.linkedin-title-icon) {
-		width: 1.5rem;
-		height: 1.5rem;
+	/* A thin rule between the title and the button, as after the Blog title */
+	.linkedin-rule {
+		flex: 1;
+		min-width: 1.5rem;
+		height: 1px;
+		background: rgba(20, 36, 74, 0.16);
 	}
 
 	.linkedin-follow {
 		display: inline-flex;
+		flex: none;
 		align-items: center;
+		gap: 0.625rem;
 		min-height: 2.75rem;
-		color: var(--acss-blue-dark, #1d4796);
+		padding: 0.375rem 1.125rem 0.375rem 0.375rem;
+		border: 1px solid rgba(20, 36, 74, 0.18);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--color-heading, #14244a);
 		font-size: 0.875rem;
 		font-weight: 600;
 		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease,
+			color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.linkedin-follow-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: #0a66c2;
+		color: #fff;
+	}
+
+	.linkedin-follow :global(.linkedin-follow-icon) {
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.linkedin-follow:hover {
-		color: var(--acss-red-dark, #9a3d65);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+		border-color: #0a66c2;
+		background: #f2f7fc;
+		color: #0a66c2;
+		box-shadow: 0 2px 10px rgba(10, 102, 194, 0.12);
+	}
+
+	.linkedin-follow:focus-visible {
+		outline: 2px solid #0a66c2;
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 639px) {
+		.linkedin-header {
+			flex-wrap: wrap;
+			justify-content: space-between;
+		}
+
+		.linkedin-rule {
+			display: none;
+		}
 	}
 
 	.linkedin-list {
