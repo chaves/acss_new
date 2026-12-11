@@ -114,6 +114,16 @@
 		</svg>
 		<span>{lang === 'en' ? 'Newsletter' : 'Lettre d’information'}</span>
 	</a>
+	<a
+		href="https://www.linkedin.com/company/acss-psl"
+		class="utility-link"
+		target="_blank"
+		rel="noopener noreferrer"
+		onclick={closeMobileMenu}
+	>
+		<Icon name="linkedin" class="utility-icon" />
+		<span>LinkedIn</span>
+	</a>
 	<a href={EXTRANET_URL} class="utility-link" onclick={closeMobileMenu}>
 		<svg
 			class="utility-icon"
@@ -686,7 +696,8 @@
 		border-radius: 0.125rem;
 	}
 
-	.utility-icon {
+	.utility-icon,
+	.utility-link :global(.utility-icon) {
 		width: 1rem;
 		height: 1rem;
 		flex-shrink: 0;
