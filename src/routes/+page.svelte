@@ -344,6 +344,11 @@
 	</div>
 </div>
 
+<!-- Latest posts of the ACSS LinkedIn page, read at build time through the extranet -->
+{#if data.linkedin.length > 0}
+	<LinkedinPosts posts={data.linkedin} />
+{/if}
+
 <!-- Seminars Section - Full Width (hidden if no upcoming seminars) -->
 {#if data.seminars.length > 0}
 	<div class="seminars-wrapper">
@@ -361,11 +366,6 @@
 			</div>
 		</div>
 	</div>
-{/if}
-
-<!-- Latest ACSS posts on LinkedIn, listed in src/lib/data/linkedin-posts.json -->
-{#if data.linkedin.length > 0}
-	<LinkedinPosts posts={data.linkedin} />
 {/if}
 
 <style>

@@ -11,7 +11,7 @@
 	<div class="linkedin-header">
 		<h2 class="linkedin-title" id="linkedin-title">
 			<LinkedinSolid class="linkedin-title-icon" aria-hidden="true" />
-			<span>{isEn ? 'On LinkedIn' : 'Sur LinkedIn'}</span>
+			<span>{isEn ? 'A growing community' : 'Une communauté qui grandit'}</span>
 		</h2>
 		<a
 			class="linkedin-follow"

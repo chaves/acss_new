@@ -11,7 +11,6 @@ export const load = (async ({ setHeaders }) => {
 		'cache-control': 'public, max-age=0, must-revalidate'
 	});
 
-	// Outside the try block: an invalid entry in linkedin-posts.json must stop the build.
 	const linkedin = linkedinPosts(3);
 
 	try {
