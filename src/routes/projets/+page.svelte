@@ -82,17 +82,13 @@
 					<span>{project.leads.length > 1 ? copy.leadsLabel : copy.leadLabel}</span>
 					{project.leads.map(named).join(' · ')}
 				</p>{/if}
+			{#if project.collaborators.length}<p class="lead-line">
+					<span>{copy.collaboratorsLabel}</span>
+					{project.collaborators.map(named).join(' · ')}
+				</p>{/if}
 			{#each paragraphs(project.summary) as paragraph, i (i)}<p class="summary">
 					{paragraph}
 				</p>{/each}
-			{#if project.collaborators.length}
-				<dl class="people">
-					<div>
-						<dt>{copy.collaboratorsLabel}</dt>
-						<dd>{project.collaborators.map(named).join(' · ')}</dd>
-					</div>
-				</dl>
-			{/if}
 			{#if project.publications.length || project.links.length}
 				<div class="refs">
 					{#each [{ label: copy.publicationsLabel, items: project.publications }, { label: copy.linksLabel, items: project.links }] as group (group.label)}
@@ -239,7 +235,6 @@
 		line-height: 1.6;
 	}
 	.lead-line span,
-	.people dt,
 	.refs-title {
 		font-weight: 600;
 		color: var(--color-heading);
@@ -247,18 +242,6 @@
 	.summary {
 		font-size: 0.93rem;
 		line-height: 1.75;
-	}
-	.people {
-		display: grid;
-		gap: 0.45rem;
-		margin: 0.2rem 0 0;
-		padding-top: 0.7rem;
-		border-top: 1px solid #e3e9f2;
-		font-size: 0.85rem;
-		line-height: 1.6;
-	}
-	.people dd {
-		margin: 0;
 	}
 	.refs {
 		display: grid;
