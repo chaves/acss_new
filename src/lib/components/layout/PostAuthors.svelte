@@ -9,13 +9,11 @@
 {#if authors?.length}
 	{m.by()}
 	{#each authors as author, index}
-		<span class="mr-3">
+		<span class="author">
 			{#if author.type === 'acss_engineer'}
-				<a class="font-normal" href={localizeUrl(`/equipe/${author.Slug}`)}
-					>{author.FirstName} {author.LastName}</a
-				>
+				<a href={localizeUrl(`/equipe/${author.Slug}`)}>{author.FirstName} {author.LastName}</a>
 			{:else if author.homepage}
-				<a class="font-normal" href={author.homepage} target="_blank" rel="noopener"
+				<a href={author.homepage} target="_blank" rel="noopener"
 					>{author.FirstName} {author.LastName}</a
 				>
 			{:else}
@@ -27,3 +25,13 @@
 		</span>
 	{/each}
 {/if}
+
+<style>
+	.author {
+		margin-right: 0.75rem;
+	}
+
+	.author a {
+		font-weight: 400;
+	}
+</style>

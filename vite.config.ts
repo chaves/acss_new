@@ -69,7 +69,7 @@ export default defineConfig({
 			},
 			// Suppress sourcemap warnings from third-party libraries
 			onwarn(warning, warn) {
-				// Ignore sourcemap warnings from node_modules (flowbite-svelte, etc.)
+				// Ignore sourcemap warnings from node_modules
 				if (warning.code === 'SOURCEMAP_ERROR' && warning.message.includes('node_modules')) {
 					return;
 				}

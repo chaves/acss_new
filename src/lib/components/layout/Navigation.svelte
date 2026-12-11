@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDownOutline, CloseOutline, BarsOutline } from 'flowbite-svelte-icons';
+	import Icon from '#lib/components/Icon.svelte';
 	import { page } from '$app/state';
 	import { locales } from '#lib/paraglide/runtime.js';
 	import * as m from '#lib/paraglide/messages.js';
@@ -176,7 +176,7 @@
 						<li class="nav-item dropdown-wrapper">
 							<button class="nav-link dropdown-trigger" type="button" aria-haspopup="true">
 								{item.title}
-								<ChevronDownOutline class="chevron" />
+								<Icon name="chevron-down" class="chevron" />
 							</button>
 							<div class="dropdown-menu">
 								{#each item.children as child}
@@ -188,7 +188,7 @@
 												class:active={isActive(child.path)}
 											>
 												{child.title}
-												<ChevronDownOutline class="nested-chevron" />
+												<Icon name="chevron-down" class="nested-chevron" />
 											</a>
 											<div class="nested-dropdown-menu">
 												{#each child.children as nestedChild}
@@ -238,7 +238,7 @@
 			aria-expanded={mobileMenuOpen}
 			aria-controls="mobile-navigation"
 		>
-			<BarsOutline class="h-7 w-7" />
+			<Icon name="bars" class="menu-icon" />
 		</button>
 	</nav>
 </header>
@@ -274,7 +274,7 @@
 				onclick={closeMobileMenu}
 				aria-label={lang === 'en' ? 'Close menu' : 'Fermer le menu'}
 			>
-				<CloseOutline class="h-7 w-7" />
+				<Icon name="close" class="menu-icon" />
 			</button>
 		</div>
 
@@ -290,7 +290,8 @@
 								type="button"
 							>
 								{item.title}
-								<ChevronDownOutline
+								<Icon
+									name="chevron-down"
 									class={openDropdown === item.title ? 'mobile-chevron open' : 'mobile-chevron'}
 								/>
 							</button>
@@ -305,7 +306,8 @@
 													type="button"
 												>
 													{child.title}
-													<ChevronDownOutline
+													<Icon
+														name="chevron-down"
 														class={openNestedDropdown === child.title
 															? 'mobile-nested-chevron open'
 															: 'mobile-nested-chevron'}
@@ -371,6 +373,11 @@
 {/if}
 
 <style>
+	:global(.menu-icon) {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
 	/* ==================== Header ==================== */
 	.header {
 		position: sticky;

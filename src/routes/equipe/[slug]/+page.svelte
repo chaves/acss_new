@@ -61,13 +61,13 @@
 	link_text={m.team()}
 />
 
-<div class="flex flex-wrap text-sm">
+<div class="member">
 	{#if typeof membre === 'undefined'}
 		<h1>Cette page n'existe pas.</h1>
 	{:else}
-		<div class="order-0 md:order-0 mb-12 w-full px-3 pr-12 md:w-1/3">
+		<div class="member-photo">
 			<img
-				class="w-80 rounded-lg object-cover shadow-md"
+				class="portrait"
 				src="/images/photos_equipe/{membre.ImageFileName}"
 				alt="{membre.FirstName} {membre.LastName}"
 				width="320"
@@ -76,11 +76,43 @@
 				decoding="async"
 			/>
 		</div>
-		<div class="equipe-bio order-0 md:order-0 mb-12 w-full px-3 pr-12 md:w-2/3">
+		<div class="equipe-bio member-bio">
 			{@html biographyHtml}
 		</div>
 	{/if}
 </div>
 
 <style>
+	.member {
+		display: flex;
+		flex-wrap: wrap;
+		font-size: 0.875rem;
+	}
+
+	.member-photo,
+	.member-bio {
+		width: 100%;
+		margin-bottom: 3rem;
+		padding-left: 0.75rem;
+		padding-right: 3rem;
+	}
+
+	.portrait {
+		width: 20rem;
+		border-radius: 0.5rem;
+		object-fit: cover;
+		box-shadow:
+			0 4px 6px -1px rgba(0, 0, 0, 0.1),
+			0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	}
+
+	@media (min-width: 768px) {
+		.member-photo {
+			width: 33.333333%;
+		}
+
+		.member-bio {
+			width: 66.666667%;
+		}
+	}
 </style>

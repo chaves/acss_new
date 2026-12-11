@@ -2,7 +2,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import { localizeUrl } from '#lib/utils.js';
 	import { EXTRANET_URL } from '#lib/constants.js';
-	import { LinkedinSolid } from 'flowbite-svelte-icons';
+	import Icon from '#lib/components/Icon.svelte';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 
 	// Région Île-de-France visibility (charte de visibilité des bénéficiaires): logo on white,
@@ -210,7 +210,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<LinkedinSolid class="footer-social-icon" aria-hidden="true" />
+						<Icon name="linkedin" class="footer-social-icon" />
 						<span>{columns.follow}</span>
 					</a>
 				</div>

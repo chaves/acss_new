@@ -1,4 +1,61 @@
-/* Shared components: cards, buttons, menus. */
+/* Page frame and shared components: cards, buttons, menus. */
+body {
+	background-color: #fff;
+	font-family: var(--font-body);
+	color: var(--color-body);
+}
+
+/* Centred page width, by breakpoint */
+.container {
+	width: 100%;
+	margin-right: auto;
+	margin-left: auto;
+	padding-right: 1rem;
+	padding-left: 1rem;
+}
+@media (min-width: 640px) {
+	.container {
+		max-width: 640px;
+	}
+}
+@media (min-width: 768px) {
+	.container {
+		max-width: 768px;
+		padding-right: 1.5rem;
+		padding-left: 1.5rem;
+	}
+}
+@media (min-width: 1024px) {
+	.container {
+		max-width: 1024px;
+	}
+}
+@media (min-width: 1200px) {
+	.container {
+		max-width: 1200px;
+		padding-right: 2rem;
+		padding-left: 2rem;
+	}
+}
+@media (min-width: 1400px) {
+	.container {
+		max-width: 1400px;
+	}
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
 .drop-down-menu {
 	visibility: hidden;
 	position: absolute;

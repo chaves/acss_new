@@ -73,9 +73,7 @@
 <!-- Main Content Area -->
 <main id="main-content" class="main-content">
 	<div class="container main">
-		<div class="mx-auto">
-			{@render children()}
-		</div>
+		{@render children()}
 	</div>
 </main>
 

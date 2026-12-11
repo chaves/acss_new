@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LinkedinSolid } from 'flowbite-svelte-icons';
+	import Icon from '#lib/components/Icon.svelte';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
 	import type { LinkedinPost } from '#lib/server/linkedin.js';
 
@@ -10,7 +10,7 @@
 <section class="linkedin-section band" aria-labelledby="linkedin-title">
 	<div class="linkedin-header">
 		<h2 class="linkedin-title" id="linkedin-title">
-			<LinkedinSolid class="linkedin-title-icon" aria-hidden="true" />
+			<Icon name="linkedin" class="linkedin-title-icon" />
 			<span>{isEn ? 'A growing community' : 'Une communauté qui grandit'}</span>
 		</h2>
 		<a

@@ -29,7 +29,7 @@
 		{@const slug = membre.Slug ?? (membre as { slug?: string }).slug}
 		<div>
 			{#if slug}
-				<Link href="/equipe/{slug}" class="block no-underline text-inherit cursor-pointer">
+				<Link href="/equipe/{slug}" class="person-link">
 					<div class="person-card">
 						<div class="person-layout">
 							<img
@@ -82,6 +82,12 @@
 </div>
 
 <style lang="postcss">
+	.people-grid :global(.person-link) {
+		display: block;
+		text-decoration-line: none;
+		cursor: pointer;
+	}
+
 	.people-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));

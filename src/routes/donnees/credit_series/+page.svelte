@@ -13,7 +13,6 @@
 		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.csv"
 			><img
 				src="/images/icons/format-de-fichier-csv.png"
-				class="h-8 my-2 inline"
 				alt="CSV file format icon"
 				loading="lazy"
 				decoding="async"
@@ -24,7 +23,6 @@
 			><img
 				src="/images/icons/file_type_stata_icon_130148.svg"
 				alt="Stata file format icon"
-				class="h-8 my-2 inline"
 				loading="lazy"
 				decoding="async"
 			/>
@@ -94,7 +92,7 @@
 		database; credit series <strong>IFS_22d_770_gap_SSAts</strong> correspond to the credit gap assessed
 		by two-sided basic SSA for adjusted credit-to-GDP ratio computed from the IFS database.
 	</p>
-	<p class="mt-6 text-lg"><strong>References:</strong></p>
+	<p class="references"><strong>References:</strong></p>
 	<ul>
 		<li>
 			<a href="https://cepr.org/active/publications/discussion_papers/dp.php?dpno=16519">
@@ -133,7 +131,13 @@
 	.download-links img {
 		width: 1.5rem;
 		height: 1.5rem;
+		margin-block: 0.5rem;
 		object-fit: contain;
+	}
+
+	.references {
+		margin-top: 1.5rem;
+		font-size: 1.125rem;
 	}
 
 	ol {

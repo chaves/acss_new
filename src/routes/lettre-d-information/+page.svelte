@@ -100,20 +100,20 @@
 <div class="newsletter-shell">
 	<div class="newsletter-card">
 		{#if formState === 'success'}
-			<div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-				<div class="flex items-start">
-					<svg class="h-5 w-5 text-green-500 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+			<div class="notice success">
+				<div class="notice-row">
+					<svg class="notice-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
 						<path
 							fill-rule="evenodd"
 							d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
 							clip-rule="evenodd"
 						/>
 					</svg>
-					<p class="text-green-800 font-medium">{m.subscription_success()}</p>
+					<p class="notice-text">{m.subscription_success()}</p>
 				</div>
 			</div>
 		{:else}
-			<form method="POST" use:enhance={beginSubmit} class="space-y-6">
+			<form method="POST" use:enhance={beginSubmit} class="newsletter-form">
 				<div class="sr-only" aria-hidden="true">
 					<label for="website">Website</label><input
 						id="website"
@@ -123,25 +123,25 @@
 					/>
 				</div>
 				{#if formState === 'error'}
-					<div class="p-4 bg-red-50 border border-red-200 rounded-lg">
-						<div class="flex items-start">
-							<svg class="h-5 w-5 text-red-500 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+					<div class="notice error">
+						<div class="notice-row">
+							<svg class="notice-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
 								<path
 									fill-rule="evenodd"
 									d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
 									clip-rule="evenodd"
 								/>
 							</svg>
-							<p class="text-red-800">{errorMessage || m.subscription_error()}</p>
+							<p class="notice-text">{errorMessage || m.subscription_error()}</p>
 						</div>
 					</div>
 				{/if}
 
 				<!-- First Name -->
 				<div>
-					<label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+					<label for="firstName" class="field-label">
 						{m.first_name()}
-						<span class="text-red-500">*</span>
+						<span class="required">*</span>
 					</label>
 					<input
 						type="text"
@@ -150,20 +150,20 @@
 						maxlength="150"
 						bind:value={firstName}
 						class="form-input"
-						class:border-red-500={errors.firstName}
+						class:invalid={errors.firstName}
 						disabled={formState === 'submitting'}
 						required
 					/>
 					{#if errors.firstName}
-						<p class="mt-1 text-sm text-red-600">{errors.firstName}</p>
+						<p class="field-error">{errors.firstName}</p>
 					{/if}
 				</div>
 
 				<!-- Last Name -->
 				<div>
-					<label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+					<label for="lastName" class="field-label">
 						{m.last_name()}
-						<span class="text-red-500">*</span>
+						<span class="required">*</span>
 					</label>
 					<input
 						type="text"
@@ -172,20 +172,20 @@
 						maxlength="150"
 						bind:value={lastName}
 						class="form-input"
-						class:border-red-500={errors.lastName}
+						class:invalid={errors.lastName}
 						disabled={formState === 'submitting'}
 						required
 					/>
 					{#if errors.lastName}
-						<p class="mt-1 text-sm text-red-600">{errors.lastName}</p>
+						<p class="field-error">{errors.lastName}</p>
 					{/if}
 				</div>
 
 				<!-- Institution -->
 				<div>
-					<label for="institution" class="block text-sm font-medium text-gray-700 mb-2">
+					<label for="institution" class="field-label">
 						{m.institution()}
-						<span class="text-red-500">*</span>
+						<span class="required">*</span>
 					</label>
 					<input
 						type="text"
@@ -194,20 +194,20 @@
 						maxlength="300"
 						bind:value={institution}
 						class="form-input"
-						class:border-red-500={errors.institution}
+						class:invalid={errors.institution}
 						disabled={formState === 'submitting'}
 						required
 					/>
 					{#if errors.institution}
-						<p class="mt-1 text-sm text-red-600">{errors.institution}</p>
+						<p class="field-error">{errors.institution}</p>
 					{/if}
 				</div>
 
 				<!-- Email -->
 				<div>
-					<label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+					<label for="email" class="field-label">
 						{m.email()}
-						<span class="text-red-500">*</span>
+						<span class="required">*</span>
 					</label>
 					<input
 						type="email"
@@ -216,12 +216,12 @@
 						maxlength="254"
 						bind:value={email}
 						class="form-input"
-						class:border-red-500={errors.email}
+						class:invalid={errors.email}
 						disabled={formState === 'submitting'}
 						required
 					/>
 					{#if errors.email}
-						<p class="mt-1 text-sm text-red-600">{errors.email}</p>
+						<p class="field-error">{errors.email}</p>
 					{/if}
 				</div>
 
@@ -229,15 +229,15 @@
 				<div>
 					<button type="submit" disabled={formState === 'submitting'} class="submit-button">
 						{#if formState === 'submitting'}
-							<span class="flex items-center justify-center">
+							<span class="submitting">
 								<svg
-									class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+									class="spinner"
 									xmlns="http://www.w3.org/2000/svg"
 									fill="none"
 									viewBox="0 0 24 24"
 								>
 									<circle
-										class="opacity-25"
+										opacity="0.25"
 										cx="12"
 										cy="12"
 										r="10"
@@ -245,7 +245,7 @@
 										stroke-width="4"
 									></circle>
 									<path
-										class="opacity-75"
+										opacity="0.75"
 										fill="currentColor"
 										d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
 									></path>
@@ -276,7 +276,10 @@
 	}
 
 	.form-input {
+		appearance: none;
 		width: 100%;
+		font-size: 1rem;
+		line-height: 1.5rem;
 		padding: 0.75rem 1rem;
 		border: 1px solid rgba(71, 85, 105, 0.3);
 		border-radius: var(--radius-sm);
@@ -285,7 +288,98 @@
 	}
 
 	.form-input:focus {
+		outline: 2px solid transparent;
+		outline-offset: 2px;
+		box-shadow: 0 0 0 1px #1d4796;
 		border-color: var(--acss-blue);
+	}
+
+	.form-input.invalid {
+		border-color: rgb(239 68 68);
+	}
+
+	.newsletter-form > :not([hidden]) ~ :not([hidden]) {
+		margin-top: 1.5rem;
+	}
+
+	.notice {
+		padding: 1rem;
+		border: 1px solid;
+		border-radius: 0.5rem;
+	}
+
+	.notice.success {
+		margin-bottom: 1.5rem;
+		border-color: rgb(187 247 208);
+		background-color: rgb(240 253 244);
+		color: rgb(34 197 94);
+	}
+
+	.notice.error {
+		border-color: rgb(254 202 202);
+		background-color: rgb(254 242 242);
+		color: rgb(239 68 68);
+	}
+
+	.notice-row {
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.notice-icon {
+		flex-shrink: 0;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.125rem;
+		margin-right: 0.75rem;
+	}
+
+	.success .notice-text {
+		color: rgb(22 101 52);
+		font-weight: 500;
+	}
+
+	.error .notice-text {
+		color: rgb(153 27 27);
+	}
+
+	.field-label {
+		display: block;
+		margin-bottom: 0.5rem;
+		color: rgb(55 65 81);
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.required {
+		color: rgb(239 68 68);
+	}
+
+	.field-error {
+		margin-top: 0.25rem;
+		color: rgb(220 38 38);
+		font-size: 0.875rem;
+	}
+
+	.submitting {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.spinner {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-left: -0.25rem;
+		margin-right: 0.75rem;
+		color: white;
+		animation: spin 1s linear infinite;
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
 	}
 
 	.submit-button {

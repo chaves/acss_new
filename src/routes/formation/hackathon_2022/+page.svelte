@@ -3,7 +3,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 	import SideTwo from '#lib/components/layout/SideTwo.svelte';
-	import { Carousel } from 'flowbite-svelte';
+	import Carousel from '#lib/components/Carousel.svelte';
 	import images_personnes from '#lib/data/images_hackathon_2022_personnes.json';
 	import images_presentations from '#lib/data/images_hackathon_2022_presentations.json';
 </script>
@@ -46,21 +46,13 @@
 	</svelte:fragment>
 
 	<svelte:fragment slot="side2">
-		<Carousel
-			images={images_personnes}
-			duration={3000}
-			imgClass="object-contain h-full w-fit rounded-sm"
-		/>
+		<Carousel images={images_personnes} label="Photos des participants" />
 	</svelte:fragment>
 </SideTwo>
 
 <SideTwo>
 	<svelte:fragment slot="side1">
-		<Carousel
-			images={images_presentations}
-			duration={3000}
-			imgClass="object-contain h-full w-fit rounded-sm"
-		/>
+		<Carousel images={images_presentations} label="Photos des présentations" />
 	</svelte:fragment>
 	<svelte:fragment slot="side2">
 		<p>

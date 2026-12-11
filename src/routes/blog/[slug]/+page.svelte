@@ -85,7 +85,7 @@
 		</div>
 	{/if}
 	<div class="blogPost article-content">
-		<div class="prose max-w-none">{@html contentHtml}</div>
+		<div class="prose">{@html contentHtml}</div>
 		<p class="article-meta">
 			{m.published_at()}
 			{localizedPublishedAt}
@@ -124,6 +124,7 @@
 	}
 
 	.article-content :global(.prose) {
+		max-width: none;
 		font-size: 1rem;
 		line-height: 1.8;
 		color: var(--color-body, #475569);

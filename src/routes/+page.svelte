@@ -8,7 +8,7 @@
 	import { generateOrganizationSchema, generateWebSiteSchema } from '#lib/seo/schema-utils.js';
 	import { formatDate, getOGLocale, isEnglish } from '#lib/helpers/locale.js';
 	import { formatTime } from '#lib/utils.js';
-	import { LinkedinSolid } from 'flowbite-svelte-icons';
+	import Icon from '#lib/components/Icon.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -293,7 +293,7 @@
 				rel="noopener noreferrer"
 				aria-label="LinkedIn ACSS-PSL"
 			>
-				<LinkedinSolid class="linkedin-icon" />
+				<Icon name="linkedin" class="linkedin-icon" />
 				<span>
 					<strong>LinkedIn</strong>
 					<small>ACSS-PSL</small>

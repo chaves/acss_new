@@ -4,10 +4,9 @@
 @import '@fontsource/source-serif-4/600.css';
 @import '@fontsource/source-serif-4/700.css';
 @import '@fontsource/source-serif-4/400-italic.css';
-@import './lib/styles/legacy/tailwind-base.css';
-@import './lib/styles/legacy/tailwind-components.css';
+@import './lib/styles/reset.css';
 @import './lib/styles/components.css';
-@import './lib/styles/legacy/tailwind-utilities.css';
+@import './lib/styles/prose.css';
 
 /* ============================================
    DESIGN SYSTEM - ACSS-PSL Institute

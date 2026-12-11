@@ -1,4 +1,4 @@
-// Development only: guards a CSS refactor (the removal of Tailwind) against visual changes.
+// Development only: guards a CSS refactor against visual changes.
 //   node scripts/visual-diff.mjs baseline   → records the computed styles of every French page of the last build
 //   node scripts/visual-diff.mjs compare    → reports every element whose box or style changed since the baseline
 // Run `vite build` first. Pages are served from .svelte-kit/output; results go to .generated/visual/.

@@ -14,19 +14,19 @@
 
 <div class="editorial-page job-offer">
 	{#if getLocale() == 'fr'}
-		<p class="mt-0">
+		<p>
 			<strong
 				>L’Université PSL recrute 1 ingénieur(e) de recherche en science des données pour les
 				sciences sociales</strong
 			>
 		</p>
 
-		<p class="mt-4">
+		<p class="spaced-sm">
 			<a href="/files/Ingenieur_IR_ACCS_2024_2_fr.pdf">Version imprimable (pdf)</a> ·
 			<a href="/en/candidate">English version</a>
 		</p>
 
-		<p class="mt-6">
+		<p class="spaced">
 			Dans le cadre du développement de l’Institut ACSS, l’Université PSL recrute une/un
 			ingénieur(e) de recherche (IR) en science des données. Elle/il sera chargé(e) de mettre en
 			œuvre des méthodes et outils de collecte et traitement de données issues de sources variées
@@ -36,14 +36,14 @@
 			statistiques ou d’apprentissage automatique (notamment dans le domaine du traitement
 			automatisé de la langue naturelle).
 		</p>
-		<p class="mt-6">
+		<p class="spaced">
 			Créé au sein de l’Université Paris Sciences et Lettres (PSL) et hébergé à Paris Dauphine,
 			l’Institut « Applied Computational Social Sciences » a pour vocation de renforcer la recherche
 			sur les grandes problématiques sociétales (cohésion politique et sociale, transition
 			écologique, transformation numérique, efficacité et compétitivité économique) en articulant
 			sciences des données et sciences sociales.
 		</p>
-		<p class="mt-6">
+		<p class="spaced">
 			L’Institut collecte et traite à large échelle des données hétérogènes tant pour permettre des
 			avancées scientifiques que pour contribuer à éclairer le débat public et la décision. Il
 			réunit une équipe pluridisciplinaire de chercheurs et s’appuie sur une équipe d’ingénieurs qui
@@ -54,12 +54,12 @@
 		</p>
 
 		<h2>Procédure de candidature</h2>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			La candidature devra inclure un CV, une lettre de motivation et le relevé des derniers
 			diplômes. L’examen des candidatures commencera le 2 novembre 2024 et se poursuivra jusqu’à ce
 			que les postes soient pourvus. Prise de fonctions le 1er janvier (ou février) 2025.
 		</p>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			Contact : Bruno Chaves Ferreira
 			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidature"
 				>bruno.chavesferreira@dauphine.psl.eu</a
@@ -68,7 +68,7 @@
 
 		<h2>Formation et compétences requises</h2>
 		<h3>Compétences nécessaires</h3>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>
 				Expérience dans le développement de réseaux de neurones profonds et autres modèles
 				statistiques avancés appliqués au traitement automatisé du langage sur de larges corpus.
@@ -87,7 +87,7 @@
 		</ul>
 
 		<h3>Compétences additionnelles souhaitées</h3>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>
 				Expérience dans le réglage des hyperparamètres pour les grands modèles de langage (LLM) afin
 				d’améliorer les performances et l’efficacité.
@@ -108,30 +108,30 @@
 		</ul>
 
 		<h2>Formation</h2>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			Titulaire d’un master informatique, maths-info ou d’un diplôme d’école d’ingénieur.
 		</p>
 
 		<h2>Divers</h2>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>Peut convenir à un premier poste.</li>
 			<li>Il s’agit d’une création de poste sur CDD pour une durée de 1 an renouvelable.</li>
 			<li>Rémunération suivant profil et expérience en fonction des grilles CNRS.</li>
 			<li>Le poste est basé à l’université Paris Dauphine.</li>
 		</ul>
 	{:else}
-		<p class="mt-0">
+		<p>
 			<strong
 				>PSL University is hiring 1 senior data scientist (research engineer) for social sciences</strong
 			>
 		</p>
 
-		<p class="mt-4">
+		<p class="spaced-sm">
 			<a href="/files/Ingenieur_IR_ACCS_2024_2_en.pdf">Printer friendly version (pdf)</a> ·
 			<a href="/fr/candidate">Version française</a>
 		</p>
 
-		<p class="mt-6">
+		<p class="spaced">
 			In the context of the development of the ACSS institute, PSL University is hiring one senior
 			data scientist. She/he will be responsible for implementing strategies, tools and methods for
 			producing and analyzing data from various sources (Web, institutional databases, archives,
@@ -140,17 +140,17 @@
 			analysis or machine learning algorithms (particularly in the field of natural language
 			processing).
 		</p>
-		<p class="mt-6">
+		<p class="spaced">
 			Created by the University Paris Sciences and Letters (PSL) and hosted by Paris-Dauphine, the
 			«Applied Computational Social Sciences» Institute aims to strengthen research on major
 			societal issues (political and social cohesion, ecological transition, digital transformation,
 			economic efficiency and competitiveness) by linking data sciences and social sciences.
 		</p>
-		<p class="mt-6">
+		<p class="spaced">
 			The Institute collects and processes heterogeneous data on a large scale both to enable
 			scientific advances and to help inform public dialog and decision-making.
 		</p>
-		<p class="mt-6">
+		<p class="spaced">
 			It brings together a multidisciplinary team of researchers and relies on a team of engineers
 			in data science who bring their expertise to build original databases and perform
 			sophisticated analysis. These projects are initiated and supported by research units
@@ -160,12 +160,12 @@
 		</p>
 
 		<h2>Application</h2>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			Applications should include a CV, a cover letter, and a transcript of concluded university
 			degrees. Review of applications will begin November 2nd, 2024 and continue until the positions
 			are closed. Starting date: January (or February) 1st, 2025.
 		</p>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			Contact: Bruno Chaves Ferreira
 			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidate"
 				>bruno.chavesferreira@dauphine.psl.eu</a
@@ -174,7 +174,7 @@
 
 		<h2>Required Training and Skills</h2>
 		<h3>Requested Skills</h3>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>
 				Hands-on experience in developing deep neural networks and other advanced statistical models
 				applied to automated language processing on large corpora.
@@ -190,7 +190,7 @@
 		</ul>
 
 		<h3>Additional Skills</h3>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>
 				Experienced in tuning hyperparameters for large language models (LLMs) to improve
 				performance and efficiency.
@@ -206,12 +206,12 @@
 		</ul>
 
 		<h2>Education</h2>
-		<p class="mt-4">
+		<p class="spaced-sm">
 			Master’s degree in computer science, math-data science, or an engineering school degree.
 		</p>
 
 		<h2>Miscellaneous</h2>
-		<ul class="ml-6 list-disc">
+		<ul>
 			<li>May be suitable for a first position.</li>
 			<li>This is a new position on a fixed-term contract for a period of 1 year, renewable.</li>
 			<li>
@@ -238,6 +238,19 @@
 
 	.job-offer li {
 		margin-top: 0.5rem;
+	}
+
+	.spaced-sm {
+		margin-top: 1rem;
+	}
+
+	.spaced {
+		margin-top: 1.5rem;
+	}
+
+	ul {
+		margin-left: 1.5rem;
+		list-style-type: disc;
 	}
 
 	.job-offer a {
