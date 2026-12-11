@@ -1,4 +1,5 @@
 import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { building } from '$app/env';
 import { baseLocale, isLocale, setLocale } from '#lib/paraglide/runtime.js';
 
 const handleParaglide: Handle = async ({ event, resolve }) => {
@@ -29,13 +30,20 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 		});
 	}
 
-	// Redirect root path to default language
-	if (pathname === '/') {
+	// Pages live under a language prefix. The root and unprefixed page addresses (older links, typed
+	// URLs) move permanently, in one hop, to the default language: during prerendering these become
+	// Vercel redirects, so no unprefixed copy of a page is served. Files (an extension) and build
+	// assets are left alone; only reads are redirected.
+	const [, first] = pathname.split('/');
+	const isPage =
+		!isLocale(first) &&
+		!/\.[a-z0-9]+$/i.test(pathname) &&
+		!/^\/(?:_app|images|files|data|css)(?:\/|$)/.test(pathname);
+	if (isPage && (event.request.method === 'GET' || event.request.method === 'HEAD')) {
+		const target = pathname === '/' ? '' : pathname.replace(/\/$/, '');
 		return new Response(null, {
-			status: 302,
-			headers: {
-				location: `/${baseLocale}/`
-			}
+			status: 308,
+			headers: { location: `/${baseLocale}${target}${building ? '' : event.url.search}` }
 		});
 	}
 
@@ -54,7 +62,8 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 	});
 };
 
-// Security and SEO headers
+// Security and cache headers of the responses rendered by the function (the newsletter page). Prerendered
+// pages and static files are served by Vercel without running this hook: theirs are set in vercel.json.
 const handleHeaders: Handle = async ({ event, resolve }) => {
 	const response = await resolve(event);
 

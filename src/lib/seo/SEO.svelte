@@ -69,7 +69,7 @@
 		<meta name="keywords" content={keywords} />
 	{/if}
 	{#if noindex}
-		<meta name="robots" content="noindex,nofollow" />
+		<meta name="robots" content="noindex,follow" />
 	{:else}
 		<meta
 			name="robots"

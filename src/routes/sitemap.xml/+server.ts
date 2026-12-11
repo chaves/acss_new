@@ -4,6 +4,7 @@ import { practices, PRACTICES_PATH } from '#lib/server/practices.js';
 import { allAcssSessions } from '#lib/server/acss-sessions.js';
 import { BASE_URL } from '#lib/constants.js';
 import { detectLang, type ContentLang } from '#lib/seo/content-lang.js';
+import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
 
 /** lang: untranslated CMS content, listed once under its own language (its canonical URL), without alternates. */
 type SitemapPage = {
@@ -98,7 +99,10 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 		fetchAll((page) => seminars.getAll({ sort: 'date:desc', ...pagination(page) }))
 			.then((items) =>
 				items
-					.filter((seminar) => seminar.slug && seminarRoutes[seminar.type])
+					.filter(
+						(seminar) =>
+							seminar.slug && seminarRoutes[seminar.type] && !isPlaceholderTitle(seminar.title)
+					)
 					.map((seminar) => ({
 						url: `/seminaires/${seminarRoutes[seminar.type]}/${seminar.slug}`,
 						changefreq: 'yearly',

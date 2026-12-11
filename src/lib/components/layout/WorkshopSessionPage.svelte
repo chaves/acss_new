@@ -13,6 +13,7 @@
 	import SeminarSession from '#lib/components/layout/SeminarSession.svelte';
 	import { workshops, type WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
+	import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
 
 	let {
 		seminar,
@@ -66,6 +67,7 @@
 	title="{series.titlePrefix}: {seminar.title} | Institut ACSS-PSL"
 	description={seoDescription}
 	type="article"
+	noindex={isPlaceholderTitle(seminar.title)}
 />
 <StructuredData data={eventSchema} />
 <StructuredData data={breadcrumbSchema} />

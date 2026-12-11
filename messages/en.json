@@ -49,5 +49,9 @@
 	"seo_acss_seminar_description": "The ACSS-PSL Institute Research Seminar: a regular forum to discuss the institute's work throughout the academic year.",
 	"seo_psl_week_description": "PSL Week 2022 at the ACSS-PSL Institute: an intensive week of training in computational methods for the social sciences.",
 	"seo_hackathon_description": "The 2022 ACSS-PSL Institute hackathon: presentations, teams and the work produced during the event.",
-	"seo_credit_series_description": "Credit procyclicality database published by the ACSS-PSL Institute: long time series, sources and methodological documentation."
+	"seo_credit_series_description": "Credit procyclicality database published by the ACSS-PSL Institute: long time series, sources and methodological documentation.",
+	"error_not_found_title": "Page not found",
+	"error_not_found_text": "This page does not exist or has moved.",
+	"error_title": "Something went wrong",
+	"error_back_home": "Back to the home page"
 }

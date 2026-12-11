@@ -3,6 +3,7 @@ import { posts, seminars } from '#lib/server/content.js';
 import { upcomingAcssSessions } from '#lib/server/acss-sessions.js';
 import { todayInParis } from '#lib/server/content-query.js';
 import { linkedinPosts } from '#lib/server/linkedin.js';
+import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
 
 export const prerender = true;
 
@@ -78,9 +79,11 @@ export const load = (async ({ setHeaders }) => {
 			}
 		}
 
-		// Sort by date ascending and get the first one
+		// Sort by date ascending; the announcement is the first session with a real title (a "TBA" one
+		// only when nothing else is scheduled).
 		allUpcoming.sort((a, b) => a.date.getTime() - b.date.getTime());
-		const nextSeminar = allUpcoming.length > 0 ? allUpcoming[0] : null;
+		const nextSeminar =
+			allUpcoming.find((seminar) => !isPlaceholderTitle(seminar.title)) ?? allUpcoming[0] ?? null;
 
 		// Filter out the next seminar from the seminars list to avoid duplication
 		// Only filter if nextSeminar is not ACSS (since seminars list only contains NLP and Public Governance)
