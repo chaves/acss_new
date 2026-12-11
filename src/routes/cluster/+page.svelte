@@ -79,18 +79,18 @@
 					</svg>
 					{copy.download}
 				</a>
-				<a class="practices-action" href={localizeUrl('/cluster/bonnes-pratiques')}
-					>{copy.practicesShort} <span aria-hidden="true">→</span></a
-				>
-				<a class="contact-action" href="#contact"
-					>{copy.contactAction} <span aria-hidden="true">↗</span></a
-				>
+				<a class="practices-action" href={localizeUrl('/cluster/bonnes-pratiques')}>
+					{copy.practicesShort} <span aria-hidden="true">→</span>
+				</a>
+				<a class="contact-action" href="#contact">
+					{copy.contactAction} <span aria-hidden="true">↗</span>
+				</a>
 			</div>
 			<p class="format">{copy.format}</p>
 		</div>
 		<aside class="resources" aria-labelledby="resources-title">
 			<h2 id="resources-title">{copy.resources}</h2>
-			{#each ['4H100', '2H100'] as server}
+			{#each ['4H100', '2H100'] as server (server)}
 				<div class="server">
 					<strong>{server}</strong>
 					<span>GPU NVIDIA H100</span>
@@ -110,17 +110,18 @@
 			{#each data.practices as sheet, index (sheet.slug)}
 				<li>
 					<a href={localizeUrl(`/cluster/bonnes-pratiques/${sheet.slug}`)}>
-						<span class="sheet-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span
-						>
+						<span class="sheet-number" aria-hidden="true">
+							{String(index + 1).padStart(2, '0')}
+						</span>
 						<strong lang="en">{sheet.title}</strong>
 						{#if sheet.description}<span lang="en">{sheet.description}</span>{/if}
 					</a>
 				</li>
 			{/each}
 		</ol>
-		<a class="practices-all" href={localizeUrl('/cluster/bonnes-pratiques')}
-			>{copy.practicesLink} <span aria-hidden="true">→</span></a
-		>
+		<a class="practices-all" href={localizeUrl('/cluster/bonnes-pratiques')}>
+			{copy.practicesLink} <span aria-hidden="true">→</span>
+		</a>
 	</section>
 
 	<section class="in-action" aria-labelledby="in-action-title">
@@ -134,19 +135,20 @@
 				{#each data.latestOutputs as output (output.id)}
 					<li>
 						<p class="latest-meta">
-							<span>{types[output.type] || types.other}</span><time datetime={output.date}
-								>{formatDate(output.date, { year: 'numeric', month: 'long' })}</time
-							>
+							<span>{types[output.type] || types.other}</span><time datetime={output.date}>
+								{formatDate(output.date, { year: 'numeric', month: 'long' })}
+							</time>
 						</p>
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- output text sanitised by the extranet -->
 						<div class="latest-body">{@html output.html}</div>
 						{#if output.projectTitle}<p class="latest-project">{output.projectTitle}</p>{/if}
 					</li>
 				{/each}
 			</ol>
 		{:else}<p class="latest-empty">{projectsCopy.teaserEmpty}</p>{/if}
-		<a class="practices-all" href={localizeUrl('/cluster/projets')}
-			>{projectsCopy.teaserLink} <span aria-hidden="true">→</span></a
-		>
+		<a class="practices-all" href={localizeUrl('/cluster/projets')}>
+			{projectsCopy.teaserLink} <span aria-hidden="true">→</span>
+		</a>
 	</section>
 
 	<div class="conditions-contact">
@@ -170,7 +172,7 @@
 			<p>{copy.accessIntro}</p>
 		</div>
 		<ol class="steps">
-			{#each copy.steps as step, index}
+			{#each copy.steps as step, index (step.title)}
 				<li>
 					<span class="step-number" aria-hidden="true">0{index + 1}</span>
 					<h3>{step.title}</h3>
@@ -184,7 +186,7 @@
 		<section class="conditions" aria-labelledby="conditions-title">
 			<h2 id="conditions-title">{copy.conditionsTitle}</h2>
 			<ul>
-				{#each copy.conditions as condition}
+				{#each copy.conditions as condition (condition.title)}
 					<li>
 						<h3>{condition.title}</h3>
 						<p>{condition.body}</p>

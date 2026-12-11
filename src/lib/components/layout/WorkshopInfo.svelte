@@ -18,7 +18,7 @@
 			<h3>About this workshop</h3>
 		{/if}
 
-		{#each workshop.description as paragraph}
+		{#each workshop.description as paragraph, index (index)}
 			<p>{paragraph}</p>
 		{/each}
 
@@ -27,8 +27,10 @@
 				More information can be found on the website of the <a
 					href={workshop.externalLink.url}
 					target="_blank"
-					rel="noopener noreferrer">{workshop.externalLink.text}</a
-				>.
+					rel="noopener noreferrer"
+				>
+					{workshop.externalLink.text}
+				</a>.
 			</p>
 		{/if}
 
@@ -43,16 +45,20 @@
 			{#if workshop.registration.type === 'form'}
 				<p class="registration">
 					<strong>
-						To attend, <a href={workshop.registration.url} target="_blank" rel="noopener noreferrer"
-							>{workshop.registration.text}</a
-						>.
+						To attend, <a
+							href={workshop.registration.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{workshop.registration.text}
+						</a>.
 					</strong>
 				</p>
 			{:else if workshop.registration.type === 'customWithLinks'}
 				<div class="custom-registration">
 					<p>
 						If you would like to present, attend, or have any question about seminar, please contact
-						{#each workshop.registration.contacts as contact, i}
+						{#each workshop.registration.contacts as contact, i (contact.email)}
 							{#if i > 0}
 								{i === workshop.registration.contacts.length - 1 ? ' or ' : ', '}
 							{/if}

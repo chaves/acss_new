@@ -57,8 +57,10 @@
 			<button
 				type="button"
 				onclick={() => go(-1)}
-				aria-label={en ? 'Previous photo' : 'Photo précédente'}>‹</button
+				aria-label={en ? 'Previous photo' : 'Photo précédente'}
 			>
+				‹
+			</button>
 			<button
 				type="button"
 				onclick={() => (playing = !playing)}
@@ -72,9 +74,9 @@
 			>
 				{playing ? '❚❚' : '▶'}
 			</button>
-			<button type="button" onclick={() => go(1)} aria-label={en ? 'Next photo' : 'Photo suivante'}
-				>›</button
-			>
+			<button type="button" onclick={() => go(1)} aria-label={en ? 'Next photo' : 'Photo suivante'}>
+				›
+			</button>
 			<span class="count" aria-live="polite">{index + 1} / {images.length}</span>
 		</div>
 	{/if}

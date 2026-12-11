@@ -214,8 +214,9 @@
 			processing, and to withdraw your consent. To exercise these rights, write to
 			<a href="mailto:{CONTACT}">{CONTACT}</a>. If you believe your rights are not respected, you
 			can lodge a complaint with the
-			<a href="https://www.cnil.fr/en/complaints" target="_blank" rel="noopener noreferrer">CNIL</a
-			>, the French data protection authority.
+			<a href="https://www.cnil.fr/en/complaints" target="_blank" rel="noopener noreferrer">
+				CNIL
+			</a>, the French data protection authority.
 		</p>
 	{/if}
 </div>

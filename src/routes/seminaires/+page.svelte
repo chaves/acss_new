@@ -39,9 +39,9 @@
 			using AI and computational methods. We welcome work in progress and methods talks on these
 			topics. Formerly the Public Governance working group, the seminar is organized jointly by
 			King's College London and Université Paris-Dauphine – PSL. It has its own website:
-			<a href="https://peai-seminar.org" target="_blank" rel="noopener noreferrer"
-				>peai-seminar.org</a
-			>.
+			<a href="https://peai-seminar.org" target="_blank" rel="noopener noreferrer">
+				peai-seminar.org
+			</a>.
 		</p>
 	</div>
 

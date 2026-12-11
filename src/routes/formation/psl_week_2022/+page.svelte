@@ -37,8 +37,10 @@
 	<p>
 		This course is primarily intended for master students at <a
 			href="https://psl.eu/"
-			target="_blank">PSL University</a
-		>, but also for PhD students. Places are available for PhD students or colleagues from other
+			target="_blank"
+		>
+			PSL University
+		</a>, but also for PhD students. Places are available for PhD students or colleagues from other
 		universities (limited number, Prerequisite : Prior training in r and/or python is required.)
 	</p>
 
@@ -53,8 +55,9 @@
 		<li>
 			Session 7, 8, 9 : hackathon with an <a
 				href="https://www.plus.transformation.gouv.fr/experiences"
-				>Administration user experiences</a
-			> data set.
+			>
+				Administration user experiences
+			</a> data set.
 		</li>
 		<li>Session 10 : students presentations</li>
 	</ul>
@@ -63,9 +66,9 @@
 		also studied. All materials (script, data and references) will be available at&nbsp;
 	</p>
 	<p>
-		<a href="https://github.com/BenaventC/NLP_lecture_PSLWeek"
-			>https://github.com/BenaventC/NLP_lecture_PSLWeek</a
-		>
+		<a href="https://github.com/BenaventC/NLP_lecture_PSLWeek">
+			https://github.com/BenaventC/NLP_lecture_PSLWeek
+		</a>
 	</p>
 	<p>r and Rstudio (with tidyverse) has to be installed before.</p>
 	<h2>Team:</h2>

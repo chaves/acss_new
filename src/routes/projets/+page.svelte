@@ -71,9 +71,9 @@
 	{#snippet card(project: ResearchProject)}
 		<li id={project.id} class="project" class:completed={project.status === 'COMPLETED'}>
 			<p class="meta">
-				<span class="status status-{project.status.toLowerCase()}"
-					>{copy.status[project.status]}</span
-				>
+				<span class="status status-{project.status.toLowerCase()}">
+					{copy.status[project.status]}
+				</span>
 				<span>{period(project)}</span>
 			</p>
 			<h3>{project.name}</h3>
@@ -102,9 +102,9 @@
 								<ul>
 									{#each group.items as item, i (i)}
 										<li>
-											{#if item.url}<a href={item.url} target="_blank" rel="noopener noreferrer"
-													>{item.label || shortUrl(item.url)} ↗</a
-												>{:else}{item.label}{/if}
+											{#if item.url}<a href={item.url} target="_blank" rel="noopener noreferrer">
+													{item.label || shortUrl(item.url)} ↗
+												</a>{:else}{item.label}{/if}
 										</li>
 									{/each}
 								</ul>

@@ -10,8 +10,8 @@
 
 <div class="reading-page">
 	<div class="download-links">
-		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.csv"
-			><img
+		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.csv">
+			<img
 				src="/images/icons/format-de-fichier-csv.png"
 				alt="CSV file format icon"
 				loading="lazy"
@@ -19,8 +19,8 @@
 			/>
 			CSV (semi colon separator)
 		</a>
-		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.dta"
-			><img
+		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.dta">
+			<img
 				src="/images/icons/file_type_stata_icon_130148.svg"
 				alt="Stata file format icon"
 				loading="lazy"
@@ -35,8 +35,9 @@
 		1957Q1-2018Q4. A detailed presentation of data sources, data treatments and trend-cycles
 		decompositions is provided in <a
 			href="https://cepr.org/active/publications/discussion_papers/dp.php?dpno=16519"
-			>Bouvatier et al. (2021)</a
-		>.
+		>
+			Bouvatier et al. (2021)
+		</a>.
 	</p>
 	<ol>
 		<li><strong>Credit series</strong></li>
@@ -59,9 +60,10 @@
 	</ol>
 	<p>
 		Credit series are expressed in domestic currency at current price (called <strong>
-			XDC</strong
-		>), in percentage of GDP (called <strong>770</strong>) or in domestic currency at constant price
-		(called <strong>RDC</strong>). In addition, all credit series include adjustments, indicated by
+			XDC
+		</strong>), in percentage of GDP (called <strong>770</strong>) or in domestic currency at
+		constant price (called <strong>RDC</strong>). In addition, all credit series include
+		adjustments, indicated by
 		<strong>A</strong> in the credit series names.
 	</p>
 	<p>
@@ -97,15 +99,15 @@
 		<li>
 			<a href="https://cepr.org/active/publications/discussion_papers/dp.php?dpno=16519">
 				Bouvatier V., A.L. Delatte &amp; P.N. Rehault, Measuring credit procyclicality: a new
-				database, Discussion Paper DP16519, CEPR, 2021</a
-			>.
+				database, Discussion Paper DP16519, CEPR, 2021
+			</a>.
 		</li>
 		<li>
-			<a href="https://www.bis.org/publ/qtrpdf/r_qt1303h.htm"
-				>Dembiermont, C., Drehmann, M., &amp; Muksakunratana, S. (2013). How much does the private
+			<a href="https://www.bis.org/publ/qtrpdf/r_qt1303h.htm">
+				Dembiermont, C., Drehmann, M., &amp; Muksakunratana, S. (2013). How much does the private
 				sector really borrow - a new database for total credit to the private non-financial sector.
-				BIS Quarterly Review, March 2013, 65.81</a
-			>.
+				BIS Quarterly Review, March 2013, 65.81
+			</a>.
 		</li>
 	</ul>
 </div>

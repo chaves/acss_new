@@ -10,12 +10,7 @@
 	 * - SEO-friendly alt text
 	 */
 
-	import {
-		getImageUrl,
-		buildSrcSet,
-		buildWebPSrcSet,
-		getImageDimensions
-	} from '#lib/services/media.js';
+	import { getImageUrl, buildSrcSet, getImageDimensions } from '#lib/services/media.js';
 	import type { StrapiImage } from '#lib/types/index.js';
 	import type { ImageSize, ImageLoading } from '#lib/constants.js';
 
@@ -30,8 +25,6 @@
 		loading?: ImageLoading;
 		/** Image size priority: determines which format to use as primary */
 		size?: ImageSize;
-		/** Enable WebP format (default: true) */
-		webp?: boolean;
 		/** Fetch priority hint (high, low, auto) */
 		fetchpriority?: 'high' | 'low' | 'auto';
 		/** Rendered width hint for srcset selection; pass the real layout width when known */
@@ -44,7 +37,6 @@
 		class: className = '',
 		loading = 'lazy',
 		size = 'medium',
-		webp = true,
 		fetchpriority = 'auto',
 		sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
 	}: Props = $props();
@@ -53,7 +45,6 @@
 	let fullUrl = $derived(image ? (getImageUrl(image, size) ?? '') : '');
 	let dimensions = $derived(image ? getImageDimensions(image, size) : undefined);
 	let srcset = $derived(image ? buildSrcSet(image) : undefined);
-	let webpSrcset = $derived(webp && srcset ? buildWebPSrcSet(srcset) : undefined);
 	let altText = $derived(alt || image?.alternativeText || 'Image');
 
 	// Warn in development if no image provided

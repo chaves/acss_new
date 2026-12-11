@@ -56,7 +56,7 @@ async function copyImage(src) {
 	return `/images/linkedin-feed/${name}`;
 }
 
-let posts = [];
+let posts;
 try {
 	const raw = process.env.ACSS_LINKEDIN_FILE
 		? await readFile(source, 'utf8')

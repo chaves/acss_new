@@ -59,7 +59,7 @@ function testWebhook(url, token = null) {
 				// Try to parse JSON
 				try {
 					result.json = JSON.parse(data);
-				} catch (e) {
+				} catch {
 					// Not JSON, that's okay
 				}
 

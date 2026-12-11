@@ -180,9 +180,9 @@
 					/>
 				</a>
 				<p class="region-text"><strong>{region.text}</strong><span>{region.detail}</span></p>
-				<a class="region-link" href={localizeUrl('/cluster')}
-					>{region.link} <span aria-hidden="true">→</span></a
-				>
+				<a class="region-link" href={localizeUrl('/cluster')}>
+					{region.link} <span aria-hidden="true">→</span>
+				</a>
 			</section>
 		</div>
 	</div>

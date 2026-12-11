@@ -29,7 +29,7 @@
 
 	{#if data.posts.length > 1}
 		<div class="publication-grid">
-			{#each data.posts.slice(1) as post, index}
+			{#each data.posts.slice(1) as post, index (post.Slug)}
 				<PostItem {post} index={index + 1} variant="card" priority={index < 2} headingLevel={2} />
 			{/each}
 		</div>

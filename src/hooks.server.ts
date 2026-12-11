@@ -1,5 +1,5 @@
 import { sequence, type Handle } from '@sveltejs/kit/hooks';
-import { locales, baseLocale, setLocale } from '#lib/paraglide/runtime.js';
+import { baseLocale, isLocale, setLocale } from '#lib/paraglide/runtime.js';
 
 const handleParaglide: Handle = async ({ event, resolve }) => {
 	const pathname = event.url.pathname;
@@ -41,10 +41,10 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 
 	// Get the language from the URL path
 	const [, lang] = event.url.pathname.split('/');
-	const languageTag = locales.includes(lang as any) ? lang : baseLocale;
+	const languageTag = isLocale(lang) ? lang : baseLocale;
 
 	// Set the locale for this request (Paraglide JS 2.0 uses request context)
-	setLocale(languageTag as any);
+	setLocale(languageTag);
 
 	return resolve(event, {
 		transformPageChunk: ({ html }) => {

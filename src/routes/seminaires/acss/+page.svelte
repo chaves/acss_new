@@ -18,7 +18,7 @@
 		const text = content
 			.replace(/<[^>]*>/g, '')
 			.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // keep link/image text, drop the URL
-			.replace(/[#*\[\]`_~]/g, '');
+			.replace(/[#*[\]`_~]/g, '');
 		return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
 	};
 </script>
@@ -58,24 +58,27 @@
 		</ul>
 		<p>
 			The seminar is organized by <a
-				href="https://dauphine.psl.eu/recherche/cvtheque/profil/darolles-serge">Serge Darolles</a
-			>, <a href="https://dauphine.psl.eu/recherche/cvtheque/profil/le-fol-gaelle">Gaëlle Le Fol</a>
+				href="https://dauphine.psl.eu/recherche/cvtheque/profil/darolles-serge"
+			>
+				Serge Darolles
+			</a>,
+			<a href="https://dauphine.psl.eu/recherche/cvtheque/profil/le-fol-gaelle">Gaëlle Le Fol</a>
 			&
 			<a href="https://dauphine.psl.eu/recherche/cvtheque/profil/porcher-simon">Simon Porcher</a>.
 		</p>
 		<p>
-			<em
-				>To propose a presentation, please contact: <a href="mailto:simon.porcher@dauphine.psl.eu"
-					>simon.porcher@dauphine.psl.eu</a
-				>.</em
-			>
+			<em>
+				To propose a presentation, please contact: <a href="mailto:simon.porcher@dauphine.psl.eu">
+					simon.porcher@dauphine.psl.eu
+				</a>.
+			</em>
 		</p>
 		<p>
-			<em
-				>To attend, please contact: <a href="mailto:bruno.chavesferreira@dauphine.psl.eu"
-					>bruno.chavesferreira@dauphine.psl.eu</a
-				></em
-			>
+			<em>
+				To attend, please contact: <a href="mailto:bruno.chavesferreira@dauphine.psl.eu">
+					bruno.chavesferreira@dauphine.psl.eu
+				</a>
+			</em>
 		</p>
 	</div>
 </div>
@@ -85,7 +88,7 @@
 	<section class="sessions-section">
 		<h2 class="section-title">{isEn ? 'Upcoming Sessions' : 'Sessions à venir'}</h2>
 		<div class="sessions-grid">
-			{#each upcomingSessions as session}
+			{#each upcomingSessions as session (session.slug)}
 				<article class="session-card upcoming">
 					<a href={localizeUrl(`/seminaires/acss/${session.slug}`)} class="session-link">
 						{#if session.frontmatter.image}
@@ -162,7 +165,7 @@
 	<section class="sessions-section">
 		<h2 class="section-title past">{isEn ? 'Past Sessions' : 'Sessions passées'}</h2>
 		<div class="sessions-list">
-			{#each pastSessions as session}
+			{#each pastSessions as session (session.slug)}
 				<article class="session-item">
 					<a href={localizeUrl(`/seminaires/acss/${session.slug}`)} class="session-item-link">
 						{#if session.frontmatter.image}

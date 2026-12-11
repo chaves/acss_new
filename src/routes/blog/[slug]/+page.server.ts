@@ -19,7 +19,7 @@ export const load = (async ({ params, setHeaders }) => {
 		return { post: [post] };
 	} catch (err) {
 		console.error('Error loading post:', err);
-		if ((err as any).status === 404) {
+		if ((err as { status?: number }).status === 404) {
 			throw err;
 		}
 		throw err;

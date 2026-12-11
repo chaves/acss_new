@@ -6,7 +6,7 @@ export interface ContentQuery {
 }
 export interface PublicRecord {
 	kind: ContentKind;
-	payload: Record<string, any>;
+	payload: Record<string, unknown>;
 	publishedAt: string;
 	updatedAt: string;
 	title: string;
@@ -109,16 +109,4 @@ export function selectPublications(
 		throw new Error('Invalid content pagination.');
 	return rows.slice(skip, skip + take);
 }
-export function todayInParis(now = new Date()) {
-	const parts = Object.fromEntries(
-		new Intl.DateTimeFormat('en-GB', {
-			timeZone: 'Europe/Paris',
-			year: 'numeric',
-			month: '2-digit',
-			day: '2-digit'
-		})
-			.formatToParts(now)
-			.map((part) => [part.type, part.value])
-	);
-	return `${parts.year}-${parts.month}-${parts.day}`;
-}
+export { todayInParis } from '#lib/helpers/date.js';

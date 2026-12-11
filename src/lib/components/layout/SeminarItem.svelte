@@ -7,12 +7,11 @@
 
 	interface Props {
 		seminar: Seminar;
-		index: number;
 		type?: 'all' | 'nlp' | 'pub' | 'digitalReg' | 'TrEnCE';
 		abstract?: boolean;
 	}
 
-	let { seminar, index, type = 'all', abstract = true }: Props = $props();
+	let { seminar, type = 'all', abstract = true }: Props = $props();
 
 	let seminarOption = $derived(seminar_options.find((s) => s.value === seminar.type));
 	let title = $derived(seminarOption?.name ?? '');
@@ -104,6 +103,7 @@
 		{#if abstract && seminar.abstractHtml}
 			<div class="seminar-abstract">
 				<span class="abstract-label">{isEnglish() ? 'Abstract' : 'Résumé'}</span>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- abstract rendered from the CMS at build time -->
 				<div class="abstract-text">{@html seminar.abstractHtml}</div>
 			</div>
 		{/if}

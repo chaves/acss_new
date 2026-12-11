@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import { page } from '$app/state';
-	import { locales } from '#lib/paraglide/runtime.js';
+	import { isLocale } from '#lib/paraglide/runtime.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import LanguageSwitch from './LanguageSwitch.svelte';
 	import { EXTRANET_URL } from '#lib/constants.js';
@@ -24,7 +24,7 @@
 	let activeUrl = $derived.by(() => {
 		const pathname = page.url.pathname;
 		const [, firstSegment, ...rest] = pathname.split('/');
-		if (locales.includes(firstSegment as any)) {
+		if (isLocale(firstSegment)) {
 			return '/' + rest.join('/');
 		}
 		return pathname;
@@ -171,7 +171,7 @@
 		<!-- Desktop Navigation -->
 		<div class="desktop-nav">
 			<ul class="nav-list">
-				{#each menu as item}
+				{#each menu as item (item.title)}
 					{#if item.children}
 						<li class="nav-item dropdown-wrapper">
 							<button class="nav-link dropdown-trigger" type="button" aria-haspopup="true">
@@ -179,7 +179,7 @@
 								<Icon name="chevron-down" class="chevron" />
 							</button>
 							<div class="dropdown-menu">
-								{#each item.children as child}
+								{#each item.children as child (child.title)}
 									{#if child.children}
 										<div class="nested-dropdown-wrapper">
 											<a
@@ -191,7 +191,7 @@
 												<Icon name="chevron-down" class="nested-chevron" />
 											</a>
 											<div class="nested-dropdown-menu">
-												{#each child.children as nestedChild}
+												{#each child.children as nestedChild (nestedChild.title)}
 													<a
 														href={localizeUrl(nestedChild.path)}
 														class="nested-dropdown-item"
@@ -281,7 +281,7 @@
 		<!-- Mobile Menu Content -->
 		<nav class="mobile-nav-content">
 			<ul class="mobile-nav-list">
-				{#each menu as item}
+				{#each menu as item (item.title)}
 					{#if item.children}
 						<li class="mobile-nav-item">
 							<button
@@ -297,7 +297,7 @@
 							</button>
 							{#if openDropdown === item.title}
 								<ul class="mobile-dropdown">
-									{#each item.children as child}
+									{#each item.children as child (child.title)}
 										{#if child.children}
 											<li>
 												<button
@@ -315,7 +315,7 @@
 												</button>
 												{#if openNestedDropdown === child.title}
 													<ul class="mobile-nested-dropdown">
-														{#each child.children as nestedChild}
+														{#each child.children as nestedChild (nestedChild.title)}
 															<li>
 																<a
 																	href={localizeUrl(nestedChild.path)}

@@ -32,7 +32,7 @@ export function stripMarkdown(text: string): string {
 		.replace(/<[^>]*>/g, '') // inline HTML
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links: keep the text, drop the URL
-		.replace(/[#*\[\]`_~>]/g, '')
+		.replace(/[#*[\]`_~>]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
 }

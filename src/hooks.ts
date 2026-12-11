@@ -1,5 +1,5 @@
 import type { Reroute } from '@sveltejs/kit/hooks';
-import { locales } from '#lib/paraglide/runtime.js';
+import { isLocale } from '#lib/paraglide/runtime.js';
 
 export const reroute: Reroute = ({ url }) => {
 	const pathname = url.pathname;
@@ -33,7 +33,7 @@ export const reroute: Reroute = ({ url }) => {
 	const [, lang, ...rest] = pathname.split('/');
 
 	// If the first segment is a valid language tag, remove it from the path
-	if (locales.includes(lang as any)) {
+	if (isLocale(lang)) {
 		const newPath = '/' + rest.join('/');
 		return newPath || '/';
 	}

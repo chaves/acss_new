@@ -77,6 +77,7 @@
 			/>
 		</div>
 		<div class="equipe-bio member-bio">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- biography from the CMS, rendered at build time -->
 			{@html biographyHtml}
 		</div>
 	{/if}

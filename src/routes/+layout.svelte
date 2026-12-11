@@ -2,7 +2,7 @@
 	import type { LayoutProps } from './$types';
 	import { page } from '$app/state';
 	import { browser } from '$app/env';
-	import { getLocale, setLocale, locales, baseLocale } from '#lib/paraglide/runtime.js';
+	import { getLocale, setLocale, locales, baseLocale, isLocale } from '#lib/paraglide/runtime.js';
 	import '../app.css';
 	// Fonts on the critical path: Source Serif 4 600 (headings, home LCP text), 400 (lead
 	// text), Montserrat variable (body). Preloading them avoids waiting for the CSS to discover
@@ -21,11 +21,11 @@
 		if (browser) {
 			const pathname = page.url.pathname;
 			const [, lang] = pathname.split('/');
-			const newLocale = locales.includes(lang as any) ? lang : baseLocale;
+			const newLocale = isLocale(lang) ? lang : baseLocale;
 
 			// Only set if different to avoid unnecessary updates
 			if (getLocale() !== newLocale) {
-				setLocale(newLocale as any);
+				setLocale(newLocale);
 			}
 		}
 	});
@@ -38,7 +38,7 @@
 	// Path with the locale segment stripped, so we can rebuild it per language.
 	const pathWithoutLocale = $derived.by(() => {
 		const segments = page.url.pathname.split('/').filter(Boolean);
-		if (segments.length && locales.includes(segments[0] as any)) {
+		if (segments.length && isLocale(segments[0])) {
 			segments.shift();
 		}
 		return segments.length ? `/${segments.join('/')}` : '';

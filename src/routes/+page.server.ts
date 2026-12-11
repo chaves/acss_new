@@ -25,33 +25,55 @@ export const load = (async ({ setHeaders }) => {
 		// Use start of today so seminars happening today are still shown
 		const now = new Date(todayInParis() + 'T00:00:00Z');
 
-		// Combine all upcoming seminars with normalized structure
-		const allUpcoming: Array<{
+		// All upcoming seminars, every category, in one shape for the announcement card
+		type Upcoming = {
 			type: 'acss' | 'nlp' | 'pub' | 'digitalReg' | 'TrEnCE';
 			date: Date;
-			data: any;
-		}> = [];
+			id: number | null;
+			slug: string;
+			title: string;
+			day: string;
+			time: string | undefined;
+			location: string | undefined;
+			presenter: string | undefined;
+			registration: (typeof acssSessions)[number]['frontmatter']['registration'] | null;
+		};
+		const allUpcoming: Upcoming[] = [];
 
-		// Add ACSS sessions
 		for (const session of acssSessions) {
 			const sessionDate = new Date(session.frontmatter.date);
 			if (sessionDate >= now) {
+				const { title, date, time, location, presenter, registration } = session.frontmatter;
 				allUpcoming.push({
 					type: 'acss',
 					date: sessionDate,
-					data: session
+					id: null,
+					slug: session.slug,
+					title,
+					day: date,
+					time,
+					location,
+					presenter,
+					registration
 				});
 			}
 		}
 
-		// Add NLP, Public Governance, Digital Regulation, and TrEnCE seminars from Strapi
+		// NLP, Public Governance, Digital Regulation and TrEnCE seminars
 		for (const seminar of upcomingSeminars) {
 			const seminarDate = new Date(seminar.date);
 			if (seminarDate >= now) {
 				allUpcoming.push({
-					type: seminar.type as 'nlp' | 'pub' | 'digitalReg' | 'TrEnCE',
+					type: seminar.type as Upcoming['type'],
 					date: seminarDate,
-					data: seminar
+					id: seminar.id,
+					slug: seminar.slug,
+					title: seminar.title,
+					day: seminar.date,
+					time: seminar.time,
+					location: seminar.location,
+					presenter: seminar.presenter,
+					registration: null
 				});
 			}
 		}
@@ -64,7 +86,7 @@ export const load = (async ({ setHeaders }) => {
 		// Only filter if nextSeminar is not ACSS (since seminars list only contains NLP and Public Governance)
 		const filteredSeminars =
 			nextSeminar && nextSeminar.type !== 'acss'
-				? upcomingSeminars.filter((s) => s.id !== nextSeminar.data.id)
+				? upcomingSeminars.filter((s) => s.id !== nextSeminar.id)
 				: upcomingSeminars;
 
 		return {

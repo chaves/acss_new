@@ -32,8 +32,8 @@
 	<h2>{isEnglish() ? 'Upcoming sessions' : 'Sessions à venir'}</h2>
 
 	<div class="sessions-grid">
-		{#each data.seminars_upcoming as seminar, index}
-			<SeminarItem {seminar} {index} type="nlp" abstract={false} />
+		{#each data.seminars_upcoming as seminar (seminar.id)}
+			<SeminarItem {seminar} type="nlp" abstract={false} />
 		{/each}
 	</div>
 {/if}
@@ -42,8 +42,8 @@
 	<h2 class="past-title">{isEnglish() ? 'Past sessions' : 'Sessions passées'}</h2>
 
 	<div class="sessions-grid">
-		{#each data.seminars_past as seminar, index}
-			<SeminarItem {seminar} {index} type="nlp" abstract={false} />
+		{#each data.seminars_past as seminar (seminar.id)}
+			<SeminarItem {seminar} type="nlp" abstract={false} />
 		{/each}
 	</div>
 {/if}

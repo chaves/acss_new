@@ -3,6 +3,7 @@
  */
 
 import { MEDIA_URL } from '#lib/constants.js';
+import type { StrapiImage } from '#lib/types/index.js';
 
 /**
  * Build full Strapi URL for an image
@@ -21,7 +22,7 @@ export function buildImageUrl(path: string): string {
  * @returns Full image URL
  */
 export function getImageUrl(
-	image: any,
+	image: StrapiImage | null | undefined,
 	size: 'thumbnail' | 'small' | 'medium' | 'large' = 'medium'
 ): string | undefined {
 	if (!image) return undefined;
@@ -35,7 +36,7 @@ export function getImageUrl(
  * @param image - Strapi image object with formats
  * @returns Srcset string or undefined
  */
-export function buildSrcSet(image: any): string | undefined {
+export function buildSrcSet(image: StrapiImage | null | undefined): string | undefined {
 	if (!image?.formats) return undefined;
 
 	const formats = image.formats;
@@ -81,7 +82,7 @@ export function buildWebPSrcSet(srcset: string | undefined): string | undefined 
  * @returns { width, height } or undefined
  */
 export function getImageDimensions(
-	image: any,
+	image: StrapiImage | null | undefined,
 	size: 'thumbnail' | 'small' | 'medium' | 'large' = 'medium'
 ): { width: number; height: number } | undefined {
 	if (!image) return undefined;

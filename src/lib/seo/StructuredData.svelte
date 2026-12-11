@@ -1,6 +1,6 @@
 <script lang="ts">
 	interface Props {
-		data: Record<string, any>;
+		data: Record<string, unknown>;
 	}
 
 	let { data }: Props = $props();
@@ -17,5 +17,6 @@
 </script>
 
 <svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags, no-useless-escape -- JSON-LD; "<" is escaped above, and "<\/script>" keeps the tag from closing early -->
 	{@html `<script type="application/ld+json">${json}<\/script>`}
 </svelte:head>

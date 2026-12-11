@@ -8,14 +8,15 @@
 
 {#if authors?.length}
 	{m.by()}
-	{#each authors as author, index}
+	{#each authors as author, index (`${author.FirstName} ${author.LastName}`)}
 		<span class="author">
 			{#if author.type === 'acss_engineer'}
 				<a href={localizeUrl(`/equipe/${author.Slug}`)}>{author.FirstName} {author.LastName}</a>
 			{:else if author.homepage}
-				<a href={author.homepage} target="_blank" rel="noopener"
-					>{author.FirstName} {author.LastName}</a
-				>
+				<a href={author.homepage} target="_blank" rel="noopener">
+					{author.FirstName}
+					{author.LastName}
+				</a>
 			{:else}
 				{author.FirstName} {author.LastName}
 			{/if}

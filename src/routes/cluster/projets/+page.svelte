@@ -53,9 +53,11 @@
 			</p>{/if}
 		{#if counts.get(project.id)}<a
 				class="count"
-				href={`#outputs-title`}
-				onclick={() => (filter = '')}>{plural(counts.get(project.id) || 0)}</a
-			>{/if}
+				href="#outputs-title"
+				onclick={() => (filter = '')}
+			>
+				{plural(counts.get(project.id) || 0)}
+			</a>{/if}
 	</li>
 {/snippet}
 
@@ -118,14 +120,14 @@
 		{#if data.outputs.length}
 			{#if presentTypes.length > 1}
 				<div class="filters" role="group" aria-label={copy.filterLabel}>
-					<button type="button" aria-pressed={!filter} onclick={() => (filter = '')}
-						>{copy.filterAll} <span>{data.outputs.length}</span></button
-					>
+					<button type="button" aria-pressed={!filter} onclick={() => (filter = '')}>
+						{copy.filterAll} <span>{data.outputs.length}</span>
+					</button>
 					{#each presentTypes as type (type)}
-						<button type="button" aria-pressed={filter === type} onclick={() => (filter = type)}
-							>{types[type] || type}
-							<span>{data.outputs.filter((output) => output.type === type).length}</span></button
-						>
+						<button type="button" aria-pressed={filter === type} onclick={() => (filter = type)}>
+							{types[type] || type}
+							<span>{data.outputs.filter((output) => output.type === type).length}</span>
+						</button>
 					{/each}
 				</div>
 			{/if}
@@ -135,14 +137,17 @@
 					<li>
 						<p class="meta">
 							<span class="type">{types[output.type] || types.other}</span><time
-								datetime={output.date}>{month(output.date)}</time
+								datetime={output.date}
 							>
+								{month(output.date)}
+							</time>
 						</p>
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- output text sanitised by the extranet -->
 						<div class="body">{@html output.html}</div>
 						{#if output.url}<p class="link">
-								<a href={output.url} target="_blank" rel="noopener noreferrer"
-									>{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a
-								>
+								<a href={output.url} target="_blank" rel="noopener noreferrer">
+									{output.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗
+								</a>
 							</p>{/if}
 						{#if project}<p class="project-ref">
 								{copy.project}{getLocale() === 'fr' ? ' :' : ':'}

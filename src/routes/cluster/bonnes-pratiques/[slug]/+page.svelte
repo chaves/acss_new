@@ -88,6 +88,7 @@
 		{/if}
 
 		<article class="doc-body" lang="en">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- documentation rendered by the extranet at build time -->
 			{#key html}<div {@attach copyButtons}>{@html html}</div>{/key}
 		</article>
 	</div>

@@ -85,6 +85,7 @@
 		</div>
 	{/if}
 	<div class="blogPost article-content">
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- post body from the CMS, rendered at build time -->
 		<div class="prose">{@html contentHtml}</div>
 		<p class="article-meta">
 			{m.published_at()}

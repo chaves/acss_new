@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { locales, getLocale } from '#lib/paraglide/runtime.js';
+	import { locales, getLocale, isLocale } from '#lib/paraglide/runtime.js';
 	import { page } from '$app/state';
 	import { browser } from '$app/env';
 
@@ -25,7 +25,7 @@
 		const [, currentLang, ...pathParts] = currentPath.split('/');
 
 		// Check if the first segment is a language tag
-		const hasLangPrefix = locales.includes(currentLang as any);
+		const hasLangPrefix = isLocale(currentLang);
 
 		// Build the new path with the new language prefix
 		const newPath = hasLangPrefix
@@ -50,7 +50,7 @@
 <div class="languageSwitcher" class:reduced class:dark>
 	<!-- Language buttons -->
 	<div class="language-buttons">
-		{#each locales as langTag}
+		{#each locales as langTag (langTag)}
 			<button
 				type="button"
 				onclick={() => switchToLanguage(langTag)}

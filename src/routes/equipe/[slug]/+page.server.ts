@@ -17,7 +17,7 @@ export const load = (async ({ params }) => {
 		};
 	} catch (err) {
 		console.error('Error loading team member:', err);
-		if ((err as any).status === 404) {
+		if ((err as { status?: number }).status === 404) {
 			throw err;
 		}
 		return { membre: [] };

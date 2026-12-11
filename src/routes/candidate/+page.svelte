@@ -15,10 +15,10 @@
 <div class="editorial-page job-offer">
 	{#if getLocale() == 'fr'}
 		<p>
-			<strong
-				>L’Université PSL recrute 1 ingénieur(e) de recherche en science des données pour les
-				sciences sociales</strong
-			>
+			<strong>
+				L’Université PSL recrute 1 ingénieur(e) de recherche en science des données pour les
+				sciences sociales
+			</strong>
 		</p>
 
 		<p class="spaced-sm">
@@ -61,9 +61,9 @@
 		</p>
 		<p class="spaced-sm">
 			Contact : Bruno Chaves Ferreira
-			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidature"
-				>bruno.chavesferreira@dauphine.psl.eu</a
-			>
+			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidature">
+				bruno.chavesferreira@dauphine.psl.eu
+			</a>
 		</p>
 
 		<h2>Formation et compétences requises</h2>
@@ -121,9 +121,9 @@
 		</ul>
 	{:else}
 		<p>
-			<strong
-				>PSL University is hiring 1 senior data scientist (research engineer) for social sciences</strong
-			>
+			<strong>
+				PSL University is hiring 1 senior data scientist (research engineer) for social sciences
+			</strong>
 		</p>
 
 		<p class="spaced-sm">
@@ -167,9 +167,9 @@
 		</p>
 		<p class="spaced-sm">
 			Contact: Bruno Chaves Ferreira
-			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidate"
-				>bruno.chavesferreira@dauphine.psl.eu</a
-			>
+			<a href="mailto:bruno.chavesferreira@dauphine.psl.eu?subject=ACSS%20-%20candidate">
+				bruno.chavesferreira@dauphine.psl.eu
+			</a>
 		</p>
 
 		<h2>Required Training and Skills</h2>

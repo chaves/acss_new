@@ -60,8 +60,9 @@
 					{#if levels.length}
 						{#each levels as level (level.link)}
 							<li class="breadcrumb-item">
-								<a href={localizeUrl(`/${level.link}`)} class="breadcrumb-link">{level.link_text}</a
-								>
+								<a href={localizeUrl(`/${level.link}`)} class="breadcrumb-link">
+									{level.link_text}
+								</a>
 								<svg
 									class="breadcrumb-separator"
 									fill="currentColor"
@@ -86,6 +87,7 @@
 
 			<h1 class="breadcrumb-title">
 				{#if richTitle}
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- page titles written in the code (richTitle), never visitor input -->
 					{@html title}
 				{:else}
 					{title}

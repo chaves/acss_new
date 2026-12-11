@@ -21,17 +21,20 @@
 	<svelte:fragment slot="side1">
 		<p>
 			La météo était au rendez-vous pour le hackathon du master
-			<a href="https://dauphine.psl.eu/formations/masters/systemes-information-reseaux-et-numerique"
-				>SIREN</a
-			>. 64 étudiants et 5 assistants, pour explorer les données de
+			<a
+				href="https://dauphine.psl.eu/formations/masters/systemes-information-reseaux-et-numerique"
+			>
+				SIREN
+			</a>. 64 étudiants et 5 assistants, pour explorer les données de
 			<a href="https://www.plus.transformation.gouv.fr/">Service Publics +</a>, autrement dit un
 			corpus de 16000 commentaires d’usagers à propos des services de l’administration.
 		</p>
 		<p>
 			Les règles du jeu sont très simples. 4 questions posées par l’équipe expérience client de la <a
 				href="https://www.modernisation.gouv.fr/qui-sommes-nous"
-				>Direction interministérielle de la transformation publique</a
-			> (DITP), une présentation du mode de production des données et des données elle-même. Des commentaires,
+			>
+				Direction interministérielle de la transformation publique
+			</a> (DITP), une présentation du mode de production des données et des données elle-même. Des commentaires,
 			des tags d’entités administratives, des dates, un indicateur de satisfaction ternaire. Une présentation
 			rapide des grandes techniques qui peuvent être utilisées : de l’analyse syntaxique, de la modélisation
 			thématique, du word2vec et même au cours de la semaine un peu de transformer pour faire de l’analyse

@@ -38,21 +38,21 @@
 	{@const isNlp = seminar.type === 'nlp'}
 	{@const isPub = seminar.type === 'pub'}
 	{@const isDigitalReg = seminar.type === 'digitalReg'}
-	{@const title = isAcss ? seminar.data.frontmatter.title : seminar.data.title}
-	{@const date = isAcss ? seminar.data.frontmatter.date : seminar.data.date}
-	{@const time = isAcss ? seminar.data.frontmatter.time : seminar.data.time}
-	{@const location = isAcss ? seminar.data.frontmatter.location : seminar.data.location}
-	{@const presenter = isAcss ? seminar.data.frontmatter.presenter : seminar.data.presenter}
-	{@const registration = isAcss ? seminar.data.frontmatter.registration : null}
+	{@const title = seminar.title}
+	{@const date = seminar.day}
+	{@const time = seminar.time}
+	{@const location = seminar.location}
+	{@const presenter = seminar.presenter}
+	{@const registration = seminar.registration}
 	{@const detailUrl = isAcss
-		? `/seminaires/acss/${seminar.data.slug}`
+		? `/seminaires/acss/${seminar.slug}`
 		: isNlp
-			? `/seminaires/nlp/${seminar.data.slug}`
+			? `/seminaires/nlp/${seminar.slug}`
 			: isPub
-				? `/seminaires/public-governance/${seminar.data.slug}`
+				? `/seminaires/public-governance/${seminar.slug}`
 				: isDigitalReg
-					? `/seminaires/digital-regulation/${seminar.data.slug}`
-					: `/seminaires/trence/${seminar.data.slug}`}
+					? `/seminaires/digital-regulation/${seminar.slug}`
+					: `/seminaires/trence/${seminar.slug}`}
 	{@const badgeEn = isAcss
 		? 'Upcoming ACSS Research Seminar'
 		: isNlp
@@ -210,10 +210,10 @@
 			<ul class="mission-list">
 				<li>
 					<span class="list-marker"></span>
-					<span
-						>Renforcer la pertinence de la recherche académique sur les grandes problématiques
-						sociétales</span
-					>
+					<span>
+						Renforcer la pertinence de la recherche académique sur les grandes problématiques
+						sociétales
+					</span>
 				</li>
 				<li>
 					<span class="list-marker"></span>
@@ -360,8 +360,8 @@
 				<span class="title-accent"></span>
 			</h2>
 			<div class="seminars-list">
-				{#each data.seminars as seminar, index}
-					<SeminarItem {seminar} {index} abstract={false} />
+				{#each data.seminars as seminar (seminar.id)}
+					<SeminarItem {seminar} abstract={false} />
 				{/each}
 			</div>
 		</div>

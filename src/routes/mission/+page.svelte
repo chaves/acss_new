@@ -113,9 +113,9 @@
 			</li>
 		</ul>
 		<p>
-			In all these areas, citizens and economic and social actors are also expressing a demand for <strong
-				>a renewal of governance practices</strong
-			> and a need for a redesign of the international order.
+			In all these areas, citizens and economic and social actors are also expressing a demand for <strong>
+				a renewal of governance practices
+			</strong> and a need for a redesign of the international order.
 		</p>
 	{/if}
 </div>

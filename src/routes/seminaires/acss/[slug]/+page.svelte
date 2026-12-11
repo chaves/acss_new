@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { localizeUrl, localizeSiteLinks } from '#lib/utils.js';
-	import * as m from '#lib/paraglide/messages.js';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
@@ -108,9 +107,9 @@
 				{isEn ? 'Organised by' : 'Organisé par'}
 				{#each session.frontmatter.organizers as organizer, i (organizer.name)}{i > 0
 						? ', '
-						: ' '}<a href={organizer.url} target="_blank" rel="noopener noreferrer"
-						>{organizer.name}</a
-					>{/each}
+						: ' '}<a href={organizer.url} target="_blank" rel="noopener noreferrer">
+						{organizer.name}
+					</a>{/each}
 			</p>
 		{/if}
 	</header>
@@ -120,6 +119,7 @@
 	{/if}
 
 	<div class="session-section session-content prose">
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- session Markdown from this repository -->
 		{@html localizeSiteLinks(session.html)}
 	</div>
 
@@ -157,26 +157,26 @@
 			{#if session.frontmatter.contact_present}
 				<p>
 					{isEn ? 'To propose a presentation:' : 'Pour proposer une présentation :'}
-					<a href="mailto:{session.frontmatter.contact_present}"
-						>{session.frontmatter.contact_present}</a
-					>
+					<a href="mailto:{session.frontmatter.contact_present}">
+						{session.frontmatter.contact_present}
+					</a>
 				</p>
 			{/if}
 			{#if session.frontmatter.contact_attend}
 				<p>
 					{isEn ? 'To attend:' : 'Pour assister :'}
-					<a href="mailto:{session.frontmatter.contact_attend}"
-						>{session.frontmatter.contact_attend}</a
-					>
+					<a href="mailto:{session.frontmatter.contact_attend}">
+						{session.frontmatter.contact_attend}
+					</a>
 				</p>
 			{/if}
 		</section>
 	{/if}
 
 	<p class="session-back">
-		<a href={localizeUrl('/seminaires/acss')}
-			>← {isEn ? 'All ACSS sessions' : 'Toutes les séances ACSS'}</a
-		>
+		<a href={localizeUrl('/seminaires/acss')}>
+			← {isEn ? 'All ACSS sessions' : 'Toutes les séances ACSS'}
+		</a>
 	</p>
 </article>
 

@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
 	import type { PageProps } from './$types';
+	import type { ActionResult } from '$app/forms';
 	let { form }: PageProps = $props();
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 	import * as m from '#lib/paraglide/messages.js';
@@ -70,11 +71,16 @@
 			result,
 			update
 		}: {
-			result: any;
+			result: ActionResult;
 			update: (options: { reset: boolean }) => Promise<void>;
 		}) => {
 			await update({ reset: false });
-			if (result.type === 'success' && result.data?.success) {
+			const data =
+				result.type === 'success' || result.type === 'failure'
+					? (result.data as
+							{ success?: boolean; code?: string; errors?: Record<string, string> } | undefined)
+					: undefined;
+			if (result.type === 'success' && data?.success) {
 				formState = 'success';
 				firstName = '';
 				lastName = '';
@@ -82,9 +88,9 @@
 				email = '';
 			} else {
 				formState = 'error';
-				errors = result.data?.errors || {};
+				errors = data?.errors || {};
 				errorMessage =
-					result.data?.code === 'duplicate' ? m.email_already_registered() : m.subscription_error();
+					data?.code === 'duplicate' ? m.email_already_registered() : m.subscription_error();
 			}
 		};
 	}

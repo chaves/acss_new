@@ -4,6 +4,7 @@
 	// The page itself keeps its SEO, structured data and breadcrumb (which holds the title).
 	import { localizeUrl, localizeSiteUrl, formatTime } from '#lib/utils.js';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
+	import { todayInParis } from '#lib/helpers/date.js';
 	import WorkshopInfo from '#lib/components/layout/WorkshopInfo.svelte';
 	import type { WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
@@ -19,9 +20,7 @@
 	let isEn = $derived(isEnglish());
 
 	// Only mark as past the day after the session
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	const isPast = $derived(new Date(seminar.date) < today);
+	const isPast = $derived(seminar.date.slice(0, 10) < todayInParis());
 
 	const longDate = $derived(
 		formatDate(seminar.date, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
@@ -51,14 +50,17 @@
 				class="session-homepage"
 				href={localizeSiteUrl(seminar.homepage)}
 				target="_blank"
-				rel="noopener noreferrer">{seminar.homepage}</a
+				rel="noopener noreferrer"
 			>
+				{seminar.homepage}
+			</a>
 		{/if}
 	</header>
 
 	{#if seminar.abstractHtml}
 		<section class="session-section" aria-labelledby="abstract-title">
 			<h2 id="abstract-title">{isEn ? 'Abstract' : 'Résumé'}</h2>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- abstract rendered from the CMS at build time -->
 			<div class="session-abstract">{@html seminar.abstractHtml}</div>
 		</section>
 	{/if}

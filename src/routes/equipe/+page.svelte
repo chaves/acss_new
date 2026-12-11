@@ -25,7 +25,7 @@
 <Breadcrumb title={m.team()} title_path={m.team()} />
 
 <div class="people-grid">
-	{#each data.equipe as membre}
+	{#each data.equipe as membre (`${membre.FirstName} ${membre.LastName}`)}
 		{@const slug = membre.Slug ?? (membre as { slug?: string }).slug}
 		<div>
 			{#if slug}
