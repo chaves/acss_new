@@ -6,6 +6,7 @@
 	import { localizeUrl, localizeSiteUrl, formatTime } from '#lib/utils.js';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
 	import { todayInParis } from '#lib/helpers/date.js';
+	import { hasAbstract } from '#lib/helpers/seminar.js';
 	import WorkshopInfo from '#lib/components/layout/WorkshopInfo.svelte';
 	import type { WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
@@ -58,7 +59,7 @@
 		{/if}
 	</header>
 
-	{#if seminar.abstractHtml}
+	{#if seminar.abstractHtml && hasAbstract(seminar)}
 		<section class="session-section" aria-labelledby="abstract-title">
 			<h2 id="abstract-title">{isEn ? 'Abstract' : 'Résumé'}</h2>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- abstract rendered from the CMS at build time -->

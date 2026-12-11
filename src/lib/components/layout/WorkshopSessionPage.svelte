@@ -13,7 +13,7 @@
 	import SeminarSession from '#lib/components/layout/SeminarSession.svelte';
 	import { workshops, type WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
-	import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
+	import { hasAbstract, isPlaceholderTitle, sessionHeading } from '#lib/helpers/seminar.js';
 	import { generateDescription } from '#lib/helpers/ui.js';
 
 	let {
@@ -30,9 +30,12 @@
 		TrEnCE: m.trence
 	};
 
+	// The speaker stands in for a title not known yet ("TBA").
+	const heading = $derived(sessionHeading(seminar));
+
 	// Abstract makes the better description; fall back to speaker + title.
 	const seoDescription = $derived(
-		seminar.abstractText || `${seminar.presenter} - ${seminar.title}`
+		(hasAbstract(seminar) && seminar.abstractText) || `${seminar.presenter} - ${heading}`
 	);
 	const url = $derived(`${series.path}/${seminar.slug}`);
 	// Canonical URL, in the language of the session.
@@ -40,7 +43,7 @@
 
 	const eventSchema = $derived(
 		generateEventSchema({
-			name: buildEventName(series.name, seminar.title),
+			name: buildEventName(series.name, heading),
 			description: seoDescription,
 			startDate: seminar.date,
 			time: seminar.time,
@@ -59,13 +62,13 @@
 			{ name: m.home(), url: '/' },
 			{ name: m.seminars(), url: '/seminaires' },
 			{ name: labels[workshop](), url: series.path },
-			{ name: seminar.title, url }
+			{ name: heading, url }
 		])
 	);
 </script>
 
 <SEO
-	title="{series.titlePrefix}: {seminar.title} | Institut ACSS-PSL"
+	title="{series.titlePrefix}: {heading} | Institut ACSS-PSL"
 	description={generateDescription(seoDescription)}
 	type="article"
 	noindex={isPlaceholderTitle(seminar.title)}
@@ -75,8 +78,8 @@
 
 <Breadcrumb
 	schema={false}
-	title={seminar.title}
-	title_path={seminar.title}
+	title={heading}
+	title_path={heading}
 	link={series.path.slice(1)}
 	link_text={labels[workshop]()}
 />

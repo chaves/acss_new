@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sessionHeading } from '#lib/helpers/seminar.js';
 	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
 	import { generateCollectionPageSchema } from '#lib/seo/schema-utils.js';
@@ -24,7 +25,7 @@
 		items: [...data.seminars_upcoming, ...data.seminars_past]
 			.filter((seminar) => seminar.slug)
 			.map((seminar) => ({
-				name: seminar.title,
+				name: sessionHeading(seminar),
 				url: `/seminaires/digital-regulation/${seminar.slug}`
 			}))
 	})}

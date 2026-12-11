@@ -8,6 +8,7 @@
 	import { generateOrganizationSchema, generateWebSiteSchema } from '#lib/seo/schema-utils.js';
 	import { formatDate, getOGLocale, isEnglish } from '#lib/helpers/locale.js';
 	import { formatTime } from '#lib/utils.js';
+	import { isPlaceholderTitle, sessionHeading } from '#lib/helpers/seminar.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import type { PageData } from './$types';
 
@@ -37,7 +38,8 @@
 	{@const isNlp = seminar.type === 'nlp'}
 	{@const isPub = seminar.type === 'pub'}
 	{@const isDigitalReg = seminar.type === 'digitalReg'}
-	{@const title = seminar.title}
+	{@const tba = isPlaceholderTitle(seminar.title)}
+	{@const title = sessionHeading(seminar)}
 	{@const date = seminar.day}
 	{@const time = seminar.time}
 	{@const location = seminar.location}
@@ -77,7 +79,10 @@
 			<p class="announcement-title" {title}>
 				<Link href={detailUrl} class="announcement-title-link">{title}</Link>
 			</p>
-			{#if presenter}
+			{#if tba}
+				<!-- Title not known yet: the speaker leads, the missing title is said plainly -->
+				<p class="announcement-presenter announcement-tba">{m.seminar_title_tba()}</p>
+			{:else if presenter}
 				<p class="announcement-presenter">{presenter}</p>
 			{/if}
 			<div class="announcement-details">
@@ -396,6 +401,11 @@
 		color: var(--color-heading, #1e293b);
 		font-size: 0.875rem;
 		line-height: 1.5;
+	}
+
+	.announcement-tba {
+		color: var(--color-body, #475569);
+		font-style: italic;
 	}
 
 	.announcement-details {

@@ -4,6 +4,8 @@
 	import type { Seminar } from '#lib/types/index.js';
 	import { formatTime, localizeUrl } from '#lib/utils.js';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
+	import { hasAbstract, isPlaceholderTitle } from '#lib/helpers/seminar.js';
+	import * as m from '#lib/paraglide/messages.js';
 
 	interface Props {
 		seminar: Seminar;
@@ -16,6 +18,7 @@
 	let seminarOption = $derived(seminar_options.find((s) => s.value === seminar.type));
 	let title = $derived(seminarOption?.name ?? '');
 	let url = $derived(seminarOption?.url ?? '');
+	let tba = $derived(isPlaceholderTitle(seminar.title));
 
 	// Generate detail page URL for specific seminar types (using slug for SEO)
 	let detailUrl = $derived(
@@ -56,7 +59,9 @@
 
 		<div class="seminar-body">
 			<h3 class="seminar-presenter">{seminar.presenter}</h3>
-			<p class="seminar-title">{seminar.title}</p>
+			<p class={['seminar-title', tba && 'seminar-title-tba']}>
+				{tba ? m.seminar_title_tba() : seminar.title}
+			</p>
 		</div>
 
 		<span class="view-details-hint">
@@ -97,10 +102,12 @@
 
 		<div class="seminar-body">
 			<h3 class="seminar-presenter">{seminar.presenter}</h3>
-			<p class="seminar-title">{seminar.title}</p>
+			<p class={['seminar-title', tba && 'seminar-title-tba']}>
+				{tba ? m.seminar_title_tba() : seminar.title}
+			</p>
 		</div>
 
-		{#if abstract && seminar.abstractHtml}
+		{#if abstract && seminar.abstractHtml && hasAbstract(seminar)}
 			<div class="seminar-abstract">
 				<span class="abstract-label">{isEnglish() ? 'Abstract' : 'Résumé'}</span>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- abstract rendered from the CMS at build time -->
@@ -186,6 +193,10 @@
 		color: var(--color-body, #475569);
 		font-size: 0.9375rem;
 		line-height: 1.5;
+	}
+
+	.seminar-title-tba {
+		font-style: italic;
 	}
 
 	.seminar-abstract {
