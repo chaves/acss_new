@@ -8,7 +8,7 @@
 	import images_presentations from '#lib/data/images_hackathon_2022_presentations.json';
 </script>
 
-<SEO title="Institut ACSS-PSL : Hackathon 2022" description={m.seo_hackathon_description()} />
+<SEO title="Hackathon 2022 | Institut ACSS-PSL" description={m.seo_hackathon_description()} />
 
 <Breadcrumb
 	title="Hackathon du master SIREN en collaboration avec Services Publics +"

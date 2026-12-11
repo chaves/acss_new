@@ -99,7 +99,7 @@
 	const pageTitle = $derived(m.newsletter_title());
 </script>
 
-<SEO title="Institut ACSS-PSL : {pageTitle}" description={m.seo_newsletter_description()} />
+<SEO title="{pageTitle} | Institut ACSS-PSL" description={m.seo_newsletter_description()} />
 
 <Breadcrumb title={pageTitle} title_path={pageTitle} fonction={m.newsletter_description()} />
 

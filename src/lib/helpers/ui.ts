@@ -19,7 +19,10 @@ export function getAlternatingClass(index: number): 'even' | 'odd' {
  */
 export function truncate(text: string, maxLength: number): string {
 	if (text.length <= maxLength) return text;
-	return text.substring(0, maxLength).trim() + '...';
+	// Cut at the last word boundary that leaves room for the ellipsis.
+	const cut = text.substring(0, maxLength - 1);
+	const space = cut.lastIndexOf(' ');
+	return (space > maxLength * 0.6 ? cut.substring(0, space) : cut).replace(/[\s,;:.]+$/, '') + '…';
 }
 
 /**

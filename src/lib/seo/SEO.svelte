@@ -3,6 +3,7 @@
 	import { getLocale, isLocale } from '#lib/paraglide/runtime.js';
 	import { BASE_URL } from '#lib/constants.js';
 	import { pageUrl } from './schema-utils';
+	import { generateDescription } from '#lib/helpers/ui.js';
 
 	interface Props {
 		title: string;
@@ -20,8 +21,8 @@
 	}
 
 	let {
-		title,
-		description,
+		title: fullTitle,
+		description: fullDescription,
 		type = 'website',
 		// Social networks don't render SVG previews: default to a 1200x630 PNG card
 		image = '/images/og-default.png',
@@ -34,6 +35,16 @@
 		canonical = '',
 		noindex = false
 	}: Props = $props();
+
+	// Search results show about 60 characters of a title and 160 of a description. A title already
+	// longer than that loses the site name rather than having it cut off; descriptions end on a word.
+	const SUFFIX = ' | Institut ACSS-PSL';
+	const title = $derived(
+		fullTitle.length > 65 && fullTitle.endsWith(SUFFIX)
+			? fullTitle.slice(0, -SUFFIX.length)
+			: fullTitle
+	);
+	const description = $derived(generateDescription(fullDescription, 160));
 
 	// Untranslated CMS content (posts, seminars, good practices) sets contentLang in its page data: it
 	// is served under both prefixes, but its one canonical URL is the one in its own language.
@@ -63,7 +74,6 @@
 <svelte:head>
 	<!-- Primary Meta Tags -->
 	<title>{title}</title>
-	<meta name="title" content={title} />
 	<meta name="description" content={description} />
 	{#if keywords}
 		<meta name="keywords" content={keywords} />
@@ -106,12 +116,8 @@
 	{/if}
 
 	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={fullUrl} />
-	<meta property="twitter:title" content={title} />
-	<meta property="twitter:description" content={description} />
-	<meta property="twitter:image" content={fullImageUrl} />
-
-	<!-- Additional Meta Tags -->
-	<meta name="language" content={ogLocale.split('_')[0]} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={fullImageUrl} />
 </svelte:head>

@@ -45,7 +45,8 @@
 	let fullUrl = $derived(image ? (getImageUrl(image, size) ?? '') : '');
 	let dimensions = $derived(image ? getImageDimensions(image, size) : undefined);
 	let srcset = $derived(image ? buildSrcSet(image) : undefined);
-	let altText = $derived(alt || image?.alternativeText || 'Image');
+	// Without a description the image is treated as decorative (empty alt) rather than called "Image".
+	let altText = $derived(alt ?? image?.alternativeText ?? '');
 
 	// Warn in development if no image provided
 	$effect(() => {

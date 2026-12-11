@@ -34,7 +34,10 @@
 
 <Breadcrumb title="Credit procyclicality database" title_path="Credit procyclicality database" />
 
-<SEO title="Credit procyclicality database" description={m.seo_credit_series_description()} />
+<SEO
+	title="Credit procyclicality database | Institut ACSS-PSL"
+	description={m.seo_credit_series_description()}
+/>
 <StructuredData data={datasetSchema} />
 
 <div class="reading-page">
@@ -42,6 +45,8 @@
 		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.csv">
 			<img
 				src="/images/icons/format-de-fichier-csv.png"
+				width="32"
+				height="32"
 				alt="CSV file format icon"
 				loading="lazy"
 				decoding="async"
@@ -51,6 +56,8 @@
 		<a data-no-translate href="https://acss-dig.psl.eu/data/database_web_03_2022.dta">
 			<img
 				src="/images/icons/file_type_stata_icon_130148.svg"
+				width="32"
+				height="32"
 				alt="Stata file format icon"
 				loading="lazy"
 				decoding="async"

@@ -53,5 +53,13 @@
 	"error_not_found_title": "Page not found",
 	"error_not_found_text": "This page does not exist or has moved.",
 	"error_title": "Something went wrong",
-	"error_back_home": "Back to the home page"
+	"error_back_home": "Back to the home page",
+	"seo_home_title": "ACSS-PSL Institute: Applied Computational Social Sciences",
+	"seo_home_description": "Université PSL institute hosted at Paris Dauphine-PSL: social science research combined with data science to inform public decision-making.",
+	"data_title": "Databases",
+	"acss_seminar_title": "ACSS Research Seminar",
+	"seo_nlp_description": "The ACSS-PSL Institute's AI & NLP workshop, by videoconference on Thursdays: technical exchanges between researchers who use natural language processing.",
+	"seo_public_governance_description": "The Political Economy + AI seminar, online on Mondays, organised by King's College London and Paris Dauphine-PSL: political economy and computational methods.",
+	"seo_digital_regulation_description": "The Digital Regulation workshop, online: regulation of digital activities in the context of current European and American initiatives.",
+	"seo_trence_description": "The TrEnCE workshop, online: research in transport, energy and climate economics, from finished papers to work in progress."
 }

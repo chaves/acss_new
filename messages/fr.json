@@ -53,5 +53,13 @@
 	"error_not_found_title": "Page introuvable",
 	"error_not_found_text": "Cette page n'existe pas ou a été déplacée.",
 	"error_title": "Une erreur s'est produite",
-	"error_back_home": "Retour à l'accueil"
+	"error_back_home": "Retour à l'accueil",
+	"seo_home_title": "Institut ACSS-PSL : sciences sociales computationnelles appliquées",
+	"seo_home_description": "Institut de l'Université PSL hébergé à Paris Dauphine-PSL : recherche en sciences sociales et science des données pour éclairer la décision publique.",
+	"data_title": "Bases de données",
+	"acss_seminar_title": "Séminaire de recherche ACSS",
+	"seo_nlp_description": "Le workshop AI & NLP de l'Institut ACSS-PSL, en visio le jeudi : échanges techniques entre chercheurs qui utilisent le traitement automatique du langage.",
+	"seo_public_governance_description": "Le séminaire Political Economy + AI, en ligne le lundi, organisé par King's College London et Paris Dauphine-PSL : économie politique et méthodes computationnelles.",
+	"seo_digital_regulation_description": "Le workshop Digital Regulation, en ligne : régulation des activités numériques dans le contexte des initiatives européennes et américaines.",
+	"seo_trence_description": "Le workshop TrEnCE, en ligne : recherches en économie des transports, de l'énergie et du climat, travaux aboutis comme en cours."
 }

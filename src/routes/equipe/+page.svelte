@@ -9,7 +9,7 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.team()}" description={m.seo_team_description()} />
+<SEO title="{m.team()} | Institut ACSS-PSL" description={m.seo_team_description()} />
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: m.team(),

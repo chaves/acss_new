@@ -12,11 +12,11 @@
 	let { data }: PageProps = $props();
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.seminaire_nlp()}" description={m.seo_seminars_description()} />
+<SEO title="{m.seminaire_nlp()} | Institut ACSS-PSL" description={m.seo_nlp_description()} />
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: m.seminaire_nlp(),
-		description: m.seo_seminars_description(),
+		description: m.seo_nlp_description(),
 		url: '/seminaires/nlp',
 		items: [...data.seminars_upcoming, ...data.seminars_past]
 			.filter((seminar) => seminar.slug)

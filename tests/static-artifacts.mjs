@@ -85,15 +85,15 @@ for (const language of ['fr', 'en']) {
 			assert.ok(decode(html.replace(/<[^>]*>/g, ' ')).includes(title), path + ' title in HTML');
 		if (contentLang) {
 			// One URL per untranslated item: no language alternates, its text marked with its language.
-			assert.doesNotMatch(html, /hreflang=/, language + path + ' no hreflang');
+			assert.doesNotMatch(html, /<link\b[^>]*hreflang=/, language + path + ' no hreflang');
 			assert.match(
 				html,
 				new RegExp(`<article\\b[^>]*lang="${contentLang}"`),
 				path + ' content lang'
 			);
 		} else {
-			assert.match(html, /hreflang="en"/, path);
-			assert.match(html, /hreflang="fr"/, path);
+			assert.match(html, /<link\b[^>]*hreflang="en"/, path);
+			assert.match(html, /<link\b[^>]*hreflang="fr"/, path);
 		}
 		const schemas = [
 			...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)

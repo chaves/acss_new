@@ -23,7 +23,10 @@
 	};
 </script>
 
-<SEO title="ACSS-PSL Institute: Research Seminar" description={m.seo_acss_seminar_description()} />
+<SEO
+	title="{m.acss_seminar_title()} | Institut ACSS-PSL"
+	description={m.seo_acss_seminar_description()}
+/>
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: 'ACSS-PSL Institute Research Seminar',

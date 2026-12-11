@@ -9,6 +9,7 @@
 		buildEventName
 	} from '#lib/seo/schema-utils.js';
 	import * as m from '#lib/paraglide/messages.js';
+	import { generateDescription } from '#lib/helpers/ui.js';
 	import type { PageData } from './$types';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
 
@@ -72,8 +73,8 @@
 </script>
 
 <SEO
-	title="ACSS-PSL: {session.frontmatter.title}"
-	description={seoDescription}
+	title="{m.acss_seminar_title()}: {session.frontmatter.title} | Institut ACSS-PSL"
+	description={generateDescription(seoDescription)}
 	type="article"
 	image={session.frontmatter.image}
 />
@@ -120,7 +121,13 @@
 	</header>
 
 	{#if session.frontmatter.image}
-		<img class="session-image" src={session.frontmatter.image} alt="" />
+		<img
+			class="session-image"
+			src={session.frontmatter.image}
+			alt={session.frontmatter.title}
+			fetchpriority="high"
+			decoding="async"
+		/>
 	{/if}
 
 	<div class="session-section session-content prose">
@@ -223,6 +230,8 @@
 		display: block;
 		width: 100%;
 		height: auto;
+		/* The session visuals are 16:9: the space is reserved before the image loads. */
+		aspect-ratio: 16 / 9;
 		max-height: 26rem;
 		object-fit: cover;
 		border-radius: var(--radius-sm);

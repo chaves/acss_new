@@ -13,13 +13,13 @@
 </script>
 
 <SEO
-	title="Institut ACSS-PSL : {m.public_governance()}"
-	description={m.seo_seminars_description()}
+	title="{m.public_governance()} | Institut ACSS-PSL"
+	description={m.seo_public_governance_description()}
 />
 <StructuredData
 	data={generateCollectionPageSchema({
 		name: m.public_governance(),
-		description: m.seo_seminars_description(),
+		description: m.seo_public_governance_description(),
 		url: '/seminaires/public-governance',
 		items: [...data.seminars_upcoming, ...data.seminars_past]
 			.filter((seminar) => seminar.slug)

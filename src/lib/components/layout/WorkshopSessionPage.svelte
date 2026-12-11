@@ -14,6 +14,7 @@
 	import { workshops, type WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
 	import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
+	import { generateDescription } from '#lib/helpers/ui.js';
 
 	let {
 		seminar,
@@ -65,7 +66,7 @@
 
 <SEO
 	title="{series.titlePrefix}: {seminar.title} | Institut ACSS-PSL"
-	description={seoDescription}
+	description={generateDescription(seoDescription)}
 	type="article"
 	noindex={isPlaceholderTitle(seminar.title)}
 />

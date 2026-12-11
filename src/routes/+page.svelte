@@ -8,6 +8,7 @@
 	import { generateOrganizationSchema, generateWebSiteSchema } from '#lib/seo/schema-utils.js';
 	import { formatDate, getOGLocale, isEnglish } from '#lib/helpers/locale.js';
 	import { formatTime } from '#lib/utils.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -20,11 +21,10 @@
 </script>
 
 <SEO
-	title="Institut ACSS-PSL : Applied Computational Social Sciences"
-	description="Expertise in social sciences research coupled with data science capabilities to increase research relevance, inform decision-making, and foster better collective governance."
+	title={m.seo_home_title()}
+	description={m.seo_home_description()}
 	type="website"
 	locale={currentLocale}
-	keywords="computational social sciences, data science, governance, PSL, research institute"
 />
 
 <StructuredData data={organizationSchema} />
@@ -73,9 +73,10 @@
 	<div class="announcement-card band">
 		<div class="announcement-text">
 			<p class="announcement-badge">{isEn ? badgeEn : badgeFr}</p>
-			<h2 class="announcement-title" {title}>
+			<!-- A paragraph, not a heading: this block comes before the page's h1. -->
+			<p class="announcement-title" {title}>
 				<Link href={detailUrl} class="announcement-title-link">{title}</Link>
-			</h2>
+			</p>
 			{#if presenter}
 				<p class="announcement-presenter">{presenter}</p>
 			{/if}
@@ -95,7 +96,7 @@
 							d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
 						/>
 					</svg>
-					<span>{formatDate(date)}</span>
+					<time datetime={String(date).slice(0, 10)}>{formatDate(date)}</time>
 				</div>
 				{#if time}
 					<div class="detail-item">

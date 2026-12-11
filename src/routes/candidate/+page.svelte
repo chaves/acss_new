@@ -6,7 +6,7 @@
 </script>
 
 <SEO
-	title="Institut ACSS-PSL : {m.recruitments()}"
+	title="{m.recruitments()} | Institut ACSS-PSL"
 	description={m.seo_recruitments_description()}
 />
 

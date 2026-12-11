@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { locales, getLocale, isLocale } from '#lib/paraglide/runtime.js';
 	import { page } from '$app/state';
-	import { browser } from '$app/env';
 
 	interface Props {
 		reduced?: boolean;
@@ -15,25 +14,13 @@
 	let currentLang = $derived(getLocale());
 
 	/**
-	 * Switch to a new language by replacing the language prefix in the URL
-	 * Uses full page reload to ensure CSS and all assets are properly loaded
+	 * The same page in another language: the language prefix of the URL replaced. Real links, so
+	 * crawlers can follow them; data-sveltekit-reload keeps the full page load the switch relied on.
 	 */
-	function switchToLanguage(newLanguage: string) {
-		if (!browser) return;
-
-		const currentPath = page.url.pathname;
-		const [, currentLang, ...pathParts] = currentPath.split('/');
-
-		// Check if the first segment is a language tag
-		const hasLangPrefix = isLocale(currentLang);
-
-		// Build the new path with the new language prefix
-		const newPath = hasLangPrefix
-			? `/${newLanguage}/${pathParts.join('/')}`
-			: `/${newLanguage}${currentPath}`;
-
-		// Use full page reload to ensure CSS is properly loaded
-		window.location.href = newPath;
+	function pathIn(language: string) {
+		const [, first, ...rest] = page.url.pathname.split('/');
+		const path = isLocale(first) ? rest.join('/') : [first, ...rest].join('/');
+		return `/${language}${path ? `/${path}` : ''}`;
 	}
 
 	const labels = {
@@ -51,17 +38,19 @@
 	<!-- Language buttons -->
 	<div class="language-buttons">
 		{#each locales as langTag (langTag)}
-			<button
-				type="button"
-				onclick={() => switchToLanguage(langTag)}
+			<a
+				href={pathIn(langTag)}
+				hreflang={langTag}
+				lang={langTag}
+				data-sveltekit-reload
 				class="lang-button"
 				class:active={currentLang === langTag}
 				class:inactive={currentLang !== langTag}
-				aria-label="Switch to {labels[langTag]}"
-				aria-current={currentLang === langTag ? 'true' : 'false'}
+				aria-label={labels[langTag]}
+				aria-current={currentLang === langTag ? 'true' : undefined}
 			>
 				{shortLabels[langTag]}
-			</button>
+			</a>
 		{/each}
 	</div>
 </div>
@@ -91,6 +80,10 @@
 		font-family: inherit;
 		min-width: 2.5rem;
 		text-align: center;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
 	}
 
 	.lang-button.active {

@@ -5,7 +5,7 @@
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.partners()}" description={m.seo_partners_description()} />
+<SEO title="{m.partners()} | Institut ACSS-PSL" description={m.seo_partners_description()} />
 
 <Breadcrumb title={m.partners()} title_path={m.partners()} />
 

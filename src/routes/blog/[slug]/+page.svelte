@@ -53,7 +53,7 @@
 </script>
 
 <SEO
-	title={`${post.Title} - Institut ACSS-PSL`}
+	title={`${post.Title} | Institut ACSS-PSL`}
 	{description}
 	type="article"
 	url={`/blog/${post.Slug}`}

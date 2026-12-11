@@ -6,7 +6,7 @@
 	import Link from '#lib/components/Link.svelte';
 </script>
 
-<SEO title="Institut ACSS-PSL : {m.training()}" description={m.seo_training_description()} />
+<SEO title="{m.training()} | Institut ACSS-PSL" description={m.seo_training_description()} />
 
 <Breadcrumb title={m.training()} title_path={m.training()} />
 
@@ -15,6 +15,8 @@
 		<Link href="/formation/psl_week_2022">
 			<img
 				src="/images/hackhaton_2022/psl_week.png"
+				width="250"
+				height="250"
 				alt="PSL Week - NLP methods for social sciences"
 				loading="lazy"
 				decoding="async"
@@ -27,6 +29,8 @@
 		<a href={localizeUrl('/formation/hackathon_2022')}>
 			<img
 				src="/images/hackhaton_2022/personnes/image_1.jpeg"
+				width="600"
+				height="600"
 				alt="Hackathon master SIREN"
 				loading="lazy"
 				decoding="async"

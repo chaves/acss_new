@@ -64,7 +64,7 @@
 		</svelte:element>
 		<p class="post-meta">
 			<span class="meta-label">{m.published_at()}</span>
-			<span class="meta-date">{formattedDate}</span>
+			<time class="meta-date" datetime={post.publishedAt}>{formattedDate}</time>
 		</p>
 	</div>
 </article>

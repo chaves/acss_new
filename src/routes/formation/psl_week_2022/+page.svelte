@@ -5,7 +5,7 @@
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 </script>
 
-<SEO title="Institut ACSS-PSL : PSL Week 2022" description={m.seo_psl_week_description()} />
+<SEO title="PSL Week 2022 | Institut ACSS-PSL" description={m.seo_psl_week_description()} />
 
 <Breadcrumb
 	title="PSL Week : NLP for Social Sciences"
@@ -17,6 +17,8 @@
 <div class="reading-page">
 	<img
 		src="/images/psl_week/image_nlp.jpg"
+		width="500"
+		height="357"
 		alt="PSL Week : NLP for Social Sciences"
 		loading="eager"
 		decoding="async"
