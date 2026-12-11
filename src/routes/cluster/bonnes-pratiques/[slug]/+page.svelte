@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
-	import { pageUrl } from '#lib/seo/schema-utils.js';
+	import { ORGANIZATION_ID, pageUrl } from '#lib/seo/schema-utils.js';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import { formatDate } from '#lib/helpers/locale.js';
@@ -52,11 +52,11 @@
 		'@type': 'TechArticle',
 		headline: page.title,
 		description: page.description,
-		url: pageUrl(`${base}/${page.slug}`),
-		inLanguage: 'en',
+		url: pageUrl(`/${data.contentLang}${base}/${page.slug}`),
+		inLanguage: data.contentLang,
 		dateModified: data.updated,
 		isPartOf: { '@type': 'CollectionPage', name: copy.title, url: pageUrl(base) },
-		publisher: { '@type': 'Organization', name: 'Institut ACSS-PSL' }
+		publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Institut ACSS-PSL' }
 	}}
 />
 <Breadcrumb
@@ -87,7 +87,7 @@
 			</nav>
 		{/if}
 
-		<article class="doc-body" lang="en">
+		<article class="doc-body" lang={data.contentLang}>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- documentation rendered by the extranet at build time -->
 			{#key html}<div {@attach copyButtons}>{@html html}</div>{/key}
 		</article>

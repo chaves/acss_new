@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { getLocale, isLocale } from '#lib/paraglide/runtime.js';
+	import { BASE_URL } from '#lib/constants.js';
 	import { pageUrl } from './schema-utils';
 
 	interface Props {
@@ -34,16 +35,29 @@
 		noindex = false
 	}: Props = $props();
 
+	// Untranslated CMS content (posts, seminars, good practices) sets contentLang in its page data: it
+	// is served under both prefixes, but its one canonical URL is the one in its own language.
+	const contentLang = $derived(page.data.contentLang as 'fr' | 'en' | undefined);
+	const withoutLocale = (path: string) => {
+		const segments = path.split('/').filter(Boolean);
+		if (segments.length && isLocale(segments[0])) segments.shift();
+		return segments.length ? `/${segments.join('/')}` : '';
+	};
+
 	// Build full URLs. Without an explicit url/canonical, fall back to the current
 	// route so every page gets a correct canonical without repeating it by hand.
 	// pageUrl adds the locale prefix, which keeps the canonical identical to the
 	// URLs used in the JSON-LD and avoids canonicalising to a redirect.
-	const baseUrl = 'https://acss-dig.psl.eu';
-	const fullUrl = $derived(canonical || pageUrl(url || page.url.pathname));
-	const fullImageUrl = $derived(image.startsWith('http') ? image : `${baseUrl}${image}`);
+	const fullUrl = $derived(
+		canonical ||
+			(contentLang
+				? `${BASE_URL}/${contentLang}${withoutLocale(url || page.url.pathname)}`
+				: pageUrl(url || page.url.pathname))
+	);
+	const fullImageUrl = $derived(image.startsWith('http') ? image : `${BASE_URL}${image}`);
 
-	// Open Graph wants a territory-qualified locale; derive it from the active language.
-	const ogLocale = $derived(locale ?? (getLocale() === 'en' ? 'en_GB' : 'fr_FR'));
+	// Open Graph wants a territory-qualified locale; that of the content when it has its own language.
+	const ogLocale = $derived(locale ?? ((contentLang ?? getLocale()) === 'en' ? 'en_GB' : 'fr_FR'));
 </script>
 
 <svelte:head>

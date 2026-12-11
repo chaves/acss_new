@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	// Body of a workshop session page (NLP, TrEnCE, Political Economy + AI, Digital Regulation),
 	// laid out like an article: dateline, speaker, abstract, slides, workshop notes.
 	// The page itself keeps its SEO, structured data and breadcrumb (which holds the title).
@@ -28,7 +29,7 @@
 	const fileUrl = (file: string | { url: string }) => (typeof file === 'string' ? file : file.url);
 </script>
 
-<article class="session">
+<article class="session" lang={page.data.contentLang}>
 	<header class="session-head">
 		<p class="eyebrow">
 			{isPast

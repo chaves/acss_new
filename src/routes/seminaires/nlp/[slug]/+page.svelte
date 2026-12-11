@@ -5,4 +5,4 @@
 	const { data }: { data: PageData } = $props();
 </script>
 
-<WorkshopSessionPage seminar={data.seminar} workshop="nlp" />
+<WorkshopSessionPage seminar={data.seminar} contentLang={data.contentLang} workshop="nlp" />

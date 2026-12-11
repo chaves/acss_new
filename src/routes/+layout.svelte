@@ -11,6 +11,7 @@
 	import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 	import montserratVariable from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 
+	import { BASE_URL } from '#lib/constants.js';
 	import Navigation from '#lib/components/layout/Navigation.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 
@@ -33,8 +34,6 @@
 	// Make locale reactive
 	let currentLocale = $derived(getLocale());
 
-	const BASE_URL = 'https://acss-dig.psl.eu';
-
 	// Path with the locale segment stripped, so we can rebuild it per language.
 	const pathWithoutLocale = $derived.by(() => {
 		const segments = page.url.pathname.split('/').filter(Boolean);
@@ -44,7 +43,9 @@
 		return segments.length ? `/${segments.join('/')}` : '';
 	});
 
-	// rel="alternate" targets for every locale, plus x-default pointing at the base locale.
+	// rel="alternate" targets for every locale, plus x-default pointing at the base locale. None on
+	// untranslated CMS content (one canonical URL in its own language) nor on error pages.
+	const translated = $derived(!page.data.contentLang && !page.error);
 	const alternates = $derived(
 		locales.map((locale) => ({
 			hreflang: locale,
@@ -57,14 +58,16 @@
 	{#each [serif600, serif400, montserratVariable] as font (font)}
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
 	{/each}
-	{#each alternates as alternate (alternate.hreflang)}
-		<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
-	{/each}
-	<link
-		rel="alternate"
-		hreflang="x-default"
-		href={`${BASE_URL}/${baseLocale}${pathWithoutLocale}`}
-	/>
+	{#if translated}
+		{#each alternates as alternate (alternate.hreflang)}
+			<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+		{/each}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={`${BASE_URL}/${baseLocale}${pathWithoutLocale}`}
+		/>
+	{/if}
 </svelte:head>
 
 <!-- Header / Navigation -->

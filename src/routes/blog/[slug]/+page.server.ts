@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { posts, contentEntries } from '#lib/server/content.js';
 import { error } from '@sveltejs/kit';
+import { detectLang } from '#lib/seo/content-lang.js';
 
 export const prerender = true;
 
@@ -16,7 +17,7 @@ export const load = (async ({ params, setHeaders }) => {
 			throw error(404, `Post not found: ${params.slug}`);
 		}
 
-		return { post: [post] };
+		return { post: [post], contentLang: detectLang(post.Title, post.Content) };
 	} catch (err) {
 		console.error('Error loading post:', err);
 		if ((err as { status?: number }).status === 404) {

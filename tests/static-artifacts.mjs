@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { detectLang } from '../src/lib/seo/content-lang.ts';
 const root = '.svelte-kit/output/prerendered/pages';
 const snapshot = JSON.parse(await readFile('.generated/public-content.json', 'utf8'));
 const practices = JSON.parse(await readFile('.generated/good-practices.json', 'utf8'));
@@ -43,28 +44,57 @@ for (const language of ['fr', 'en']) {
 		['/equipe', null],
 		['/cluster/bonnes-pratiques', null],
 		['/cluster/projets', null],
-		...practices.pages.map((page) => ['/cluster/bonnes-pratiques/' + page.slug, page.title])
+		// Untranslated CMS content: third item, the language of its one canonical URL.
+		...practices.pages.map((page) => [
+			'/cluster/bonnes-pratiques/' + page.slug,
+			page.title,
+			detectLang(page.title, page.html)
+		])
 	];
 	for (const row of snapshot.publications) {
-		if (row.kind === 'POST') expected.push(['/blog/' + row.slug, row.payload.Title]);
+		if (row.kind === 'POST')
+			expected.push([
+				'/blog/' + row.slug,
+				row.payload.Title,
+				detectLang(row.payload.Title, row.payload.Content)
+			]);
 		else if (row.kind === 'SEMINAR' && routes[row.category])
-			expected.push(['/seminaires/' + routes[row.category] + '/' + row.slug, row.payload.title]);
+			expected.push([
+				'/seminaires/' + routes[row.category] + '/' + row.slug,
+				row.payload.title,
+				// Same text as the loaders: title and abstract (plain text or Markdown).
+				detectLang(row.payload.title, (row.payload.abstract || '').replace(/<[^>]*>/g, ' '))
+			]);
 		else if (row.kind === 'AUTHOR' && row.category === 'acss_engineer')
 			expected.push([
 				'/equipe/' + row.slug.trim(),
 				row.payload.FirstName + ' ' + row.payload.LastName
 			]);
 	}
-	for (const [path, title] of expected) {
+	for (const [path, title, contentLang] of expected) {
 		const html = await readFile(join(root, language + path + '.html'), 'utf8');
 		assert.match(html, new RegExp(`<html[^>]*lang="${language}"`), path);
 		const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
-		assert.equal(canonical, 'https://acss-dig.psl.eu/' + language + path, path);
+		assert.equal(
+			canonical,
+			'https://acss-dig.psl.eu/' + (contentLang ?? language) + path,
+			language + path
+		);
 		assert.match(html, /<h1\b/, path);
 		if (title)
 			assert.ok(decode(html.replace(/<[^>]*>/g, ' ')).includes(title), path + ' title in HTML');
-		assert.match(html, /hreflang="en"/, path);
-		assert.match(html, /hreflang="fr"/, path);
+		if (contentLang) {
+			// One URL per untranslated item: no language alternates, its text marked with its language.
+			assert.doesNotMatch(html, /hreflang=/, language + path + ' no hreflang');
+			assert.match(
+				html,
+				new RegExp(`<article\\b[^>]*lang="${contentLang}"`),
+				path + ' content lang'
+			);
+		} else {
+			assert.match(html, /hreflang="en"/, path);
+			assert.match(html, /hreflang="fr"/, path);
+		}
 		const schemas = [
 			...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)
 		];

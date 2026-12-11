@@ -44,7 +44,8 @@
 			location: session.frontmatter.location ? { name: session.frontmatter.location } : undefined,
 			presenter: session.frontmatter.presenter,
 			image: session.frontmatter.image,
-			url: `/seminaires/acss/${session.slug}`
+			// Canonical URL, in the language of the session.
+			url: `/${data.contentLang}/seminaires/acss/${session.slug}`
 		})
 	);
 
@@ -88,7 +89,7 @@
 />
 
 <!-- Laid out like the workshop sessions (SeminarSession.svelte): dateline, body, slides. -->
-<article class="session">
+<article class="session" lang={data.contentLang}>
 	<header class="session-head">
 		{#if session.frontmatter.status}
 			<p class="eyebrow">

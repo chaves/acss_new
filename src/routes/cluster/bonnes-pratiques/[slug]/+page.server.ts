@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
 import { localizePractices, practices } from '#lib/server/practices.js';
 import { getLocale } from '#lib/paraglide/runtime.js';
+import { detectLang } from '#lib/seo/content-lang.js';
 
 export const entries: EntryGenerator = () => practices().pages.map(({ slug }) => ({ slug }));
 
@@ -15,6 +16,7 @@ export const load: PageServerLoad = ({ params }) => {
 		page: { ...pages[index], html: localizePractices(pages[index].html, getLocale()) },
 		updated: revision.date,
 		previous: link(pages[index - 1]),
-		next: link(pages[index + 1])
+		next: link(pages[index + 1]),
+		contentLang: detectLang(pages[index].title, pages[index].html)
 	};
 };

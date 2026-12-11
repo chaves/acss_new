@@ -1,10 +1,18 @@
 import type { RequestHandler } from './$types';
 import { posts, seminars, authors } from '#lib/server/content.js';
 import { practices, PRACTICES_PATH } from '#lib/server/practices.js';
+import { allAcssSessions } from '#lib/server/acss-sessions.js';
+import { BASE_URL } from '#lib/constants.js';
+import { detectLang, type ContentLang } from '#lib/seo/content-lang.js';
 
-const BASE_URL = 'https://acss-dig.psl.eu';
-
-type SitemapPage = { url: string; changefreq: string; priority: number; lastmod?: string };
+/** lang: untranslated CMS content, listed once under its own language (its canonical URL), without alternates. */
+type SitemapPage = {
+	url: string;
+	changefreq: string;
+	priority: number;
+	lastmod?: string;
+	lang?: ContentLang;
+};
 
 // Fixed pages are found from the route files, so a new page is listed without editing this file and a
 // deleted one disappears. Routes with a parameter ([slug]) come from the content below instead.
@@ -44,18 +52,9 @@ const staticPages: SitemapPage[] = Object.keys(routeFiles)
 	.sort()
 	.map((url) => ({ url, ...(settings[url] ?? { changefreq: 'monthly', priority: 0.6 }) }));
 
-// ACSS sessions are local markdown files. import.meta.glob resolves the list at build time,
-// so it also works in the serverless function where src/ is not on disk (unlike fs reads).
-const sessionFiles = import.meta.glob('/src/routes/seminaires/acss/sessions/*.md', {
-	query: '?raw'
-});
-const sessionSlugs = Object.keys(sessionFiles).map((file) =>
-	file.slice(file.lastIndexOf('/') + 1, -'.md'.length)
-);
-
-// Strapi seminar type → route segment (mirrors the type checks in each [slug] loader)
+// Strapi seminar type → route segment (mirrors the type checks in each [slug] loader). ACSS sessions
+// come from allAcssSessions below, which merges the markdown files and the CMS.
 const seminarRoutes: Record<string, string> = {
-	acss: 'acss',
 	nlp: 'nlp',
 	pub: 'public-governance',
 	digitalReg: 'digital-regulation',
@@ -88,7 +87,8 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 					url: `/blog/${post.Slug}`,
 					changefreq: 'monthly',
 					priority: 0.7,
-					lastmod: post.updatedAt || post.publishedAt
+					lastmod: post.updatedAt || post.publishedAt,
+					lang: detectLang(post.Title, post.Content)
 				}))
 			)
 			.catch((error) => {
@@ -103,7 +103,8 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 						url: `/seminaires/${seminarRoutes[seminar.type]}/${seminar.slug}`,
 						changefreq: 'yearly',
 						priority: 0.6,
-						lastmod: (seminar as { updatedAt?: string }).updatedAt
+						lastmod: (seminar as { updatedAt?: string }).updatedAt,
+						lang: detectLang(seminar.title, seminar.abstractText || seminar.abstract)
 					}))
 			)
 			.catch((error) => {
@@ -131,13 +132,20 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 		url: `${PRACTICES_PATH}/${page.slug}`,
 		changefreq: 'monthly',
 		priority: 0.6,
-		lastmod: revision.date
+		lastmod: revision.date,
+		lang: detectLang(page.title, page.html)
 	}));
 
-	const sessionPages = sessionSlugs.map((slug) => ({
-		url: `/seminaires/acss/${slug}`,
+	const sessionPages = (
+		await allAcssSessions().catch((error) => {
+			console.error('Sitemap: failed to read ACSS sessions', error);
+			return [];
+		})
+	).map((session) => ({
+		url: `/seminaires/acss/${session.slug}`,
 		changefreq: 'yearly',
-		priority: 0.6
+		priority: 0.6,
+		lang: detectLang(session.frontmatter.title, session.content)
 	}));
 
 	return [...postPages, ...seminarPages, ...teamPages, ...sessionPages, ...practicePages];
@@ -153,6 +161,13 @@ function generateSitemap(pages: SitemapPage[]) {
 			const lastmod = page.lastmod
 				? `\n    <lastmod>${new Date(page.lastmod).toISOString()}</lastmod>`
 				: '';
+
+			if (page.lang)
+				return `  <url>
+    <loc>${pageUrl(page.lang, page.url)}</loc>${lastmod}
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`;
 
 			// Build alternate links for each language
 			const alternates = languages

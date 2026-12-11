@@ -14,7 +14,11 @@
 	import { workshops, type WorkshopType } from '#lib/data/workshops.js';
 	import type { Seminar } from '#lib/types/index.js';
 
-	let { seminar, workshop }: { seminar: Seminar; workshop: WorkshopType } = $props();
+	let {
+		seminar,
+		workshop,
+		contentLang
+	}: { seminar: Seminar; workshop: WorkshopType; contentLang: 'fr' | 'en' } = $props();
 
 	const series = $derived(workshops[workshop]);
 	const labels: Record<WorkshopType, () => string> = {
@@ -29,6 +33,8 @@
 		seminar.abstractText || `${seminar.presenter} - ${seminar.title}`
 	);
 	const url = $derived(`${series.path}/${seminar.slug}`);
+	// Canonical URL, in the language of the session.
+	const canonicalPath = $derived(`/${contentLang}${url}`);
 
 	const eventSchema = $derived(
 		generateEventSchema({
@@ -42,7 +48,7 @@
 				'externalLink' in series && workshop === 'pub' ? series.externalLink.url : undefined,
 			location: seminar.location ? { name: seminar.location } : undefined,
 			presenter: seminar.presenter,
-			url
+			url: canonicalPath
 		})
 	);
 

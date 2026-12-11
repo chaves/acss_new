@@ -10,7 +10,7 @@
 		generateArticleSchema,
 		generateBreadcrumbSchema
 	} from '#lib/seo/schema-utils.js';
-	import { formatDate, getOGLocale } from '#lib/helpers/locale.js';
+	import { formatDate } from '#lib/helpers/locale.js';
 	import { generateDescription } from '#lib/helpers/ui.js';
 	import { getImageUrl } from '#lib/services/media.js';
 	import { marked } from 'marked';
@@ -33,7 +33,9 @@
 			modifiedAt: post.updatedAt,
 			image: imageUrl,
 			authors: post.authors,
-			url: `/blog/${post.Slug}`
+			// Canonical URL, in the language of the post.
+			url: `/${data.contentLang}/blog/${post.Slug}`,
+			inLanguage: data.contentLang
 		})
 	);
 
@@ -48,7 +50,6 @@
 	// Derived reactive values
 	let contentHtml = $derived(localizeSiteLinks(marked(post.Content) as string));
 	let localizedPublishedAt = $derived(formatDate(post.publishedAt));
-	let ogLocale = $derived(getOGLocale());
 </script>
 
 <SEO
@@ -60,7 +61,6 @@
 	author={post.authors?.map(authorName).filter(Boolean).join(', ') || 'Institut ACSS-PSL'}
 	publishedTime={post.publishedAt}
 	modifiedTime={post.updatedAt}
-	locale={ogLocale}
 />
 
 <StructuredData data={articleSchema} />
@@ -74,7 +74,7 @@
 	link_text="blog"
 	publishedAt={localizedPublishedAt}
 />
-<article class="article-shell">
+<article class="article-shell" lang={data.contentLang}>
 	{#if post.Image}
 		<div class="article-image">
 			<OptimizedImage
