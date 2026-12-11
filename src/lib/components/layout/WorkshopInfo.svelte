@@ -100,54 +100,68 @@
 	}
 
 	.workshop-info.section h3 {
-		@apply mb-3 text-lg font-semibold text-gray-800;
+		margin-bottom: 0.75rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: rgb(31 41 55);
 	}
 
 	p {
-		@apply my-2 text-gray-600;
+		margin-top: 0.5rem;
+		margin-bottom: 0.5rem;
+		color: rgb(75 85 99);
 	}
 
 	.schedule {
-		@apply mt-4 rounded-lg bg-white/50 p-3;
+		margin-top: 1rem;
+		border-radius: 0.5rem;
+		background-color: rgb(255 255 255 / 0.5);
+		padding: 0.75rem;
 	}
 
 	.workshop-info.card .schedule {
-		@apply mt-2 rounded-none bg-transparent p-0;
+		margin-top: 0.5rem;
+		border-radius: 0px;
+		background-color: transparent;
+		padding: 0px;
 	}
 
 	.registration {
-		@apply mt-2;
+		margin-top: 0.5rem;
 	}
 
 	.registration a {
-		@apply text-blue-600;
+		color: rgb(29 71 150);
 	}
 
 	.external-link {
-		@apply mt-2;
+		margin-top: 0.5rem;
 	}
 
 	.external-link a {
-		@apply text-blue-600;
+		color: rgb(29 71 150);
 	}
 
 	.custom-registration {
-		@apply mt-4;
+		margin-top: 1rem;
 	}
 
 	.custom-registration p {
-		@apply my-2;
+		margin-top: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.custom-registration a {
-		@apply text-blue-600;
+		color: rgb(29 71 150);
 	}
 
 	.registration-page {
-		@apply mt-3 italic text-gray-500;
+		margin-top: 0.75rem;
+		font-style: italic;
+		color: rgb(107 114 128);
 	}
 
 	.registration-page a {
-		@apply text-blue-600;
+		color: rgb(29 71 150);
 	}
 </style>

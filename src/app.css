@@ -4,9 +4,10 @@
 @import '@fontsource/source-serif-4/600.css';
 @import '@fontsource/source-serif-4/700.css';
 @import '@fontsource/source-serif-4/400-italic.css';
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import './lib/styles/legacy/tailwind-base.css';
+@import './lib/styles/legacy/tailwind-components.css';
+@import './lib/styles/components.css';
+@import './lib/styles/legacy/tailwind-utilities.css';
 
 /* ============================================
    DESIGN SYSTEM - ACSS-PSL Institute
@@ -74,163 +75,6 @@
 /* ============================================
    COMPONENT LAYER
    ============================================ */
-
-@layer components {
-	.drop-down-menu {
-		@apply invisible absolute left-0 mt-14 w-max rounded-lg border border-blueGray-200 bg-white py-4 opacity-0 shadow-sm transition-all duration-500 group-hover:visible group-hover:mt-4 group-hover:opacity-100;
-	}
-
-	/* Card System */
-	.card {
-		@apply rounded-lg bg-white p-6;
-		box-shadow: none;
-		border: 1px solid rgba(74, 108, 170, 0.08);
-		transition: all var(--transition-base);
-	}
-
-	.card:hover {
-		border-color: rgba(74, 108, 170, 0.2);
-	}
-
-	.card-flat {
-		@apply rounded-lg bg-white p-6;
-		border: 1px solid rgba(74, 108, 170, 0.1);
-	}
-
-	.card-gradient {
-		@apply rounded-lg p-6;
-		background: var(--gradient-brand-soft);
-	}
-
-	/* Featured card with gradient border */
-	.card-featured {
-		@apply relative rounded-lg bg-white p-6;
-	}
-
-	.card-featured::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: var(--radius-lg);
-		padding: 2px;
-		background: var(--gradient-brand);
-		-webkit-mask:
-			linear-gradient(#fff 0 0) content-box,
-			linear-gradient(#fff 0 0);
-		mask-composite: exclude;
-		-webkit-mask-composite: xor;
-		pointer-events: none;
-	}
-
-	/* Button System */
-	.btn {
-		@apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-semibold;
-		transition: all var(--transition-base);
-	}
-
-	.btn-primary {
-		background: var(--acss-blue-dark);
-		color: white;
-	}
-
-	.btn-primary:hover {
-		background: var(--color-heading);
-	}
-
-	.btn-secondary {
-		@apply border-2 bg-transparent;
-		border-color: var(--acss-red);
-		color: var(--acss-red);
-	}
-
-	.btn-secondary:hover {
-		background: var(--acss-red);
-		color: white;
-	}
-
-	/* Eyebrow: small spaced capitals above a heading */
-	.eyebrow {
-		margin: 0 0 0.5rem;
-		color: var(--acss-red-dark);
-		font-family: var(--font-body);
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		line-height: 1.4;
-		text-transform: uppercase;
-	}
-
-	/* Accent Line */
-	.accent-line {
-		height: 4px;
-		background: var(--gradient-brand);
-		border-radius: 2px;
-	}
-
-	.accent-line-sm {
-		height: 3px;
-		width: 60px;
-		background: var(--gradient-brand);
-		border-radius: 2px;
-	}
-
-	/* Highlight Box */
-	.highlight-box {
-		background: var(--gradient-brand-soft);
-		border-left: 4px solid var(--acss-blue);
-		padding: 1.5rem 2rem;
-		border-radius: 0 1rem 1rem 0;
-		margin: 2rem 0;
-	}
-
-	/* Statistics */
-	.stat-number {
-		font-family: var(--font-heading);
-		font-size: 3rem;
-		font-weight: 600;
-		background: var(--gradient-brand);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
-	}
-
-	.stat-label {
-		color: var(--color-muted);
-		font-size: 0.875rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		margin-top: 0.5rem;
-	}
-
-	/* Hero Gradients */
-	.hero-gradient {
-		background: var(--gradient-brand-soft);
-	}
-
-	.hero-gradient-strong {
-		background: var(--gradient-brand);
-		color: white;
-	}
-
-	/* Pattern backgrounds */
-	.pattern-dots {
-		background-image: radial-gradient(var(--acss-blue) 1px, transparent 1px);
-		background-size: 20px 20px;
-		opacity: 0.05;
-	}
-
-	/* Partner logo styling */
-	.partner-logo {
-		filter: grayscale(100%);
-		opacity: 0.6;
-		transition: all var(--transition-base);
-	}
-
-	.partner-logo:hover {
-		filter: grayscale(0%);
-		opacity: 1;
-	}
-}
 
 /* ============================================
    TYPOGRAPHY
@@ -408,15 +252,42 @@ nav li.has-child::after {
    ============================================ */
 
 .error {
-	@apply my-3 rounded-lg bg-red-500 p-3 text-white shadow-md shadow-red-500/50 hover:bg-red-600 hover:shadow-none;
+	margin-top: 0.75rem;
+	margin-bottom: 0.75rem;
+	border-radius: 0.5rem;
+	background-color: rgb(239 68 68);
+	padding: 0.75rem;
+	color: rgb(255 255 255);
+	box-shadow:
+		0 4px 6px -1px rgb(239 68 68 / 0.5),
+		0 2px 4px -1px rgb(239 68 68 / 0.5);
+}
+.error:hover {
+	background-color: rgb(220 38 38);
+	box-shadow: 0 0 #0000;
 }
 
 .help {
-	@apply text-sm italic text-slate-500;
+	font-size: 0.875rem;
+	font-style: italic;
+	color: rgb(100 116 139);
 }
 
 .submit {
-	@apply rounded-lg bg-blue-500 px-4 py-2 text-white shadow-md shadow-blue-500/50 hover:bg-blue-600 hover:shadow-none;
+	border-radius: 0.5rem;
+	background-color: rgb(74 108 170);
+	padding-left: 1rem;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	color: rgb(255 255 255);
+	box-shadow:
+		0 4px 6px -1px rgb(74 108 170 / 0.5),
+		0 2px 4px -1px rgb(74 108 170 / 0.5);
+}
+.submit:hover {
+	background-color: rgb(29 71 150);
+	box-shadow: 0 0 #0000;
 }
 
 /* ============================================
@@ -564,22 +435,26 @@ nav li.has-child::after {
 
 .equipe-bio h3,
 .blogPost h3 {
-	@apply mb-3 font-semibold;
+	margin-bottom: 0.75rem;
+	font-weight: 600;
 	font-family: var(--font-heading);
 	color: var(--acss-blue-dark);
 }
 
 .equipe-bio h3:not(:first-child) {
-	@apply mt-6;
+	margin-top: 1.5rem;
 }
 
 .blogPost ul li,
 .equipe-bio ul li {
-	@apply my-3 ml-6 list-disc;
+	margin-top: 0.75rem;
+	margin-bottom: 0.75rem;
+	margin-left: 1.5rem;
+	list-style-type: disc;
 }
 
 .blogPost p {
-	@apply mb-4;
+	margin-bottom: 1rem;
 }
 
 /* ============================================

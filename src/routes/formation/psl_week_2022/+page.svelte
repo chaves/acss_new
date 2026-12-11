@@ -79,18 +79,33 @@
 
 <style lang="postcss">
 	h2 {
-		@apply mt-6 font-semibold;
+		margin-top: 1.5rem;
+		font-weight: 600;
 	}
 
 	h2 ~ p,
 	h2 ~ ul {
-		@apply ml-6;
+		margin-left: 1.5rem;
 	}
 	p,
 	ul {
-		@apply mt-2;
+		margin-top: 0.5rem;
 	}
 	img {
-		@apply float-right ml-6 hidden rounded-lg border border-gray-200 bg-white shadow lg:block;
+		float: right;
+		margin-left: 1.5rem;
+		display: none;
+		border-radius: 0.5rem;
+		border-width: 1px;
+		border-color: rgb(229 231 235);
+		background-color: rgb(255 255 255);
+		box-shadow:
+			0px 2px 4px rgba(148, 163, 184, 0.05),
+			0px 6px 24px rgba(235, 238, 251, 0.4);
+	}
+	@media (min-width: 1024px) {
+		img {
+			display: block;
+		}
 	}
 </style>

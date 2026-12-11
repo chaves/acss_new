@@ -1,0 +1,192 @@
+/* Shared components: cards, buttons, menus. */
+.drop-down-menu {
+	visibility: hidden;
+	position: absolute;
+	left: 0px;
+	margin-top: 3.5rem;
+	width: max-content;
+	border-radius: 0.5rem;
+	border-width: 1px;
+	border-color: rgb(226 232 240);
+	background-color: rgb(255 255 255);
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+	opacity: 0;
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	transition-property: all;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 500ms;
+}
+.group:hover .drop-down-menu {
+	visibility: visible;
+	margin-top: 1rem;
+	opacity: 1;
+}
+
+/* Card System */
+.card {
+	border-radius: 0.5rem;
+	background-color: rgb(255 255 255);
+	padding: 1.5rem;
+	box-shadow: none;
+	border: 1px solid rgba(74, 108, 170, 0.08);
+	transition: all var(--transition-base);
+}
+
+.card:hover {
+	border-color: rgba(74, 108, 170, 0.2);
+}
+
+.card-flat {
+	border-radius: 0.5rem;
+	background-color: rgb(255 255 255);
+	padding: 1.5rem;
+	border: 1px solid rgba(74, 108, 170, 0.1);
+}
+
+.card-gradient {
+	border-radius: 0.5rem;
+	padding: 1.5rem;
+	background: var(--gradient-brand-soft);
+}
+
+/* Featured card with gradient border */
+.card-featured {
+	position: relative;
+	border-radius: 0.5rem;
+	background-color: rgb(255 255 255);
+	padding: 1.5rem;
+}
+
+.card-featured::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius-lg);
+	padding: 2px;
+	background: var(--gradient-brand);
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	mask-composite: exclude;
+	-webkit-mask-composite: xor;
+	pointer-events: none;
+}
+
+/* Button System */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0.5rem;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
+	font-weight: 600;
+	transition: all var(--transition-base);
+}
+
+.btn-primary {
+	background: var(--acss-blue-dark);
+	color: white;
+}
+
+.btn-primary:hover {
+	background: var(--color-heading);
+}
+
+.btn-secondary {
+	border-width: 2px;
+	background-color: transparent;
+	border-color: var(--acss-red);
+	color: var(--acss-red);
+}
+
+.btn-secondary:hover {
+	background: var(--acss-red);
+	color: white;
+}
+
+/* Eyebrow: small spaced capitals above a heading */
+.eyebrow {
+	margin: 0 0 0.5rem;
+	color: var(--acss-red-dark);
+	font-family: var(--font-body);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+/* Accent Line */
+.accent-line {
+	height: 4px;
+	background: var(--gradient-brand);
+	border-radius: 2px;
+}
+
+.accent-line-sm {
+	height: 3px;
+	width: 60px;
+	background: var(--gradient-brand);
+	border-radius: 2px;
+}
+
+/* Highlight Box */
+.highlight-box {
+	background: var(--gradient-brand-soft);
+	border-left: 4px solid var(--acss-blue);
+	padding: 1.5rem 2rem;
+	border-radius: 0 1rem 1rem 0;
+	margin: 2rem 0;
+}
+
+/* Statistics */
+.stat-number {
+	font-family: var(--font-heading);
+	font-size: 3rem;
+	font-weight: 600;
+	background: var(--gradient-brand);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.stat-label {
+	color: var(--color-muted);
+	font-size: 0.875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-top: 0.5rem;
+}
+
+/* Hero Gradients */
+.hero-gradient {
+	background: var(--gradient-brand-soft);
+}
+
+.hero-gradient-strong {
+	background: var(--gradient-brand);
+	color: white;
+}
+
+/* Pattern backgrounds */
+.pattern-dots {
+	background-image: radial-gradient(var(--acss-blue) 1px, transparent 1px);
+	background-size: 20px 20px;
+	opacity: 0.05;
+}
+
+/* Partner logo styling */
+.partner-logo {
+	filter: grayscale(100%);
+	opacity: 0.6;
+	transition: all var(--transition-base);
+}
+
+.partner-logo:hover {
+	filter: grayscale(0%);
+	opacity: 1;
+}

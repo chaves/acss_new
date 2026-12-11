@@ -137,12 +137,18 @@
 	}
 
 	ol {
-		@apply mt-6 mb-2 text-lg;
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
+		font-size: 1.125rem;
 	}
 	ul li {
-		@apply my-3 ml-9 list-disc;
+		margin-top: 0.75rem;
+		margin-bottom: 0.75rem;
+		margin-left: 2.25rem;
+		list-style-type: disc;
 	}
 	a {
-		@apply font-semibold text-blue-dark;
+		font-weight: 600;
+		color: rgb(21 115 161);
 	}
 </style>

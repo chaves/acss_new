@@ -58,10 +58,10 @@
 	}
 
 	h2.past-title {
-		@apply mt-10;
+		margin-top: 2.5rem;
 	}
 
 	.sessions-grid {
-		@apply grid;
+		display: grid;
 	}
 </style>

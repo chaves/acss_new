@@ -205,15 +205,17 @@
 	}
 
 	.description p {
-		@apply my-2;
+		margin-top: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.description ul {
-		@apply ml-5 list-decimal;
+		margin-left: 1.25rem;
+		list-style-type: decimal;
 	}
 
 	.description ul li {
-		@apply mt-2;
+		margin-top: 0.5rem;
 	}
 
 	.description a {
@@ -228,7 +230,7 @@
 
 	/* Sections */
 	.sessions-section {
-		@apply mb-12;
+		margin-bottom: 3rem;
 	}
 
 	.section-title {
@@ -246,7 +248,13 @@
 
 	/* Upcoming Sessions Grid */
 	.sessions-grid {
-		@apply grid gap-6 md:grid-cols-2;
+		display: grid;
+		gap: 1.5rem;
+	}
+	@media (min-width: 768px) {
+		.sessions-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	.session-card {
@@ -265,31 +273,47 @@
 	}
 
 	.session-link {
-		@apply block;
+		display: block;
 	}
 
 	.session-image {
-		@apply aspect-video overflow-hidden;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
 	}
 
 	.session-image img {
-		@apply h-full w-full object-cover;
+		height: 100%;
+		width: 100%;
+		object-fit: cover;
 	}
 
 	.session-body {
-		@apply p-6;
+		padding: 1.5rem;
 	}
 
 	.session-header {
-		@apply mb-3 flex items-start justify-between gap-3;
+		margin-bottom: 0.75rem;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem;
 	}
 
 	.session-title {
-		@apply flex-1 text-lg font-semibold text-blueGray-700;
+		flex: 1 1 0%;
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: rgb(51 65 85);
 	}
 
 	.status-badge {
-		@apply rounded-full px-3 py-1 text-xs font-semibold;
+		border-radius: 9999px;
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+		padding-top: 0.25rem;
+		padding-bottom: 0.25rem;
+		font-size: 0.75rem;
+		font-weight: 600;
 	}
 
 	.status-badge.upcoming {
@@ -299,23 +323,34 @@
 	}
 
 	.session-meta {
-		@apply mb-4 flex flex-wrap gap-3 text-sm text-blueGray-600;
+		margin-bottom: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		font-size: 0.875rem;
+		color: rgb(71 85 105);
 	}
 
 	.meta-item {
-		@apply flex items-center gap-1;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
 	}
 
 	.meta-icon {
-		@apply h-4 w-4;
+		height: 1rem;
+		width: 1rem;
 	}
 
 	.session-excerpt {
-		@apply mb-3 text-sm leading-relaxed text-blueGray-600;
+		margin-bottom: 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.625;
+		color: rgb(71 85 105);
 	}
 
 	.read-more {
-		@apply font-semibold;
+		font-weight: 600;
 		color: #b6467c;
 		transition: all 0.2s ease;
 	}
@@ -326,7 +361,10 @@
 
 	/* Past Sessions List */
 	.sessions-list {
-		@apply space-y-4;
+	}
+	.sessions-list > :not([hidden]) ~ :not([hidden]) {
+		margin-top: calc(1rem * calc(1 - 0));
+		margin-bottom: calc(1rem * 0);
 	}
 
 	.session-item {
@@ -339,15 +377,22 @@
 	}
 
 	.session-item-link {
-		@apply flex gap-4;
+		display: flex;
+		gap: 1rem;
 	}
 
 	.session-item-thumbnail {
-		@apply h-24 w-32 flex-shrink-0 overflow-hidden rounded;
+		height: 6rem;
+		width: 8rem;
+		flex-shrink: 0;
+		overflow: hidden;
+		border-radius: 0.25rem;
 	}
 
 	.session-item-thumbnail img {
-		@apply h-full w-full object-cover;
+		height: 100%;
+		width: 100%;
+		object-fit: cover;
 	}
 
 	.session-item-content {
@@ -356,19 +401,34 @@
 	}
 
 	.session-item-header {
-		@apply mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between;
+		margin-bottom: 0.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	@media (min-width: 768px) {
+		.session-item-header {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
 	}
 
 	.session-item-title {
-		@apply text-base font-semibold text-blueGray-700;
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgb(51 65 85);
 	}
 
 	.session-item-date {
-		@apply text-sm text-blueGray-500;
+		font-size: 0.875rem;
+		color: rgb(100 116 139);
 	}
 
 	.session-item-excerpt {
-		@apply text-sm leading-relaxed text-blueGray-600;
+		font-size: 0.875rem;
+		line-height: 1.625;
+		color: rgb(71 85 105);
 		overflow-wrap: anywhere;
 	}
 </style>

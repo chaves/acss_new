@@ -90,6 +90,6 @@
 
 <style lang="postcss">
 	p {
-		@apply mb-6;
+		margin-bottom: 1.5rem;
 	}
 </style>
