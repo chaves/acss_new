@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The few icons of the site, as inline SVG (paths from Flowbite Icons, MIT).
 	// Default size 1.25rem; a class from the caller sets another size or colour.
-	type Name = 'chevron-down' | 'close' | 'bars' | 'linkedin';
+	type Name = 'chevron-down' | 'close' | 'bars' | 'linkedin' | 'document';
 	let { name, class: className = '' }: { name: Name; class?: string } = $props();
 </script>
 
@@ -34,6 +34,13 @@
 			stroke-linecap="round"
 			stroke-width="2"
 			d="M5 7h14M5 12h14M5 17h14"
+		/>
+	{:else if name === 'document'}
+		<path
+			stroke="currentColor"
+			stroke-linejoin="round"
+			stroke-width="2"
+			d="M10 3v4a1 1 0 0 1-1 1H5m4 10v-2m3 2v-6m3 6v-3m4-11v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z"
 		/>
 	{:else}
 		<path

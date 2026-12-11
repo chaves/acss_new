@@ -5,6 +5,8 @@ export type LinkedinPost = {
 	date: string; // ISO date (YYYY-MM-DD)
 	text: string;
 	image: { src: string; alt: string } | null;
+	/** A PDF shared in the post, copied into the site. */
+	document?: { src: string; title: string } | null;
 };
 
 const snapshots = import.meta.glob('/.generated/linkedin-posts.json', {

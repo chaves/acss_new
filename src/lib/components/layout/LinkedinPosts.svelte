@@ -28,7 +28,7 @@
 			<li class="linkedin-post">
 				{#if post.image}
 					<img
-						class="linkedin-image"
+						class={['linkedin-image', post.document && 'linkedin-page']}
 						src={post.image.src}
 						alt={post.image.alt}
 						loading="lazy"
@@ -37,6 +37,12 @@
 				{/if}
 				<time class="linkedin-date" datetime={post.date}>{formatDate(post.date)}</time>
 				<p class="linkedin-text">{post.text}</p>
+				{#if post.document}
+					<a class="linkedin-document" href={post.document.src} target="_blank" rel="noopener">
+						<Icon name="document" class="linkedin-document-icon" />
+						<span>{post.document.title || 'Document'} <small>(PDF)</small></span>
+					</a>
+				{/if}
 				<a class="linkedin-link" href={post.url} target="_blank" rel="noopener noreferrer">
 					{isEn ? 'Read on LinkedIn' : 'Lire sur LinkedIn'}
 					<span class="sr-only">{isEn ? '(opens LinkedIn)' : '(ouvre LinkedIn)'}</span>
@@ -126,6 +132,12 @@
 		border-radius: 0.375rem;
 	}
 
+	/* First page of a PDF: show its top, where the title is */
+	.linkedin-page {
+		object-position: top;
+		border: 1px solid var(--border-color, #e2e8f0);
+	}
+
 	.linkedin-date {
 		color: var(--color-muted, #64748b);
 		font-size: 0.75rem;
@@ -144,6 +156,29 @@
 		line-height: 1.55;
 		white-space: pre-line;
 		overflow-wrap: anywhere;
+	}
+
+	.linkedin-document {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		align-self: flex-start;
+		color: var(--acss-blue-dark, #1d4796);
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.linkedin-document small {
+		font-weight: 500;
+		color: var(--color-muted, #5b6474);
+	}
+
+	.linkedin-document :global(.linkedin-document-icon) {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
 	}
 
 	.linkedin-link {
