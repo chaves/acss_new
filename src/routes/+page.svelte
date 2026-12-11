@@ -8,7 +8,6 @@
 	import { generateOrganizationSchema, generateWebSiteSchema } from '#lib/seo/schema-utils.js';
 	import { formatDate, getOGLocale, isEnglish } from '#lib/helpers/locale.js';
 	import { formatTime } from '#lib/utils.js';
-	import Icon from '#lib/components/Icon.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -279,40 +278,18 @@
 		</figure>
 	</div>
 
+	<!-- Latest posts of the ACSS LinkedIn page, read at build time through the extranet -->
+	{#if data.linkedin.length > 0}
+		<LinkedinPosts posts={data.linkedin} />
+	{/if}
+
 	<!-- Blog Card -->
-	<div class="blog-card band">
+	<div class="blog-card band band-white">
 		<div class="blog-card-header">
 			<h2 class="section-title">
 				<span class="title-text">Blog</span>
 				<span class="title-accent"></span>
 			</h2>
-			<a
-				href="https://www.linkedin.com/company/acss-psl"
-				class="linkedin-card"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="LinkedIn ACSS-PSL"
-			>
-				<Icon name="linkedin" class="linkedin-icon" />
-				<span>
-					<strong>LinkedIn</strong>
-					<small>ACSS-PSL</small>
-				</span>
-				<svg
-					class="linkedin-arrow"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-					aria-hidden="true"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M7 17L17 7M7 7h10v10"
-					/>
-				</svg>
-			</a>
 		</div>
 
 		{#if data.posts.length > 0}
@@ -344,15 +321,10 @@
 	</div>
 </div>
 
-<!-- Latest posts of the ACSS LinkedIn page, read at build time through the extranet -->
-{#if data.linkedin.length > 0}
-	<LinkedinPosts posts={data.linkedin} />
-{/if}
-
 <!-- Seminars Section - Full Width (hidden if no upcoming seminars) -->
 {#if data.seminars.length > 0}
 	<div class="seminars-wrapper">
-		<div class="seminars-card band band-white">
+		<div class="seminars-card band">
 			<h2 class="section-title">
 				<span class="title-text">
 					{isEn ? 'Next sessions' : 'Sessions suivantes'}
@@ -677,10 +649,6 @@
 	}
 
 	.blog-card-header {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: start;
-		gap: 1.5rem;
 		margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
 	}
 
@@ -692,49 +660,6 @@
 	.blog-card-header .title-text {
 		font-size: clamp(1.875rem, 3vw, 2.5rem);
 		line-height: 1.1;
-	}
-
-	.linkedin-card {
-		display: inline-grid;
-		grid-template-columns: auto auto auto;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 2.75rem;
-		color: var(--acss-blue-dark, #1d4796);
-		text-decoration: none;
-	}
-
-	.linkedin-card:hover {
-		color: var(--acss-red-dark, #9a3d65);
-	}
-
-	.linkedin-card :global(.linkedin-icon) {
-		width: 1.25rem;
-		height: 1.25rem;
-	}
-
-	.linkedin-card span {
-		display: flex;
-		flex-direction: column;
-		line-height: 1.1;
-	}
-
-	.linkedin-card strong {
-		font-family: var(--font-heading);
-		font-size: 0.95rem;
-	}
-
-	.linkedin-card small {
-		margin-top: 0.2rem;
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		color: var(--color-muted, #64748b);
-	}
-
-	.linkedin-arrow {
-		width: 1rem;
-		height: 1rem;
 	}
 
 	.section-title {
@@ -797,20 +722,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.blog-card-header {
-			grid-template-columns: 1fr;
-			gap: 1rem;
-		}
-
-		.blog-card-header .title-accent {
-			display: none;
-		}
-
-		.linkedin-card {
-			width: 100%;
-			grid-template-columns: auto 1fr auto;
-		}
-
 		.home-publication-grid {
 			grid-template-columns: 1fr;
 		}

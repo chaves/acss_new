@@ -48,7 +48,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const routes = globSync('fr/**/*.html', { cwd: pages })
+const routes = globSync(['fr.html', 'fr/**/*.html'], { cwd: pages })
 	.map((file) => '/' + file.replace(/\.html$/, '').replace(/\/index$/, ''))
 	.filter((route) => route.includes(filter))
 	.sort();

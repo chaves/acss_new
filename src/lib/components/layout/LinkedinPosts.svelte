@@ -11,7 +11,7 @@
 	<div class="linkedin-header">
 		<h2 class="linkedin-title" id="linkedin-title">
 			<Icon name="linkedin" class="linkedin-title-icon" />
-			<span>{isEn ? 'A growing community' : 'Une communauté qui grandit'}</span>
+			<span>{isEn ? 'On LinkedIn' : 'Sur LinkedIn'}</span>
 		</h2>
 		<a
 			class="linkedin-follow"
@@ -94,11 +94,18 @@
 
 	.linkedin-list {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-		gap: 1rem;
+		/* Three posts on the home page: three columns, like the blog cards below */
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1rem, 2vw, 1.5rem);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	@media (max-width: 767px) {
+		.linkedin-list {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.linkedin-post {
