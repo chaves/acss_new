@@ -20,8 +20,6 @@ export const reroute: Reroute = ({ url }) => {
 		pathname.startsWith('/favicon') ||
 		pathname.startsWith('/apple-touch-icon') ||
 		pathname.startsWith('/site.webmanifest') ||
-		pathname.startsWith('/browserconfig.xml') ||
-		pathname.startsWith('/safari-pinned-tab.svg') ||
 		pathname.startsWith('/robots.txt') ||
 		pathname.startsWith('/sitemap.xml') ||
 		pathname.match(/^\/.*\.(ico|png|svg|xml|webmanifest|txt)$/)

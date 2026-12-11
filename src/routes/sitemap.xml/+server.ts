@@ -6,14 +6,12 @@ import { BASE_URL } from '#lib/constants.js';
 import { detectLang, type ContentLang } from '#lib/seo/content-lang.js';
 import { isPlaceholderTitle } from '#lib/helpers/seminar.js';
 
-/** lang: untranslated CMS content, listed once under its own language (its canonical URL), without alternates. */
-type SitemapPage = {
-	url: string;
-	changefreq: string;
-	priority: number;
-	lastmod?: string;
-	lang?: ContentLang;
-};
+/**
+ * lastmod only when the content gives a real modification date (Google ignores changefreq and priority, and
+ * distrusts a lastmod that changes at every build). lang: untranslated CMS content, listed once under its
+ * own language (its canonical URL), without alternates.
+ */
+type SitemapPage = { url: string; lastmod?: string; lang?: ContentLang };
 
 // Fixed pages are found from the route files, so a new page is listed without editing this file and a
 // deleted one disappears. Routes with a parameter ([slug]) come from the content below instead.
@@ -21,37 +19,13 @@ const routeFiles = import.meta.glob('/src/routes/**/+page.svelte');
 const EXCLUDED = new Set<string>([
 	// Add here a fixed page that must not be indexed.
 ]);
-// Priority and change frequency of the pages that differ from the default (0.6, monthly).
-const settings: Record<string, Omit<SitemapPage, 'url'>> = {
-	'/': { changefreq: 'weekly', priority: 1.0 },
-	'/blog': { changefreq: 'daily', priority: 0.9 },
-	'/seminaires': { changefreq: 'weekly', priority: 0.9 },
-	'/seminaires/acss': { changefreq: 'weekly', priority: 0.9 },
-	'/seminaires/nlp': { changefreq: 'weekly', priority: 0.8 },
-	'/seminaires/public-governance': { changefreq: 'weekly', priority: 0.8 },
-	'/seminaires/digital-regulation': { changefreq: 'weekly', priority: 0.8 },
-	'/seminaires/trence': { changefreq: 'weekly', priority: 0.8 },
-	'/projets': { changefreq: 'weekly', priority: 0.8 },
-	'/mission': { changefreq: 'monthly', priority: 0.8 },
-	'/cluster': { changefreq: 'monthly', priority: 0.8 },
-	'/equipe': { changefreq: 'monthly', priority: 0.8 },
-	'/cluster/projets': { changefreq: 'weekly', priority: 0.7 },
-	'/cluster/bonnes-pratiques': { changefreq: 'monthly', priority: 0.7 },
-	'/partenariats': { changefreq: 'monthly', priority: 0.7 },
-	'/formation': { changefreq: 'monthly', priority: 0.7 },
-	'/formation/hackathon_2022': { changefreq: 'yearly', priority: 0.5 },
-	'/formation/psl_week_2022': { changefreq: 'yearly', priority: 0.5 },
-	'/donnees': { changefreq: 'yearly', priority: 0.6 },
-	'/donnees/credit_series': { changefreq: 'yearly', priority: 0.6 },
-	'/lettre-d-information': { changefreq: 'yearly', priority: 0.5 }
-};
 const staticPages: SitemapPage[] = Object.keys(routeFiles)
 	.map((file) => file.slice('/src/routes'.length, -'/+page.svelte'.length) || '/')
 	// Group names like (app) are not part of the URL; parameter routes are listed from the content.
 	.map((route) => route.replace(/\/\([^)]+\)/g, '') || '/')
 	.filter((route) => !route.includes('[') && !EXCLUDED.has(route))
 	.sort()
-	.map((url) => ({ url, ...(settings[url] ?? { changefreq: 'monthly', priority: 0.6 }) }));
+	.map((url) => ({ url }));
 
 // Strapi seminar type → route segment (mirrors the type checks in each [slug] loader). ACSS sessions
 // come from allAcssSessions below, which merges the markdown files and the CMS.
@@ -86,8 +60,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 			.then((items) =>
 				items.map((post) => ({
 					url: `/blog/${post.Slug}`,
-					changefreq: 'monthly',
-					priority: 0.7,
 					lastmod: post.updatedAt || post.publishedAt,
 					lang: detectLang(post.Title, post.Content)
 				}))
@@ -105,8 +77,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 					)
 					.map((seminar) => ({
 						url: `/seminaires/${seminarRoutes[seminar.type]}/${seminar.slug}`,
-						changefreq: 'yearly',
-						priority: 0.6,
 						lastmod: (seminar as { updatedAt?: string }).updatedAt,
 						lang: detectLang(seminar.title, seminar.abstractText || seminar.abstract)
 					}))
@@ -120,8 +90,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 			.then((items) =>
 				items.map((member) => ({
 					url: `/equipe/${member.Slug.trim()}`,
-					changefreq: 'monthly',
-					priority: 0.6,
 					lastmod: (member as { updatedAt?: string }).updatedAt
 				}))
 			)
@@ -134,8 +102,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 	const { revision, pages } = practices();
 	const practicePages = pages.map((page) => ({
 		url: `${PRACTICES_PATH}/${page.slug}`,
-		changefreq: 'monthly',
-		priority: 0.6,
 		lastmod: revision.date,
 		lang: detectLang(page.title, page.html)
 	}));
@@ -147,8 +113,6 @@ async function fetchDynamicPages(): Promise<SitemapPage[]> {
 		})
 	).map((session) => ({
 		url: `/seminaires/acss/${session.slug}`,
-		changefreq: 'yearly',
-		priority: 0.6,
 		lang: detectLang(session.frontmatter.title, session.content)
 	}));
 
@@ -169,8 +133,6 @@ function generateSitemap(pages: SitemapPage[]) {
 			if (page.lang)
 				return `  <url>
     <loc>${pageUrl(page.lang, page.url)}</loc>${lastmod}
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
   </url>`;
 
 			// Build alternate links for each language
@@ -187,8 +149,6 @@ function generateSitemap(pages: SitemapPage[]) {
 					(lang) => `  <url>
     <loc>${pageUrl(lang, page.url)}</loc>${lastmod}
 ${alternates}
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
   </url>`
 				)
 				.join('\n');
@@ -212,7 +172,7 @@ export const GET: RequestHandler = async () => {
 	return new Response(sitemap, {
 		headers: {
 			'Content-Type': 'application/xml',
-			'Cache-Control': 'public, max-age=0, must-revalidate' // Cache for 1 hour
+			'Cache-Control': 'public, max-age=0, must-revalidate'
 		}
 	});
 };

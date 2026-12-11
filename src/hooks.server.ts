@@ -10,8 +10,6 @@ const handleParaglide: Handle = async ({ event, resolve }) => {
 		pathname.startsWith('/favicon') ||
 		pathname.startsWith('/apple-touch-icon') ||
 		pathname.startsWith('/site.webmanifest') ||
-		pathname.startsWith('/browserconfig.xml') ||
-		pathname.startsWith('/safari-pinned-tab.svg') ||
 		pathname.startsWith('/robots.txt') ||
 		pathname.startsWith('/sitemap.xml') ||
 		pathname.match(/^\/.*\.(ico|png|svg|xml|webmanifest|txt)$/);
@@ -86,8 +84,6 @@ const handleHeaders: Handle = async ({ event, resolve }) => {
 		pathname.startsWith('/favicon') ||
 		pathname.startsWith('/apple-touch-icon') ||
 		pathname.startsWith('/site.webmanifest') ||
-		pathname.startsWith('/browserconfig.xml') ||
-		pathname.startsWith('/safari-pinned-tab.svg') ||
 		pathname.match(/^\/(en|fr)\/images\//) ||
 		pathname.match(/^\/(en|fr)\/files\//) ||
 		pathname.match(/\.(jpg|jpeg|png|webp|svg|ico|woff|woff2|ttf|eot|xml|webmanifest)$/);
