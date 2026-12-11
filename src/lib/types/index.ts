@@ -51,7 +51,7 @@ export interface BlogPost {
 	publishedAt: string;
 	updatedAt: string;
 	Image?: StrapiImage;
-	authors?: Author[];
+	authors?: TeamMember[];
 }
 
 /**

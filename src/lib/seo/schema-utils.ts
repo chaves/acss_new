@@ -3,8 +3,21 @@
  */
 
 import { getLocale, locales } from '#lib/paraglide/runtime.js';
+import { BASE_URL } from '#lib/constants.js';
 
-const BASE_URL = 'https://acss-dig.psl.eu';
+/** Stable identifier of the institute, referenced by every other entity instead of a nameless copy. */
+export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+const LINKEDIN_URL = 'https://www.linkedin.com/company/acss-psl';
+const LOGO = '/images/logos/acss_logo.svg';
+/** Raster default for entities whose image must be a photo-like format (Google ignores SVG there). */
+const DEFAULT_IMAGE = '/images/og-default.png';
+
+/** Reference to the institute, for author, publisher, organizer and memberOf: type and name kept for consumers that don't resolve @id. */
+const organizationRef = () => ({
+	'@type': 'Organization',
+	'@id': ORGANIZATION_ID,
+	name: 'Institut ACSS-PSL'
+});
 
 /**
  * Absolute URL for a page, carrying the active locale prefix.
@@ -43,23 +56,29 @@ export function buildEventName(series: string, title: string): string {
 }
 
 /**
- * Generate Organization schema
+ * Generate Organization schema: the one full description of the institute, which the
+ * other entities point to through its @id.
  */
 export function generateOrganizationSchema() {
-	const socialLinks = [
-		// 'https://twitter.com/AcssPsl',
-		// Add more social media URLs here when available
-	].filter(Boolean);
-
 	return {
-		'@type': 'Organization',
+		'@type': ['Organization', 'ResearchOrganization'],
+		'@id': ORGANIZATION_ID,
 		name: 'Institut ACSS-PSL',
-		alternateName: 'Applied Computational Social Sciences - Data-Intensive Governance',
-		url: BASE_URL,
-		logo: assetUrl('/images/logos/acss_logo.svg'),
+		alternateName: [
+			'ACSS-PSL',
+			'Applied Computational Social Sciences Institute',
+			'Applied Computational Social Sciences - Data-Intensive Governance'
+		],
+		url: pageUrl('/'),
+		logo: assetUrl(LOGO),
 		description:
-			'Expertise in social sciences research coupled with data science capabilities for better governance',
-		...(socialLinks.length > 0 && { sameAs: socialLinks }),
+			'Institute of Université PSL, hosted at Université Paris Dauphine-PSL, that combines social science research with data science for better governance.',
+		sameAs: [LINKEDIN_URL],
+		parentOrganization: {
+			'@type': 'CollegeOrUniversity',
+			name: 'Université PSL',
+			url: 'https://psl.eu'
+		},
 		address: {
 			'@type': 'PostalAddress',
 			streetAddress: 'Place du Maréchal de Lattre de Tassigny',
@@ -70,8 +89,23 @@ export function generateOrganizationSchema() {
 	};
 }
 
+/** A post author as the CMS returns it. */
+export type ArticleAuthor = {
+	FirstName?: string | null;
+	LastName?: string | null;
+	Slug?: string | null;
+	type?: string | null;
+	homepage?: string | null;
+};
+
+/** Display name of a CMS author: the CMS stores first and last names separately, sometimes with stray spaces. */
+export function authorName(author: ArticleAuthor): string {
+	return `${author.FirstName ?? ''} ${author.LastName ?? ''}`.replace(/\s+/g, ' ').trim();
+}
+
 /**
- * Generate Article schema
+ * Generate BlogPosting schema. Named authors when the CMS lists them (team members link to their
+ * page, others to their homepage); the institute otherwise.
  */
 export function generateArticleSchema(article: {
 	title: string;
@@ -79,31 +113,42 @@ export function generateArticleSchema(article: {
 	publishedAt: string;
 	modifiedAt?: string;
 	image?: string;
-	authors?: Array<{ name: string }>;
+	authors?: ArticleAuthor[] | null;
 	url: string;
+	inLanguage?: string;
 }) {
+	const people = (article.authors ?? [])
+		.map((author) => {
+			const name = authorName(author);
+			if (!name) return null;
+			const url =
+				author.type === 'acss_engineer' && author.Slug
+					? pageUrl(`/equipe/${author.Slug}`)
+					: author.homepage || undefined;
+			return { '@type': 'Person', name, ...(url && { url }) };
+		})
+		.filter((person) => person !== null);
+
+	// The CMS sets updatedAt a few milliseconds before publishedAt: never report a modification before publication.
+	const modified =
+		article.modifiedAt && article.modifiedAt > article.publishedAt
+			? article.modifiedAt
+			: article.publishedAt;
+
 	return {
-		'@type': 'Article',
+		'@type': 'BlogPosting',
 		headline: article.title,
 		description: article.description,
-		image: assetUrl(article.image || '/images/logos/acss_logo.svg'),
+		image: assetUrl(article.image || DEFAULT_IMAGE),
 		datePublished: article.publishedAt,
-		dateModified: article.modifiedAt || article.publishedAt,
-		author: article.authors?.map((author) => ({
-			'@type': 'Person',
-			name: author.name
-		})) || [
-			{
-				'@type': 'Organization',
-				name: 'Institut ACSS-PSL'
-			}
-		],
+		dateModified: modified,
+		...(article.inLanguage && { inLanguage: article.inLanguage }),
+		author: people.length ? people : [organizationRef()],
 		publisher: {
-			'@type': 'Organization',
-			name: 'Institut ACSS-PSL',
+			...organizationRef(),
 			logo: {
 				'@type': 'ImageObject',
-				url: assetUrl('/images/logos/acss_logo.svg')
+				url: assetUrl(LOGO)
 			}
 		},
 		mainEntityOfPage: {
@@ -114,13 +159,44 @@ export function generateArticleSchema(article: {
 }
 
 /**
- * Generate Event schema
+ * ISO 8601 date-time in Paris for a session date (YYYY-MM-DD…) and CMS time (HH:MM[:SS…]), with the
+ * offset in force that day (+01:00 in winter, +02:00 in summer). Date only when the time is unknown.
+ */
+export function parisDateTime(date: string, time?: string | null, addMinutes = 0): string {
+	const day = date.slice(0, 10);
+	const match = time?.match(/^(\d{1,2}):(\d{2})/);
+	if (!match) return day;
+	const minutes = Number(match[1]) * 60 + Number(match[2]) + addMinutes;
+	// Offset at noon UTC that day: the clocks change at night, never during a session.
+	const noon = new Date(`${day}T12:00:00Z`);
+	const name =
+		new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', timeZoneName: 'longOffset' })
+			.formatToParts(noon)
+			.find((part) => part.type === 'timeZoneName')?.value ?? 'GMT+01:00';
+	const offset = name.replace('GMT', '') || '+00:00';
+	const hh = String(Math.floor(minutes / 60) % 24).padStart(2, '0');
+	const mm = String(minutes % 60).padStart(2, '0');
+	return `${day}T${hh}:${mm}:00${offset}`;
+}
+
+/**
+ * Generate Event schema. Online series get a VirtualLocation; the others the place given in the CMS,
+ * or the institute.
  */
 export function generateEventSchema(event: {
 	name: string;
 	description: string;
+	/** Session date, YYYY-MM-DD or ISO. */
 	startDate: string;
-	endDate?: string;
+	/** Session start time, HH:MM[:SS], Paris time. */
+	time?: string | null;
+	/** Session end time, HH:MM, Paris time; otherwise derived from durationMinutes. */
+	endTime?: string | null;
+	/** Known length of a session of this series, to give an end time. */
+	durationMinutes?: number;
+	online?: boolean;
+	/** Where an online series lives, when it has its own site. */
+	onlineUrl?: string;
 	location?: {
 		name?: string;
 		address?: string;
@@ -129,42 +205,51 @@ export function generateEventSchema(event: {
 	image?: string;
 	url: string;
 }) {
-	// Seminar location is free-text in the CMS and often missing; fall back to the institute.
-	const placeName = event.location?.name || 'Institut ACSS-PSL, Université PSL';
-	const streetAddress =
-		event.location?.address || 'Place du Maréchal de Lattre de Tassigny, 75016 Paris';
+	const url = pageUrl(event.url);
+	const startDate = parisDateTime(event.startDate, event.time);
+	const endDate = !startDate.includes('T')
+		? undefined
+		: event.endTime
+			? parisDateTime(event.startDate, event.endTime)
+			: event.durationMinutes
+				? parisDateTime(event.startDate, event.time, event.durationMinutes)
+				: undefined;
+
+	// Seminar location is free text in the CMS and often missing; in-person series fall back to the institute.
+	const location = event.online
+		? { '@type': 'VirtualLocation', url: event.onlineUrl || url }
+		: {
+				'@type': 'Place',
+				name: event.location?.name || 'Institut ACSS-PSL, Université Paris Dauphine-PSL',
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress:
+						event.location?.address || 'Place du Maréchal de Lattre de Tassigny, 75016 Paris',
+					addressLocality: 'Paris',
+					addressCountry: 'FR'
+				}
+			};
 
 	return {
 		'@type': 'Event',
 		name: event.name,
 		description: event.description,
-		startDate: event.startDate,
-		endDate: event.endDate || event.startDate,
+		startDate,
+		...(endDate && { endDate }),
 		eventStatus: 'https://schema.org/EventScheduled',
-		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-		location: {
-			'@type': 'Place',
-			name: placeName,
-			address: {
-				'@type': 'PostalAddress',
-				streetAddress,
-				addressLocality: 'Paris',
-				addressCountry: 'FR'
-			}
-		},
+		eventAttendanceMode: event.online
+			? 'https://schema.org/OnlineEventAttendanceMode'
+			: 'https://schema.org/OfflineEventAttendanceMode',
+		location,
 		...(event.presenter && {
 			performer: {
 				'@type': 'Person',
 				name: event.presenter
 			}
 		}),
-		image: assetUrl(event.image || '/images/logos/acss_logo.svg'),
-		organizer: {
-			'@type': 'Organization',
-			name: 'Institut ACSS-PSL',
-			url: BASE_URL
-		},
-		url: pageUrl(event.url)
+		image: assetUrl(event.image || DEFAULT_IMAGE),
+		organizer: { ...organizationRef(), url: pageUrl('/') },
+		url
 	};
 }
 
@@ -210,11 +295,42 @@ export function generatePersonSchema(person: {
 		...(person.image && { image: assetUrl(person.image) }),
 		url: pageUrl(person.url),
 		...(person.email && { email: person.email }),
-		memberOf: {
-			'@type': 'Organization',
-			name: 'Institut ACSS-PSL',
-			url: BASE_URL
-		}
+		memberOf: { ...organizationRef(), url: pageUrl('/') }
+	};
+}
+
+/**
+ * Generate Dataset schema for a dataset page: downloadable files, coverage and reference paper.
+ */
+export function generateDatasetSchema(dataset: {
+	name: string;
+	description: string;
+	url: string;
+	temporalCoverage?: string;
+	spatialCoverage?: string;
+	citation?: { name: string; url: string };
+	files: Array<{ url: string; encodingFormat: string }>;
+	keywords?: string[];
+}) {
+	return {
+		'@type': 'Dataset',
+		name: dataset.name,
+		description: dataset.description,
+		url: pageUrl(dataset.url),
+		isAccessibleForFree: true,
+		creator: organizationRef(),
+		publisher: organizationRef(),
+		...(dataset.temporalCoverage && { temporalCoverage: dataset.temporalCoverage }),
+		...(dataset.spatialCoverage && { spatialCoverage: dataset.spatialCoverage }),
+		...(dataset.keywords?.length && { keywords: dataset.keywords }),
+		...(dataset.citation && {
+			citation: { '@type': 'CreativeWork', name: dataset.citation.name, url: dataset.citation.url }
+		}),
+		distribution: dataset.files.map((file) => ({
+			'@type': 'DataDownload',
+			contentUrl: assetUrl(file.url),
+			encodingFormat: file.encodingFormat
+		}))
 	};
 }
 
@@ -246,13 +362,9 @@ export function generateWebSiteSchema() {
 		name: 'Institut ACSS-PSL',
 		alternateName: 'Applied Computational Social Sciences - Data-Intensive Governance',
 		description: 'Applied Computational Social Sciences - Data-Intensive Governance',
-		url: BASE_URL,
+		url: pageUrl('/'),
 		inLanguage: locales as unknown as string[],
-		publisher: {
-			'@type': 'Organization',
-			name: 'Institut ACSS-PSL',
-			url: BASE_URL
-		}
+		publisher: organizationRef()
 	};
 }
 
@@ -272,7 +384,7 @@ export function generateCollectionPageSchema(collection: {
 		description: collection.description,
 		url: pageUrl(collection.url),
 		inLanguage: getLocale(),
-		isPartOf: { '@type': 'WebSite', name: 'Institut ACSS-PSL', url: BASE_URL },
+		isPartOf: { '@type': 'WebSite', name: 'Institut ACSS-PSL', url: pageUrl('/') },
 		mainEntity: {
 			'@type': 'ItemList',
 			numberOfItems: collection.items.length,

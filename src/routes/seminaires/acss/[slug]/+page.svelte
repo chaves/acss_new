@@ -8,6 +8,7 @@
 		generateBreadcrumbSchema,
 		buildEventName
 	} from '#lib/seo/schema-utils.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import type { PageData } from './$types';
 	import { formatDate, isEnglish } from '#lib/helpers/locale.js';
 
@@ -36,7 +37,10 @@
 		generateEventSchema({
 			name: buildEventName('ACSS Research Seminar', session.frontmatter.title),
 			description: seoDescription,
-			startDate: session.frontmatter.date,
+			startDate: String(session.frontmatter.date),
+			// Frontmatter time is a range, e.g. '12:15-13:45'.
+			time: session.frontmatter.time?.split('-')[0],
+			endTime: session.frontmatter.time?.split('-')[1],
 			location: session.frontmatter.location ? { name: session.frontmatter.location } : undefined,
 			presenter: session.frontmatter.presenter,
 			image: session.frontmatter.image,
@@ -46,8 +50,8 @@
 
 	const breadcrumbSchema = $derived(
 		generateBreadcrumbSchema([
-			{ name: 'Institut ACSS-PSL', url: '/' },
-			{ name: 'Séminaires', url: '/seminaires' },
+			{ name: m.home(), url: '/' },
+			{ name: m.seminars(), url: '/seminaires' },
 			{ name: 'ACSS Research Seminar', url: '/seminaires/acss' },
 			{ name: session.frontmatter.title, url: `/seminaires/acss/${session.slug}` }
 		])

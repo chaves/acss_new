@@ -2,11 +2,40 @@
 	import SEO from '#lib/seo/SEO.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
+	import StructuredData from '#lib/seo/StructuredData.svelte';
+	import { generateDatasetSchema } from '#lib/seo/schema-utils.js';
+
+	// What the page itself states: files, coverage (163 countries, 1957Q1-2018Q4) and reference paper.
+	const datasetSchema = generateDatasetSchema({
+		name: 'Credit procyclicality database',
+		description:
+			'Unbalanced quarterly database of credit series for 163 countries over 1957Q1-2018Q4 (IMF IFS and BIS credit series, adjusted for level shifts, gaps and seasonality), with trend-cycle decompositions.',
+		url: '/donnees/credit_series',
+		temporalCoverage: '1957-01-01/2018-12-31',
+		spatialCoverage: '163 countries',
+		keywords: [
+			'credit',
+			'procyclicality',
+			'credit cycle',
+			'IFS',
+			'BIS',
+			'trend-cycle decomposition'
+		],
+		citation: {
+			name: 'Bouvatier et al. (2021), CEPR Discussion Paper 16519',
+			url: 'https://cepr.org/active/publications/discussion_papers/dp.php?dpno=16519'
+		},
+		files: [
+			{ url: '/data/database_web_03_2022.csv', encodingFormat: 'text/csv' },
+			{ url: '/data/database_web_03_2022.dta', encodingFormat: 'application/x-stata-dta' }
+		]
+	});
 </script>
 
 <Breadcrumb title="Credit procyclicality database" title_path="Credit procyclicality database" />
 
 <SEO title="Credit procyclicality database" description={m.seo_credit_series_description()} />
+<StructuredData data={datasetSchema} />
 
 <div class="reading-page">
 	<div class="download-links">

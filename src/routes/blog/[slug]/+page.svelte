@@ -5,7 +5,11 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import SEO from '#lib/seo/SEO.svelte';
 	import StructuredData from '#lib/seo/StructuredData.svelte';
-	import { generateArticleSchema, generateBreadcrumbSchema } from '#lib/seo/schema-utils.js';
+	import {
+		authorName,
+		generateArticleSchema,
+		generateBreadcrumbSchema
+	} from '#lib/seo/schema-utils.js';
 	import { formatDate, getOGLocale } from '#lib/helpers/locale.js';
 	import { generateDescription } from '#lib/helpers/ui.js';
 	import { getImageUrl } from '#lib/services/media.js';
@@ -35,7 +39,7 @@
 
 	const breadcrumbSchema = $derived(
 		generateBreadcrumbSchema([
-			{ name: 'Home', url: '/' },
+			{ name: m.home(), url: '/' },
 			{ name: 'Blog', url: '/blog' },
 			{ name: post.Title, url: `/blog/${post.Slug}` }
 		])
@@ -53,7 +57,7 @@
 	type="article"
 	url={`/blog/${post.Slug}`}
 	image={imageUrl}
-	author={post.authors?.[0]?.name || 'Institut ACSS-PSL'}
+	author={post.authors?.map(authorName).filter(Boolean).join(', ') || 'Institut ACSS-PSL'}
 	publishedTime={post.publishedAt}
 	modifiedTime={post.updatedAt}
 	locale={ogLocale}
