@@ -67,19 +67,6 @@ La page d’accueil affiche, sous « Sur LinkedIn », les trois billets les plus
 
 La date est lue dans l’identifiant du billet ; l’ordre du fichier n’a pas d’importance et les paramètres de suivi (`?utm_source=…`) sont retirés. Le texte s’affiche en texte brut, coupé à six lignes, avec un lien « Lire sur LinkedIn ». Une image facultative peut être ajoutée : déposer le fichier dans `static/images/linkedin/` puis renseigner `"image": "/images/linkedin/<fichier>.jpg"` et `"imageAlt"` (description obligatoire). Rien n’est chargé depuis LinkedIn chez le visiteur : ni script, ni cookie. Une entrée invalide (adresse qui n’est pas celle d’un billet, texte vide, doublon, image sans description) interrompt la compilation avec un message qui désigne l’entrée.
 
-## Redirection temporaire vers un sondage
-
-`/r/<code>` redirige vers le sondage Outlook configuré côté serveur. Définir dans Vercel
-`ACSS_POLL_REDIRECT_CODE` (code aléatoire d’au moins 32 caractères) et
-`ACSS_POLL_REDIRECT_URL` (adresse Outlook complète, avec son jeton), comme variables
-sensibles de production. Ne jamais enregistrer leurs valeurs dans le dépôt.
-
-Seul le code configuré est accepté. La destination reste inchangée et ne peut pas être
-choisie par le visiteur. La réponse n’est pas mise en cache, demande aux moteurs de ne
-pas l’indexer et n’est liée depuis aucune page ni ajoutée au sitemap. Toute personne
-qui reçoit le lien peut néanmoins l’utiliser : ne le transmettre qu’aux destinataires
-du sondage. Retirer ces deux variables puis redéployer après la clôture du sondage.
-
 ## Formulaire
 
 La lettre d’information utilise une action serveur SvelteKit. Elle fonctionne avec et sans JavaScript, contrôle l’origine et les données, protège contre les soumissions répétées et conserve l’unicité des emails. Aucun email n’est envoyé par ce formulaire.
